@@ -8,7 +8,7 @@ Upgrading from the old Relo or Patch Versions such as "V4" or "V1.0.5", which ca
     *   Run this command in your terminal: `pip uninstall -y easyocr torch torchvision torchaudio opencv-python`
     *   If the packages are not found installed, don't worry and proceed to the next step.
 
-3.  **⬇️ Download New Main.py File:**
+3.  **⬇️ Download New main.py File:**
     *   Download the updated `main.py` file from this repository.
     *   You can find the link here: [Download the patched main.py](https://github.com/whiteout-project/bot/blob/main/main.py)
 
