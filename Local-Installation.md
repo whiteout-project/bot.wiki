@@ -1,4 +1,4 @@
-# 🚀 Installation
+# 🚀 Local Installation
 
 1.  **⬇️ Download the Installer:**
     *   Download the [install.py file](https://github.com/whiteout-project/install/blob/main/install.py)
