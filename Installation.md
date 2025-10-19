@@ -15,6 +15,6 @@
     *   In your terminal or command prompt **in the same directory you created**, run `python main.py` to start the bot.
     *   When prompted for a Discord bot token, enter your bot token. The bot should now initialize and connect to Discord.
 
-# Advanced
+# 🚩 Optional Flags
 
 The bot has many custom flags you can add to the startup command, refer to [this list](https://github.com/whiteout-project/bot/wiki/Custom-Bot-Flags) to use them correctly.
