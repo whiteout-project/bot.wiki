@@ -17,4 +17,4 @@
 
 # 🚩 Optional Flags
 
-The bot has many custom flags you can add to the startup command, refer to [this list](https://github.com/whiteout-project/bot/wiki/Custom-Bot-Flags) to use them correctly.
+The bot has many custom flags you can add to the startup command, refer to [this list](https://github.com/whiteout-project/bot/wiki/Optional-Flags) to use them correctly.
