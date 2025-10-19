@@ -1,4 +1,4 @@
-# Custom Bot Flags
+# 🚩 Optional Flags
 
 Numerous flags are available that can be used to adjust how the bot runs. These must always added at the end of the startup command, separated by a space, eg. `python main.py --autoupdate`.
 
