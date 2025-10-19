@@ -1,4 +1,4 @@
-# Creating a Discord Application
+# 📲 Creating a Discord Application
 
 1. Go to the [Discord Applications Portal](https://discord.com/developers/applications)
 
