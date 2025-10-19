@@ -1,125 +1,84 @@
-#  🛠️ Version v1.3.0 (Current)
+# 🛠️ Version v1.3.0 (Current)
 
-## 📋 TL;DR Summary
-- 🖼️ Gift Operations uses lightweight ONNX-based OCR Model
-- 👥 Minister Scheduling system for SvS prep
-- 📊 Attendance tracking for all events
-- 🔐 Centralized Login Handler for API operations
-- ⚡ Alliance and Control systems completely overhauled for speed
-- 🔄 Bot now updates directly from release source (no more patch.zip)
-- ♻️ Repair option to fix any issues with missing files added
-- ⚠️ New beta option to pull the latest repository code directly
+**Update System Overhaul**
 
-## 🔄 Update System Overhaul
-- **Added a few new options:**
-  - `--beta` flag to pull directly from repository.
-  ⚠️ **This runs unstable code:** Use at your own risk!
-  - Added `--no-venv` flag for environments that require it.
-  ⚠️ **Dependency conflicts may arise** - you have been warned!
-  - `--repair` which will attempt to repair by forcing an update to fix any missing files.
-- Updates now pull directly from release source instead of separate patch.zip files
-- During updates, modified cogs are backed up to `cogs.bak` folder
-- Smart update system compares files via SHA hashing - only replaces changed files
-- Automatically removes obsolete dependencies (such as ddddocr, opencv-python-headless)
-- If requirements or cogs are missing, the bot will load but advise to run `--repair` option
+- **New Flags Introduced:**
+  - `--beta` Pulls code directly from the repository (unstable).
+  - `--no-venv` Skips virtual environment setup (may cause dependency issues).
+  - `--repair` Forces updates to restore missing or modified files.
+- **Improved Update Logic:**
+  - Fetches releases directly instead of relying on patch files.
+  - Automatically backs up modified cogs to the `cogs.bak` directory.
+  - Uses SHA hashing for efficient file comparison.
+  - Cleans obsolete dependencies automatically.
+  - Advises repair when missing files are detected rather than failing silently.
 
-## 🤝 Alliance Improvements
+**Alliance Improvements**
 
-### Performance & Reliability
-- Member add operations are now much faster: **1 member per second** without interruption
-- Properly respects API rate limits to prevent delays
-- Centralized queue system prevents operation conflicts via new login_handler.py
-- Better error handling and user feedback
+- **Performance and Reliability**
+  - Member additions now operate at one member per second.
+  - Fully respects API rate limits.
+  - Centralized queue system managed via `login_handler.py`.
+  - Enhanced error handling and feedback mechanisms.
+- **Enhanced Member Management**
+  - Accepts both comma- and newline-separated FID lists.
+  - Prevents duplicate entries before API submission.
+  - Improved validation and progress tracking.
 
-### Enhanced Member Management
-- Accept FIDs in multiple formats: comma-separated OR newline-separated lists
-- Smart validation checks if members already exist before API calls
-- Improved progress tracking with cleaner embed updates
+**Control System Overhaul**
 
-## 🎛️ Control System Overhaul
+- **Speed Enhancements**
+  - Alliance control operations optimized to one member per second.
+  - Removed unnecessary delays between checks.
+- **Logging and Maintenance**
+  - Introduces `log/alliance_control.txt` for activity tracking.
+  - Automatic log rotation (1 MB max, 1 backup).
+  - Reduces console clutter.
+  - Removes invalid FIDs (Error 40004) and maintains audit records.
 
-### Speed Improvements
-- Alliance control operations are now much faster: **1 member per second** without interruption
-- Removed unnecessary 1-minute delays between manual all alliance checks
-- Properly respects API rate limits to prevent delays
+**Gift Operations Upgrade**
 
-### Logging & Maintenance
-- New dedicated log file: `log/alliance_control.txt`
-- Automatic log rotation (1MB max size with 1 backup)
-- Console output significantly reduced - no more spam!
-- Auto-removes invalid FIDs (error 40004) from database
-- Tracks all removed FIDs for audit purposes
+- **New OCR Engine**
+  - Lightweight ONNX model replaces older OCR dependencies.
+  - Fully compatible with Python 3.13+ and Alpine Linux.
+- **Interface Enhancements**
+  - New “Settings” button for channel and CAPTCHA management.
+  - Instant and periodic gift code validation.
+  - On-demand history scans (up to 75 messages).
+  - Smart FID prioritization for faster redemption.
+  - Option to clear redemption cache.
+  - Detailed error logs available in `log/gift_ops.txt`.
 
-## 🎁 Gift Operations Upgrade
+**Login Handler (New Cog)**
 
-### New OCR Engine
-- Switched to ONNX Model (available [here](https://whiteout-project/captcha-model))
-- Similar accuracy to ddddocr with much lower resource usage
-- Full Python 3.13+ support
-- May even work on Alpine Linux!
+- **Centralized API Management**
+  - Ensures one login per second without overlap.
+  - Dual-API system with automatic fallback.
+  - Queue system to prevent simultaneous operations.
+  - Integrated with Alliance Cogs; more integrations planned.
 
-### Interface Improvements
-- Reorganized menu with new `Settings` button containing:
-  - Channel Management
-  - Automatic Redemption
-  - Channel History Scan
-  - CAPTCHA Settings
-- Instant validation for all new gift codes
-- Periodic code validation every 2 hours
-- Smart priority system for validation FIDs
-- Immediate processing of new messages in gift code channels
-- On-demand gift code channel history scan (up to 75 messages)
-- Extended menu timeouts to 2 hours
-- Optimized database transactions
-- Clear Redemption Cache option added under CAPTCHA Settings
-- Error breakdown added if any errors occurred during redemption
-- For more details on errors, please check `log/gift_ops.txt`
+**Attendance System (New Cog)**
 
-## 🔐 Login Handler (New Cog)
+- **Event Tracking Features**
+  - Tracks attendance for Bear, Foundry, SvS, and other events.
+  - Maintains historical data for repeated absences.
+- **Reporting Options**
+  - Supports Matplotlib-based visual reports and formatted text reports.
+  - Exports data to CSV, TSV, or HTML.
+- **Interactive Controls**
+  - Includes buttons for marking, viewing, and configuring attendance.
 
-### Centralized API Management
-- Controls all Gift API login operations
-- Maintains **1 login per second** rate without delays
-- Intelligent dual-API support with automatic fallback
-- Queue system prevents operation overlap
-- Currently used by alliance cogs - more integrations coming!
+**Minister Scheduling (New Cog)**
 
-## 📊 Attendance System (New Cog)
-*Enhanced version of Leo's custom cog*
-
-### Event Tracking Features
-- Track attendance for any in-game events (Bear, Foundry, SvS, etc.)
-- Automatic history tracking to identify repeat no-shows
-- Create and edit attendance reports for any alliance
-
-### Reporting Options
-- **Visual reports:** Matplotlib-based structured reports
-- **Text reports:** Clean formatted text
-- **Export formats:** CSV, TSV, and HTML
-
-### Buttons
-- `Mark Attendance` - Create or edit attendance reports
-- `View Attendance` - Review and export existing reports
-- `Settings` - Switch between matplotlib and text reports
-
-## 👥 Minister Scheduling (New Cog)
-*Enhanced version of Destrimna's custom cog*
-
-### SvS Prep Management
-- Easy scheduling for Construction, Research, and Training days
-- Dual interface: slash commands OR interactive buttons
-- Settings menu for global admins with options to clear data/channels
-
-### Channel Integration
-- Dedicated channels for each prep day
-- Auto-updating slot availability display
-- Comprehensive logging of all minister activities
-
-### Slash Commands
-- `/minister_add` - Book a minister slot
-- `/minister_remove` - Cancel a booking
-- `/minister_list` - View all appointments
-- `/minister_clear_all` - Reset all bookings
+- **SvS Preparation Management**
+  - Simplifies scheduling for Construction, Research, and Training days.
+  - Supports both slash commands and interactive buttons.
+- **Channel Integration**
+  - Dedicated channels per prep day with automatic slot updates.
+  - Detailed logging for all minister activities.
+- **Slash Commands**
+  - `/minister_add`, `/minister_remove`, `/minister_list`, `/minister_clear_all` for full management control.
+  - Global admin settings for clearing or resetting data.
 
 ---
 
