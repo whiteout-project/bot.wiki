@@ -19,3 +19,5 @@
 9. Copy the URL at the bottom of the page and open the URL in your browser.
 
 10. Select your Discord server and then follow the steps to invite the bot to the server.
+
+###  Next, head to [installation](https://github.com/whiteout-project/bot/wiki#-installation) of the bot
