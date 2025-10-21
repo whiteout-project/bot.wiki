@@ -1,4 +1,4 @@
-# Upgrading Legacy Installations
+# ⬆️ Upgrading Legacy Installations
 
 Upgrading from the old Relo or Patch Versions such as "V4" or "V1.0.5", which came before our `v1.0.0`:
 
