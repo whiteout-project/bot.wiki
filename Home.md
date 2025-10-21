@@ -16,5 +16,5 @@ The bot can be installed in various different environments, such as locally or i
 | Category | Examples | Link |
 | --- | --- | --- |
 | Local | Windows, macOS, Linux | [Guide](https://github.com/whiteout-project/bot/wiki/Local-Installation) |
-| Pterodactyl | ikketim, Bot-Hosting.net | Work in Progress |
+| Cloud | ikketim, Bot-Hosting.net | Work in Progress |
 | Docker | Docker Desktop / Compose | [Guide](https://github.com/whiteout-project/bot/wiki/Docker-Installation) |
