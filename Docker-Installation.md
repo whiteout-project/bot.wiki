@@ -27,4 +27,4 @@ This image is automatically built by [our CI](https://github.com/whiteout-projec
 
 # 🚩 Optional Flags
 
-Unlike a local install, the docker container does not (yet) support custom flags. The script is automatically run with the `--autoupdate` and is not changeable at the moment. If you would like to run it with custom flags, you can change the flags you want in [bootstrap.sh](https://github.com/whiteout-project/bot/blob/main/docker/bootstrap.sh) and build the container yourself.
+Unlike a local install, the docker container does not (yet) support custom flags. The script is run with the `--autoupdate` flag and is not changeable at the moment. If you would like to run the bot with custom flags, you can change the flags you want in [bootstrap.sh](https://github.com/whiteout-project/bot/blob/main/docker/bootstrap.sh) and build the container yourself.
