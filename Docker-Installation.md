@@ -1,0 +1,16 @@
+# 📦 Docker Installation
+
+> [!TIP]
+> Running on `arm64` or `arm`? Don't worry, this multiarch image has you covered!
+
+This image is automatically built by [our CI](https://github.com/whiteout-project/bot/actions/workflows/docker.yml) on every release. 
+
+1. **⬇️ Pull the Docker Image:**
+   -    `docker pull ghcr.io/whiteout-project/bot:latest`
+
+2. **▶️ Run the Docker Container:**
+   -    `docker run -e DISCORD_BOT_TOKEN=<your discord bot token> ghcr.io/whiteout-project/bot:latest`
+
+# 🚩 Optional Flags
+
+Unlike a local install, the docker container does not (yet) support custom flags. The script is automatically run with the `--autoupdate` and is not changeable at the moment. If you would like to run it with custom flags, you can change the flags you want in [bootstrap.sh](https://github.com/whiteout-project/bot/blob/main/docker/bootstrap.sh) and build the container yourself.
