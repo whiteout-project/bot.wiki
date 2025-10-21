@@ -18,7 +18,10 @@ This image is automatically built by [our CI](https://github.com/whiteout-projec
 1. **⬇️ Download `docker-compose.yml`:**
    -    [docker-compose.yml](https://github.com/whiteout-project/bot/blob/main/docker/docker-compose.yml)
 
-2. **▶️ Run the Docker Container:**
+2. **⚙️ Configure Bot Token:**
+   -   In `docker-compose.yml`, set the `DISCORD_BOT_TOKEN` value as your token.
+
+3. **▶️ Run the Docker Container:**
    -   In the same directory as `docker-compose.yml`, run:
    -   `docker compose up`
 
