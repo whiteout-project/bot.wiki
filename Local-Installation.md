@@ -18,3 +18,7 @@
 # 🚩 Optional Flags
 
 The bot has many custom flags you can add to the startup command, refer to [this list](https://github.com/whiteout-project/bot/wiki/Optional-Flags) to use them correctly.
+
+# ⚠️ Known Issues
+
+If you run your bot on Windows, there is a known issue with onnxruntime + an outdated Visual C++ library. To overcome this, install [the latest version of Visual C++](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) in both 32-bit and 64-bit variants, and then run `main.py` again.
