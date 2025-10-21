@@ -14,4 +14,4 @@ The bot can be installed in various different environments, such as locally or i
 | --- | --- | --- |
 | Local | Windows, macOS, Linux | [Guide](https://github.com/whiteout-project/bot/wiki/Local-Installation) |
 | Pterodactyl | Lunes Host, Bot-Hosting.net | Work in Progress |
-| Docker | Docker Desktop / Compose | Work in Progress |
+| Docker | Docker Desktop / Compose | [Guide](https://github.com/whiteout-project/bot/wiki/Docker-Installation) |
