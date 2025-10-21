@@ -6,7 +6,7 @@
 
 3. On the left sidebar under `Settings`, click `Bot`.
 
-4. Click `Reset Token` to get the Bot Token, and then save it somewhere (*DO **NOT** SHARE THIS WITH ANYONE*)
+4. Click `Reset Token` to get the Bot Token, and then save it somewhere (DO **NOT** SHARE THIS WITH ANYONE)
 
 5. Scroll down to `Privileged Gateway Intents`, and enable 
    - ✅ `Presence Intent`
