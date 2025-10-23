@@ -36,4 +36,4 @@ The bot can be installed in various different environments, such as locally or i
 
 # ⚠️ Troubleshooting
 
-Head to the [Common Issues Page](https://github.com/whiteout-project/bot/wiki/Common-Issues), or join [our discord server](https://discord.gg/apYByj6K2m) for support.
+Head to the [Common Issues](https://github.com/whiteout-project/bot/wiki/Common-Issues) page, or join [our discord server](https://discord.gg/apYByj6K2m) for support.
