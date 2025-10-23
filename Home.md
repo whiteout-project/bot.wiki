@@ -33,3 +33,7 @@ The bot can be installed in various different environments, such as locally or i
 | --- | --- | --- |
 | Local | Windows, macOS, Linux | [Guide](https://github.com/whiteout-project/bot/wiki/Local-Installation) |
 | Docker | Docker Desktop / Compose | [Guide](https://github.com/whiteout-project/bot/wiki/Docker-Installation) |
+
+# ⚠️ Troubleshooting
+
+Head to the [Common Issues Page](https://github.com/whiteout-project/bot/wiki/Common-Issues), or join [our discord server](https://discord.gg/apYByj6K2m) for support.
