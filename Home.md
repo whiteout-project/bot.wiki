@@ -15,7 +15,6 @@ We have a list of known working VPS providers below that you could also check ou
 | Provider       | URL                                | Notes                                 |
 |----------------|------------------------------------|---------------------------------------|
 | ikketim        | https://panel.ikketim.nl/          | Free, recommended, and supported by one of our community MVPs. Contact ikketim (`@ikketim`) on Discord to get set up with the hosting. |
-| SillyDev       | https://sillydev.co.uk/            | Free tier. Earn credits through ads to maintain. |
 | Bot-Hosting    | https://bot-hosting.net/           | Free tier. Requires earning coins though CAPTCHA / ads to maintain. |
 | Lunes          | https://lunes.host/                | Free tier with barely enough capacity to run the latest version of the bot. Least recommended host out of the list here. |
 
