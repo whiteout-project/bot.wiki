@@ -31,6 +31,7 @@ The docker container supports a subset of the bot's custom flags, but all of the
 
 | Name | Argument | Environment Variable | Note |
 | --- | --- | --- | --- |
-| Updates | `--autoupdate`, `--no-update` | `UPDATE=1` or `UPDATE=0` | To get `--autoupdate`, either set `UPDATE=1` or leave it unset |
-| Beta | `--beta` | `BETA=1` | - |
-| Debug | `--debug` | `DEBUG=1` | - |
+| Auto Update | `--autoupdate` | `UPDATE=1` | Not setting `UPDATE` will turn on `--autoupdate` |
+| No Update | `--no-update` | `UPDATE=1` | None |
+| Beta | `--beta` | `BETA=1` | None |
+| Debug | `--debug` | `DEBUG=1` | None |
