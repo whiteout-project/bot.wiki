@@ -16,3 +16,4 @@
 
 ## Others
    - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
+   - [⚠️ Common Issues](https://github.com/whiteout-project/bot/wiki/Common-Issues)
