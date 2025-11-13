@@ -6,6 +6,8 @@ Welcome to The Whiteout Project Bot wiki! Here there are guides for how to set u
 
 Before installing the bot, you need to create a Discord Bot Account. You can do this by following the steps [here](https://github.com/whiteout-project/bot/wiki/Creating-a-Discord-Application), and save the bot token somewhere safe for use later in the installation steps.
 
+You can find system requirements for the bot [here](https://github.com/whiteout-project/bot/wiki/System-Requirements).
+
 # ☁️ Hosting Providers
 
 **⚠️ This is a self-hosted bot!** That means you will need to run the bot somewhere. You could do this on your own PC if you like, but it will stop running if you shut the PC down. Luckily there are some other hosting options available which you can find on [our Discord server](https://discord.gg/apYByj6K2m) under the `#host-setup` channel, many of which are free.
