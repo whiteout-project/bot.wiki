@@ -1,6 +1,145 @@
-# 🛠️ Version v1.3.0 (Current)
+# 🛠️ Version v1.4.0 (Current)
 
-**Update System Overhaul**
+### Bot Core
+- Windows startup now checks for Visual C++ Redistributable and warns if missing
+- Graceful shutdown with Ctrl+C handling implemented (no more confusing exit tracebacks)
+- Docker image has been set up and auto-builds via CI on release
+- Various Docker deployment improvements and fixes (because Dom loves Docker 🐳)
+- Member list Import/Export added (CSV & TSV support, incl. IDs and other parameters)
+  - Exports are sent via DM with fallback to ephemeral in-channel
+- “FID” removed from UI, now consistently labeled “ID”
+- Documentation moved from README to Wiki
+- Bot Operations > Control Settings:
+  - Toggle member removal on transfer
+  - Optional notification on removal
+
+### Attendance
+- Attendance marking has a new Multi-select UI (much faster to use)
+- Added support for Legion selection to properly track past attendance
+  - Edit attendance sessions manually and set to the correct Legion
+- Added list sorting by:
+  - Score
+  - Name (All / Present-first / Absent-first)
+  - Last Attendance
+- New Sort Order settings menu
+- Added “Post to Channel” for easy attendance report sharing
+- Fixed Arabic name display in text-based reports
+- Fixed report generation errors
+
+### Alliance
+- View Members list now shows ID and State
+- Unified manual alliance control (single & multi-alliance)
+- Added Multi-select UI for:
+  - Member transfers
+  - Member removals
+- Added safety:
+  - Auto-removal capped at 20% of alliance per run
+
+### Minister Management
+- Minister menu now shows channel configuration status with warnings
+- Pagination added to time-slot selection
+- Time Offset Mode added (:15 / :45 instead of :00 / :30)
+- Proper handling for right-to-left Arabic names
+- Channel list display modes:
+  - Available only
+  - Booked only
+  - Both
+
+### Minister Archive (New)
+- New Minister Archive cog added to Minister menu
+- Save full appointment lists & change logs to the database
+- Option to clear all active appointments & logs on archive save
+- Change logs now always saved to SvS database
+- Added controls to:
+  - View archives
+  - Post archived lists to a channel
+  - Delete archives on demand
+- Archive features restricted to Global Admin
+
+### Gift Code
+- Updated to the latest CAPTCHA model from Bahraini for optimal gift code redemption
+- Added support for:
+  - VIP-only codes
+  - Minimum furnace level codes
+- Added handling for reactivated gift codes:
+  - Reactivation clears previous redemption records
+- Made the Gift Operations embed text more helpful for newer users
+- Added some post-redemption details about any failures that happened
+- API-received codes are now always validated locally on reception
+- Added configurable redemption order to prioritize alliances
+- The message about a new Gift code via API will now be posted to gift channels too
+- Consolidated the embeds sent to admin during manual all alliance redemption
+- Fixed CAPTCHA “Too Frequent” handling with proper rate-limit backoff
+- Fixed inconclusive API validation not triggering auto-redemption
+
+### Register Feature (New)
+- Added `/register` command for self-registration
+- Users can select their alliance manually
+- Alternative to ID channel registration
+- Toggled via Other Features menu
+
+### Notification System (Major Overhaul)
+- New Setup Wizard cog to easily configure a batch of common event notifications
+- New Schedule Boards cog for displaying upcoming events
+- New Event Templates cog to help the wizard set up events
+- Improved Custom Notification creation with Event Type selection
+- Notifications now auto-delete (enabled by default, configurable):
+  - After the event duration is up
+  - Or after 60 minutes by default if duration is not set
+- Added new notification text variables:
+  - %n – Event Name
+  - %e – Event Time
+  - %d – Event Date
+  - %i – Event Emoji
+- Notification view enhanced:
+  - Shows Event Type & Next Occurrence
+  - Notification ID visually de-emphasized
+
+### Notification Schedule Boards
+- Dedicated cog for displaying upcoming events
+- Accessed via “Schedule Boards” button
+- Supports boards for:
+  - Channel-specific notifications
+  - Server-wide notifications
+- Boards auto-update:
+  - On event trigger
+  - On event update
+  - When events reach Today / <6h / <1h
+  - On bot startup
+- Integrated with the Setup Wizard
+- Supports pagination, filtering, timezone handling & auto-pinning
+
+### Notification Setup Wizard
+- Step 1: Channel, mention, timezone (default UTC), trigger times (default 10m, 5m, event time)
+- Step 2: Interactive event selection & configuration
+- Step 3: Full preview before creation
+- Step 4: Confirmation & optional Schedule Board creation
+- Supported events:
+  - Bear Trap
+  - Crazy Joe
+  - Foundry Battle
+  - Canyon Clash
+  - Fortress Battle
+  - Frostfire Mine
+  - Castle Battle
+  - SvS
+  - Mercenary Bosses
+- Re-running the wizard updates existing wizard-created notifications in that channel
+- Automatic next-occurrence calculation based on global event schedules
+
+### Notification Templates
+- New “Browse Templates” menu
+- Pre-built templates for all events (title, description, thumbnail)
+- Fully customizable, adjust them to your liking
+- Live embed preview as you make changes
+
+### Maintenance
+- Various code optimizations and dead-code cleanup
+- Squashed many other bugs (see closed issues)
+
+# 🛠️ Version v1.3.0
+
+### **Update System Overhaul**
 
 - **New Flags Introduced:**
   - `--beta` Pulls code directly from the repository (unstable).
@@ -13,7 +152,7 @@
   - Cleans obsolete dependencies automatically.
   - Advises repair when missing files are detected rather than failing silently.
 
-**Alliance Improvements**
+### **Alliance Improvements**
 
 - **Performance and Reliability**
   - Member additions now operate at one member per second.
@@ -25,7 +164,7 @@
   - Prevents duplicate entries before API submission.
   - Improved validation and progress tracking.
 
-**Control System Overhaul**
+### **Control System Overhaul**
 
 - **Speed Enhancements**
   - Alliance control operations optimized to one member per second.
@@ -36,7 +175,7 @@
   - Reduces console clutter.
   - Removes invalid FIDs (Error 40004) and maintains audit records.
 
-**Gift Operations Upgrade**
+### **Gift Operations Upgrade**
 
 - **New OCR Engine**
   - Lightweight ONNX model replaces older OCR dependencies.
@@ -49,7 +188,7 @@
   - Option to clear redemption cache.
   - Detailed error logs available in `log/gift_ops.txt`.
 
-**Login Handler (New Cog)**
+### **Login Handler (New Cog)**
 
 - **Centralized API Management**
   - Ensures one login per second without overlap.
@@ -57,7 +196,7 @@
   - Queue system to prevent simultaneous operations.
   - Integrated with Alliance Cogs; more integrations planned.
 
-**Attendance System (New Cog)**
+### **Attendance System (New Cog)**
 
 - **Event Tracking Features**
   - Tracks attendance for Bear, Foundry, SvS, and other events.
@@ -68,7 +207,7 @@
 - **Interactive Controls**
   - Includes buttons for marking, viewing, and configuring attendance.
 
-**Minister Scheduling (New Cog)**
+### **Minister Scheduling (New Cog)**
 
 - **SvS Preparation Management**
   - Simplifies scheduling for Construction, Research, and Training days.
