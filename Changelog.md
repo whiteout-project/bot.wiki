@@ -1,4 +1,18 @@
-# 🛠️ Version v1.4.0 (Current)
+# 🛠️ Version v1.4.1 (Current)
+
+Quick patch for Python 3.14+ support along with some important fixes.
+
+- Python 3.14+ compatibility via onnxruntime nightly releases
+- Announcement channel support for Wizard, Schedule Boards & notification channel selection
+- New `{tag}` variable for mentions with warning for improper `@tag` usage
+- Option to reset notification event templates to default
+- Invalid ID removal now requires 3 consecutive API errors to prevent false deletions
+- Fixed custom template images & thumbnails not being used in Wizard
+- Fixed Mercenary Prestige/Caesares Fury boss schedule (now repeats every 3 weeks)
+- Fixed ID channel scanning wrong time window on startup & silenced exception reactions
+- A few other minor bug fixes
+
+# 🛠️ Version v1.4.0
 
 ### Bot Core
 - Windows startup now checks for Visual C++ Redistributable and warns if missing
