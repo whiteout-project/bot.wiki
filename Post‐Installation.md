@@ -13,7 +13,7 @@
     * You can set up a channel where members can add themselves via `Other Features` -> `ID Channel` -> `Create Channel`.
     * Members must be added using their in-game ID, found on their in-game profile.
     * There are several ways to get members added to the bot:
-      * Manually collect the IDs from in-game via your members' profiles.
+      * Manually collect the IDs from in-game via your members' profiles, then add them to the bot.
       * Ask all members to either `/register` or post their IDs in your configured ID Channel.
 
 4.  **🤖 Use the Bot as you like...**
