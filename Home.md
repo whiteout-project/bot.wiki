@@ -16,7 +16,7 @@ We have a list of known working VPS providers below that you could also check ou
 
 | Provider       | URL                                | Notes                                 |
 |----------------|------------------------------------|---------------------------------------|
-| ikketim        | https://account.ikketim.nl/        | Free, recommended, and supported by our community. Ask on https://ikketim.nl/discord Discord to get started. |
+| ikketim        | https://ikketim.nl/                | Free tier, easy setup, recommended and supported by our community. Join https://ikketim.nl/discord for help getting started. |
 | Bot-Hosting    | https://bot-hosting.net/           | Free tier. Requires earning coins though CAPTCHA / ads to maintain. |
 | Lunes          | https://lunes.host/                | Free tier with barely enough capacity to run the latest version of the bot. Least recommended host out of the list here. |
 
