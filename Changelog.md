@@ -1,4 +1,25 @@
-# 🛠️ Version v1.4.1 (Current)
+# 🛠️ Version v1.4.3 (Current)
+- Added support for custom time ranges in the member change tracking (name/furnace change history)
+- Added option under Bot Operations > Control Settings to auto-delete Alliance Control messages (messages are still kept by default; enable on a per-alliance basis)
+- Added session timeouts, closure and various other code enhancements in an attempt to fix the bot crashing during redemption
+- Fixed the issues causing admins to be unable to view or edit Notifications
+
+# 🛠️ Version v1.4.2
+⚠️ Due to updated packages used by the bot, **this release requires Python 3.11+.** Please ensure you are using at least Python 3.11 before you update to this version of the bot, or you may encounter issues. ⚠️
+- **New Themes ("Pimp My Bot") cogs** with contributions from @G0DeSs76 and @bahraini69 
+    - Fully customize your bot with custom themes including dividers, colors and emoji customization.
+    - Import and export themes; different themes can be applied on different servers
+    - For details, please check: https://github.com/whiteout-project/bot/pull/76
+- **Permission system refactor** - we now use a separate permission handler and fixed several issues.
+    - A "server admin" with no alliances assigned will now have access to all alliances on the respective server
+    - Assigning specific alliances to the server admin will restrict them to manage only those particular alliances
+    - Buttons that shouldn't be accessible are now properly grayed out instead of providing errors
+- Notifications - Fixed issues with the mention message not appearing with notifications
+- Bot - Further improvements for Python 3.14+ support
+- Bot - Improved detection when running in a container
+- Many other minor fixes/changes
+
+# 🛠️ Version v1.4.1
 
 Quick patch for Python 3.14+ support along with some important fixes.
 
