@@ -1,4 +1,29 @@
-# 🛠️ Version v2.0.0 (Current)
+# 🛠️ Version v2.0.1 (Current)
+
+### 📸 Attendance
+
+* Players who score 0 points in Foundry and Canyon Clash are now automatically marked Absent, and you can mark players absent manually too.
+* New CSV member import for adding lots of members at once.
+* You can now delete an attendance event uploaded by mistake.
+* Much better screenshot reading: improved handling of non-English names (Arabic, etc.), names mixed with numbers, and players shown without a score.
+* Smarter duplicate-name matching so same-named players land on the right person.
+* Fixed combat power being overwritten with event points.
+* Fewer pop-ups while reviewing; they now appear only when you actually change a player match.
+
+### 🐻 Bear Tracking
+
+* Fixed row editing not picking up the ID you typed.
+* Adding an ID now confirms the player it matched.
+* Added a note that bear mails only list the top ~10 players by damage.
+
+### 🩺 Reliability & self-hosting
+
+* Fixed OCR not working properly on headless (cloud/VPS) servers.
+* Fixed high CPU usage and crashes on low-memory VPS hosts.
+* Fixed installs failing with "no space left" on some VPS hosts even when disk was actually free.
+* Snappier menus and general performance improvements, plus automatic cleanup of leftover update files.
+
+# 🛠️ Version v2.0.0
 
 ### 📋 TL;DR
 
