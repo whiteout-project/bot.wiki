@@ -1,5 +1,7 @@
 # 🛠️ Version v2.0.2 (Current)
 
+This patch fixes a few priority issues that cropped up after v2.0.1, mostly around running OCR on 512MB memory hosts, with contributions from @leoallday 
+
 ⚠️ Starting with this version, we are dropping the backwards-compatibility patch.zip attachment. This means you won't be able to upgrade directly to v2.0.2 from v1.2.0 or older versions. Anyone running such an old version is asked to migrate their data to a fresh bot install on the latest version.
 
 * 🧠 **Low-memory OCR mode** — auto-detects small (512 MB) hosts and processes screenshots one language at a time, so multi-language uploads no longer drive the bot out of memory
