@@ -14,6 +14,10 @@
    - [🧹 Post Installation](https://github.com/whiteout-project/bot/wiki/Post%E2%80%90Installation)
    - [🚩 Custom Flags](https://github.com/whiteout-project/bot/wiki/Optional-Flags)
 
+## Features
+   - [🐻 Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)
+   - [📸 Attendance Screenshot Upload](https://github.com/whiteout-project/bot/wiki/Attendance-OCR)
+
 ## Others
    - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
    - [⚠️ Common Issues](https://github.com/whiteout-project/bot/wiki/Common-Issues)
