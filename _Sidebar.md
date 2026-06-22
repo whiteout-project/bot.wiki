@@ -16,7 +16,7 @@
 
 ## Features
    - [🐻 Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)
-   - [📸 Attendance Screenshot Upload](https://github.com/whiteout-project/bot/wiki/Attendance-OCR)
+   - [📸 Attendance OCR](https://github.com/whiteout-project/bot/wiki/Attendance-OCR)
 
 ## Others
    - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
