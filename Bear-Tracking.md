@@ -38,7 +38,7 @@ Back on the Bear Tracking menu, **Settings** holds the configuration knobs (all 
 
 | Setting | What it does |
 |---|---|
-| ⏳ **Session Timeout** | How long the bot waits for more screenshots before it finalises a hunt (1-60 minutes). |
+| ⏳ **Session Timeout** | How long the bot waits for more screenshots before it finalizes a hunt (1-60 minutes). |
 | 🗑️ **Auto-Delete** | Deletes the uploaded screenshots after the hunt is saved, keeping the channel tidy. |
 | 🔒 **Add Permission** | Who may upload hunts - *admins only* or *everyone* in the channel. |
 | 👁️ **View Permission** | Who may view the saved charts and leaderboards. |
@@ -81,7 +81,7 @@ When screenshots land in the channel, the bot runs through these steps. You don'
 
 ### Uploading a hunt
 
-1. Post all the bear result screenshots for **one hunt** in the bear channel. Drop them together - the bot waits a short while (your Session Timeout) to collect everything before it finalizes.
+1. Post all the bear result screenshots for **one hunt** in the bear channel. Upload them around the same time - the bot waits a short while (your Session Timeout) to collect everything before it finalizes.
 2. The bot reads them and posts a **review** message.
 
 ### The review screen
@@ -123,4 +123,4 @@ From **Bear Damage** you can:
 
 ---
 
-_See also: **[Attendance Screenshot Upload (OCR)](Attendance-Screenshot-OCR)** for recording event participation from screenshots._
+_See also: **[Attendance OCR](Attendance-OCR)** for recording event participation from screenshots._
