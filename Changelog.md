@@ -44,6 +44,7 @@ This release adds Power history, brings Bear Trap into Attendance, and delivers 
 
 ### 🩺 Reliability & self-hosting
 
+* External OCR service (new) - you can now offload screenshot reading to an external OCR service instead of running the image-reading models on the bot host, which is a big help on small or low-memory machines. Set a URL under Maintenance -> External OCR (or the OCR_REMOTE_URL env var), or use the free shared service that's pre-filled as a suggestion; leave it blank to keep reading locally as before. Applies to both Bear and Attendance OCR.
 * You can now restart the bot from the Bot Health menu even while work (redemption, OCR, etc.) is in progress.
 * Bot Health now reports disk and memory against the container's quota (via cgroup) rather than the host machine.
 * Update system fixes - beta builds no longer flag the older stable release as an update.
