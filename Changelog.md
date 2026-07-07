@@ -1,4 +1,58 @@
-# 🛠️ Version v2.0.2 (Current)
+# 🛠️ Version v2.0.3 (Current)
+
+This release adds Power history, brings Bear Trap into Attendance, and delivers a batch of OCR, gift code, and self-hosting improvements and fixes.
+
+### 🐻 Bear Tracking
+
+* Bear hunts are now logged as Attendance events. Every bear submit creates or updates a matching "Bear Trap" attendance event automatically, so bear participation shows up in Attendance history, reports, and points alongside your other events. Edit or delete the hunt and its attendance event follows along.
+* Optional hunt time - set a time (UTC) on a bear hunt from the Edit Hunt screen, or leave it blank as before.
+* Now reads the in-game Damage Ranking reward pages, not just the result mail, so you can capture everyone's damage. Post the mail screenshot(s) plus a few ranking pages together for complete hunt data.
+* Much better reading of non-English names (Cyrillic, Chinese, Japanese, Korean and more) by lining up the number and name columns from separate reading passes, so decorated and non-Latin names land more often on the right member instead of going unmatched.
+
+### 📸 Attendance
+
+* The same non-Latin name improvement applies to Attendance screenshot reading.
+* Event reports now show friendly event names (e.g. "Bear Trap", "Canyon Clash") instead of internal keys like `[bear]`
+* The internal Session ID was removed from the report and exports to reduce clutter.
+
+### 💪 Power & Combat Power
+
+* New Power and Combat Power history tracking - see how a member's power and combat power have changed over time, with per-type history views.
+
+### 🎁 Gift Codes
+
+* New Redeem History and a configurable per-alliance Redemption Summary. After each redemption run, the bot can post a per-alliance summary to your gift code channel (up to three silent messages) so everyone can see how it went 
+* Turn it on under /settings -> Gift Codes -> Settings -> Redemption Summary and pick which results to include (redeemed, already redeemed, and/or failed), with failures grouped by reason and ID.
+* New Redemption History screen (under /settings -> Gift Codes) is a paginated, admin-only view of which accounts redeemed, already redeemed, or failed each code.
+* Simpler CAPTCHA setup - the CAPTCHA Settings menu is gone (the solver is always on). Set Test ID (can clear it to remove the ID) and Clear Redemption Cache moved onto the Gift Code Settings menu, which also shows solver status and stats inline.
+* Channel History Scan now auto-redeems and shares any valid codes it finds.
+* More reliable validation - codes go through a single, rate-spaced queue (at least 60s between tries per ID) with backoff, and the bot rotates to real alliance-member IDs when the test ID is inconclusive, so a dead or throttled test ID can no longer leave codes stuck.
+* Renamed the confusing "Pending" status to "Validating".
+* Reworked the periodic check to lock per-code and yield to new codes to fix codes getting stuck in Pending state.
+* Fixed codes discovered in your gift code channel not being shared with the distribution API.
+* Fixed reactivated (previously-invalidated) codes not redeeming properly.
+
+### 🤝 Alliance
+
+* Per-alliance State lock - tie an alliance to its State so members from the wrong State are prevented from being added or registered for the alliance.
+
+### 🔔 Notifications
+
+* Fixed a crash when editing a notification embed that had an empty title or author.
+* Added logging when a notification channel is missing or the bot lacks send permission, instead of failing silently.
+* Added a missing database migration for auto-disabled notifications.
+
+### 🩺 Reliability & self-hosting
+
+* You can now restart the bot from the Bot Health menu even while work (redemption, OCR, etc.) is in progress.
+* Bot Health now reports disk and memory against the container's quota (via cgroup) rather than the host machine.
+* Update system fixes - beta builds no longer flag the older stable release as an update.
+* The bot won't roll back to older code when one source is out of date.
+* Backups are checkpointed and built off the main loop, run once per cycle, and startup/orphan scans no longer repeat on every reconnect - lighter and snappier overall.
+* Fixed bulk member Remove and Transfer not posting to the activity log channel.
+* Large dead-code cleanup and general hardening across the alliance, gift, notification, minister, attendance, and bot cogs.
+
+# 🛠️ Version v2.0.2
 
 This patch fixes a few priority issues that cropped up after v2.0.1, mostly around running OCR on 512MB memory hosts, with contributions from @leoallday 
 
