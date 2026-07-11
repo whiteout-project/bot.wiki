@@ -15,8 +15,9 @@
    - [🚩 Custom Flags](https://github.com/whiteout-project/bot/wiki/Optional-Flags)
 
 ## Features
-   - [🐻 Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)
    - [📸 Attendance OCR](https://github.com/whiteout-project/bot/wiki/Attendance-OCR)
+   - [🐻 Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)
+   - [🎁 Gift Codes](https://github.com/whiteout-project/bot/wiki/Gift-Codes)
 
 ## Others
    - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
