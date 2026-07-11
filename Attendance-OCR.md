@@ -1,4 +1,4 @@
-# 📸 Attendance Screenshot Upload (OCR)
+# 📸 Attendance OCR
 
 Screenshot Upload lets you record **event participation** without typing names. Someone posts the in-game event mail/result screenshots in a channel, the bot reads them, matches the players to your roster, and saves the attendance for you to review and confirm.
 
@@ -26,8 +26,7 @@ Once the channel is created, follow these steps:
 2. On the Screenshot Upload menu, click **➕ Add Channel**.
 3. Pick the channel where people will post them (e.g. `#attendance`).
 
-That's it - the channel starts accepting **all supported event types** right away. The bot figures out which event each screenshot is on its own, so you
-rarely need to touch anything else. From the channel's edit screen you can fine-tune:
+That's it - the channel starts accepting **all supported event types** right away. The bot figures out which event each screenshot is on its own, so you rarely need to touch anything else. From the channel's edit screen you can fine-tune:
 
 | Option | What it does |
 |---|---|
@@ -60,6 +59,12 @@ When screenshots land in the channel, the bot does all of this automatically:
 
 7. **Save.** Confirmed rows are recorded as attendance for that event, ready for reports.
 
+### 🌐 External OCR service (optional)
+
+Reading the screenshots is the heavy part, and by default the bot does it **locally**, using memory and processing power on whatever machine hosts it. A Global Admin can instead hand that work off to an **External OCR service** under **Maintenance → External OCR Service**. The button shows **On** or **Off**, and opens a box for the service address - it comes pre-filled with the free shared service, and leaving it blank switches back to reading locally.
+
+This is worth turning on if your bot runs somewhere small, since it keeps the heavy reading off your own machine. If the service is ever unreachable, the bot quietly reads that screenshot locally instead, so nothing breaks. The same setting covers **Bear Tracking** too.
+
 ---
 
 ## 🙋 Using it day to day
@@ -67,8 +72,7 @@ When screenshots land in the channel, the bot does all of this automatically:
 ### Uploading
 
 1. Take the in-game screenshots for **one event** (see the table at the top for where each one lives).
-2. Post them **together** in the upload channel. Include the screenshot **header with its timestamp** - that's how the bot tells events apart and
-   tells registration from results.
+2. Post them **together** in the upload channel. Include the screenshot **header with its timestamp** - that's how the bot tells events apart and tells registration from results.
 3. The bot reads them and posts a **review** message.
 
 💡 **A few rules for clean reads:**
@@ -81,7 +85,7 @@ When screenshots land in the channel, the bot does all of this automatically:
 
 The review lists every player the bot found, with a mark showing how confident the match is. Fix anything that isn't right, then submit:
 
-* **Edit a row** (dropdown) - correct a misread name or number, or choose the right player for an uncertain match (by **name or ID**).
+* **Edit a row** (dropdown) - correct a misread name or number, delete the row (submit empty ID) or choose the right player for an uncertain match (by **name or ID**).
 * **Add Row** - add a player the OCR missed.
 * **Edit Event Info** - fix the event's date (for Canyon/Foundry, also the legion and alliance rank). Shows as **Set Date** for a Power Rankings snapshot.
 * **Time** - set the event's UTC time slot (only appears for Canyon/Foundry events that have one).
@@ -116,6 +120,9 @@ Once an event is saved, its participation shows up in the normal **Attendance** 
 **"Foundry/Canyon results are missing who registered."**
 * Upload the registration mail **and** the result mail in the same batch so the bot can pair them.
 
+**"Reading screenshots is slow, or the bot runs out of memory."**
+* Ask a Global Admin to turn on the **External OCR service** (Maintenance → External OCR Service). That moves the heavy reading off your bot's machine, and it falls back to local reading automatically if the service is down.
+
 ---
 
-_See also: **[Bear Tracking](Bear-Tracking)** for recording bear hunt damage from screenshots._
+_See also: **[Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)** for recording bear hunt damage from screenshots._
