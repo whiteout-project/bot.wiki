@@ -16,7 +16,9 @@
    - [📸 Attendance OCR](https://github.com/whiteout-project/bot/wiki/Attendance-OCR)
    - [🐻 Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)
    - [🎁 Gift Codes](https://github.com/whiteout-project/bot/wiki/Gift-Codes)
+   - [🆔 Member Registration](https://github.com/whiteout-project/bot/wiki/Member-Registration)
    - [🗺️ Member States](https://github.com/whiteout-project/bot/wiki/Member-States)
+   - [🔐 Permissions](https://github.com/whiteout-project/bot/wiki/Permissions)
 
 ## Others
    - [🛠️ Changelog](https://github.com/whiteout-project/bot/wiki/Changelog)
