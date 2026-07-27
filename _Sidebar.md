@@ -18,6 +18,7 @@
    - [📸 Attendance OCR](https://github.com/whiteout-project/bot/wiki/Attendance-OCR)
    - [🐻 Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)
    - [🎁 Gift Codes](https://github.com/whiteout-project/bot/wiki/Gift-Codes)
+   - [🗺️ Member States](https://github.com/whiteout-project/bot/wiki/Member-States)
 
 ## Others
    - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
