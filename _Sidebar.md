@@ -15,6 +15,8 @@
    - [🚩 Custom Flags](https://github.com/whiteout-project/bot/wiki/Optional-Flags)
 
 ## Features
+   - [📜 Alliance History](https://github.com/whiteout-project/bot/wiki/Alliance-History)
+   - [🛡️ Alliances](https://github.com/whiteout-project/bot/wiki/Alliances)
    - [📸 Attendance OCR](https://github.com/whiteout-project/bot/wiki/Attendance-OCR)
    - [🐻 Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)
    - [🎁 Gift Codes](https://github.com/whiteout-project/bot/wiki/Gift-Codes)
