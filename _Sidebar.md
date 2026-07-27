@@ -1,18 +1,14 @@
 # Index
 
 [🏠 Home](https://github.com/whiteout-project/bot/wiki)  
-[🛠️ Changelog](https://github.com/whiteout-project/bot/wiki/Changelog)
-
-## Prerequisites
-   - [📲 Creating a Discord Application](https://github.com/whiteout-project/bot/wiki/Creating-a-Discord-Application)
 
 ## Installation
+   - [📲 Creating a Discord Application](https://github.com/whiteout-project/bot/wiki/Creating-a-Discord-Application)
    - [🖥️ Local Installation](https://github.com/whiteout-project/bot/wiki/Local-Installation)
    - [📦 Docker Installation](https://github.com/whiteout-project/bot/wiki/Docker-Installation)
-
-## Post-Installation
    - [🧹 Post Installation](https://github.com/whiteout-project/bot/wiki/Post%E2%80%90Installation)
    - [🚩 Custom Flags](https://github.com/whiteout-project/bot/wiki/Optional-Flags)
+   - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
 
 ## Features
    - [📜 Alliance History](https://github.com/whiteout-project/bot/wiki/Alliance-History)
@@ -23,5 +19,5 @@
    - [🗺️ Member States](https://github.com/whiteout-project/bot/wiki/Member-States)
 
 ## Others
-   - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
+   - [🛠️ Changelog](https://github.com/whiteout-project/bot/wiki/Changelog)
    - [⚠️ Common Issues](https://github.com/whiteout-project/bot/wiki/Common-Issues)
