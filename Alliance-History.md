@@ -32,7 +32,7 @@ Pick whichever history you want to look at.
 The history fills itself in from things you and your admins are already doing:
 
 * **Furnace and Nickname** changes are recorded when a member is edited - through **Edit** or **Bulk Edit** on the member list, or by importing a spreadsheet with Name and Furnace columns. Rename a member or bump their level and the change is written to history straight away.
-* **Power and Combat Power** changes come from the **power screenshots** your admins upload (the same screenshot flow used for Power Rankings). When a new power number replaces an older one, the bot records the change and works out the percentage difference.
+* **Power and Combat Power** changes come from the **screenshots** your admins upload - see **[Attendance OCR](Attendance-OCR)**, which handles Power Rankings snapshots as well as Foundry and Canyon registration mails. When a new power number replaces an older one, the bot records the change and works out the percentage difference.
 
 ⚠️ The gift code service stopped handing out player names and furnace levels, so the bot can no longer notice those changes on its own - it only knows what you tell it. Keep names and levels up to date on the member list and your furnace and nickname history keeps building as before. Power history is unaffected, since it has always come from screenshots.
 
@@ -75,11 +75,7 @@ The same little badges appear everywhere power changes are shown:
 | ➡️ **0%** | No change from the previous number |
 | 🆕 | First power number we've recorded for this member (nothing to compare to yet) |
 
----
-
-## 👀 Where else you'll see the change percentage
-
-You don't have to open the history view to notice power changes - the percentage shows up in two more places automatically:
+The percentage shows up in two more places automatically:
 
 * **Right after you upload a power screenshot.** When the bot applies the new numbers, the result it shows lists each member with their ⬆️/⬇️ percentage next to them, so you can see at a glance who grew and who dropped since last time.
 * **In 📊 Power Rankings.** Each member's line carries a small badge showing their most recent change, so the rankings double as a quick "who's moving" board.
@@ -92,15 +88,6 @@ Any single-member history you open has a **📢 Post to Channel** button. Use it
 
 ---
 
-## 🔙 Getting around
-
-* **🔙 Back** always takes you one step back (for example, from a member's history back to the member list).
-* **🔙 Back to Hub** jumps straight back to the alliance menu.
-
-You're never left on a dead-end screen - there's always a way back.
-
----
-
 ## ❓ Quick answers
 
 * **A member shows 🆕 instead of a percentage.** That just means it's the first power number we've stored for them. The next time their power is updated, you'll get a real percentage.
@@ -110,4 +97,4 @@ You're never left on a dead-end screen - there's always a way back.
 
 ---
 
-_See also: **[Alliances](Alliances)** for editing members and keeping names and levels current._
+_See also: **[Alliances](Alliances)** for editing members and keeping names and levels current, and **[Attendance OCR](Attendance-OCR)** for the screenshot uploads that fill in power and combat power._
