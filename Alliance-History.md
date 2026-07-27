@@ -34,7 +34,7 @@ The history fills itself in from things you and your admins are already doing:
 * **Furnace and Nickname** changes are recorded when a member is edited - through **Edit** or **Bulk Edit** on the member list, or by importing a spreadsheet with Name and Furnace columns. Rename a member or bump their level and the change is written to history straight away.
 * **Power and Combat Power** changes come from the **screenshots** your admins upload - see **[Attendance OCR](Attendance-OCR)**, which handles Power Rankings snapshots as well as Foundry and Canyon registration mails. When a new power number replaces an older one, the bot records the change and works out the percentage difference.
 
-⚠️ The gift code service stopped handing out player names and furnace levels, so the bot can no longer notice those changes on its own - it only knows what you tell it. Keep names and levels up to date on the member list and your furnace and nickname history keeps building as before. Power history is unaffected, since it has always come from screenshots.
+⚠️ The Gift Redemption API stopped handing out player names and furnace levels, so the bot can no longer notice those changes on its own - it only knows what you tell it. Keep names and levels up to date on the member list and your furnace and nickname history keeps building as before. Power history is unaffected, since it has always come from screenshots.
 
 Because Combat Power is only visible in-game during **Foundry registration** (roughly once every two weeks), expect its history to update far less often than the others - that's normal.
 
@@ -79,10 +79,6 @@ The percentage shows up in two more places automatically:
 
 * **Right after you upload a power screenshot.** When the bot applies the new numbers, the result it shows lists each member with their ⬆️/⬇️ percentage next to them, so you can see at a glance who grew and who dropped since last time.
 * **In 📊 Power Rankings.** Each member's line carries a small badge showing their most recent change, so the rankings double as a quick "who's moving" board.
-
----
-
-## 📢 Posting history to a channel
 
 Any single-member history you open has a **📢 Post to Channel** button. Use it to drop that history into a chosen channel so the whole alliance (or your leadership channel) can see it - handy for celebrating a big jump or reviewing someone's progress together. Pick the channel from the list and the bot posts it for you.
 
