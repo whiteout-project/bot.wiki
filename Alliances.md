@@ -1,0 +1,164 @@
+# 🛡️ Alliances
+
+The Alliances area is where you set up your alliance (or alliances) in the bot and manage who's in them. You add players by their in-game ID, the bot works out which state they're in, and you fill in their names and furnace levels yourself.
+
+This is the foundation for almost everything else: Gift Codes, Bear Tracking, Attendance, and more all work off the member lists you build here. This page walks you through setting it up.
+
+Note that if you want to add everyone in your alliance, you will need to go through the manual process of gathering everyone's player IDs. This is a bit tedious, but only needs to be done once. You can also have your members register themselves for the alliance using `/register` or setting up an ID Channel for them.
+
+⚠️ The gift code service no longer hands out player names or furnace levels, so the bot cannot look them up or refresh them automatically. New members start as `Player 12345678` until you rename them - see **Naming your members** below.
+
+---
+
+## 🧭 Where to find it
+
+Run `/settings` and open **Alliances**. The Alliances hub shows an overview, an alliance selection dropdown, and these buttons controlling global settings:
+
+* **Add Alliance** - create a new alliance (Server Admin or higher).
+* **Self-Registration** - let players add themselves to an alliance.
+* **Transfer Members** - move members from one alliance to another.
+* **Export Members** - export a roster to a spreadsheet file.
+* **Member States** - fill in and fix the states that gift code redemption needs.
+* **Main Menu** - back to the Settings menu.
+
+Buttons above your permission level are greyed out.
+
+### The alliance hub
+
+Pick an alliance from the dropdown to open the respective alliance's hub. From here you manage that alliance:
+
+* **Manage Members** - view, add, name, transfer, export, and remove members.
+* **Channel Setup** - set this alliance's ID Channel, Activity Log, and Redemption Log channels.
+* **Edit Name** - rename the alliance.
+* **Set State** - set the alliance's home state (used for redemption and for new members).
+* **State Lock: On/Off** - when on, only players in the home state can be added.
+* **Auto-remove Transfers: On/Off** - when on, members who leave the home state are removed automatically.
+* **History** - furnace-level and nickname changes over time.
+* **Power Rankings** - members ranked by power/combat power.
+* **Back** - return to the Alliances hub.
+* **Delete Alliance** - permanently remove this alliance and all its data.
+
+---
+
+## 🛠️ Setting it up
+
+1. **🛡️ Create your alliance _(required)_** Click **Add Alliance** and enter a **name**. There's one optional field, **State #** - this is the alliance's *home state*, used to work out new members' states and to redeem their codes. It does not restrict who can join on its own; leave it blank and you can set it later.
+
+2. **👥 Add your members _(required)_** Open the alliance, click **Manage Members**, then **Add Members**, and paste your players' IDs (see below). The bot checks each ID against the alliance's home state and adds them.
+
+3. **✏️ Name your members _(recommended)_** New members arrive as `Player 12345678`. Use **Edit** for one member, **Bulk Edit** for many, or import a spreadsheet that has a Name column. The member list tells you how many are **Unnamed** and can filter down to just those.
+
+4. **📢 Set up channels _(optional)_** Use **Channel Setup** to pick up to three per-alliance channels: an **ID Channel** (where people can post IDs to add them to your alliance), an **Activity Log** (member additions and removals), and a **Redemption Log** (gift code redemption progress and summaries).
+
+5. **⚙️ Lock the state or auto-remove transfers _(optional)_** Turn on **State Lock** if only players from your state should ever be added, and **Auto-remove Transfers** if members who move to another state should drop off the roster on their own.
+
+---
+
+## ⚙️ How it works behind the scenes
+
+The bot no longer polls a player service on a schedule. Everything below happens as a side effect of adding members and redeeming gift codes.
+
+1. **Work out the state when a member is added.** Gift code redemption needs each member's state, so when you add someone the bot checks their ID against the alliance's home state. If they're in it, they're saved with that state; if not, their state is filled in later by **Member States** (or you can type it in yourself).
+
+2. **Keep states honest during redemption.** Every redemption tells the bot whether the stored state is still right. A member who has transferred is flagged and collected on the **Wrong States** screen under **Member States**, ready for you to correct.
+
+3. **Catch up on missed codes.** As soon as a member's state is corrected, the bot automatically redeems any still-valid codes they missed while it was wrong.
+
+4. **Remove transfers, only if you asked for it.** With **Auto-remove Transfers** on, a member shown to have left the alliance's home state is removed and the removal is written to your Activity Log. This is off unless you turn it on, and it never applies to multistate alliances.
+
+5. **Names and furnace levels stay as you set them.** Nothing overwrites them, so what you type is what sticks - and every change you make is recorded in **History**.
+
+Note: the bot cannot discover new in-game members for you. Either add new players yourself, or let them self-register.
+
+---
+
+## 🙋 Using it day to day
+
+### Adding members
+
+Open the alliance, click **Manage Members**, then **Add Members**. In the box you can paste any of: a single ID, several IDs separated by commas or on separate lines, or a whole CSV/TSV export. You'll see a live progress message with three running tallies - **Successfully Added**, **Failed** (IDs that were invalid or in the wrong state), and **Already Exists** - and for a large batch the bot may send you the final result by direct message.
+
+If your pasted data (or the file behind the **Import** button) has a header row with **Name**, **Furnace**, or **State** columns, those values are applied as the members are added - the quickest way to bring in a full roster complete with names.
+
+### The member list
+
+The **Manage Members** screen is your roster. Each member shows their nickname, furnace level (e.g. "FC 10-4"), ID, and state. The controls:
+
+* **Sort** - cycle through furnace level, name, ID, or state order.
+* **Filter / Clear Filter** - narrow the list by name, ID, or state.
+* **Unnamed (n)** - show only the members still called `Player 12345678`.
+* **Add Members** - add by ID or paste a list.
+* **Select IDs** - pick several members at once by pasting their IDs.
+* **Edit** - set the selected member's name, furnace level, and state.
+* **Bulk Edit** - set many members at once, one `id, name, level, state` per line.
+* **Remove (n)** - remove the members you've selected.
+* **Transfer (n)** - move the selected members to another alliance.
+* **Import / Export** - bulk-import from a CSV file, or export the current view to a spreadsheet.
+* **Back** - return to the alliance hub.
+
+### Naming your members
+
+Because names can't be looked up any more, you fill them in. Three ways, pick whichever suits the job:
+
+* **One member** - select them and press **Edit**. Name, furnace level, and state are all in one small form; leave a field blank to keep it as it is.
+* **Many at once** - press **Bulk Edit** and type one member per line as `id, name, level, state`. The box comes pre-filled with the members you're looking at, so it's usually a matter of typing over the placeholders.
+* **From a spreadsheet** - **Export** the alliance, fill in the Name (and Furnace/State) columns, then **Import** the file back.
+
+Furnace levels accept either the number or the in-game label, so `80` and `FC 10` both work.
+
+### Removing and transferring members
+
+To remove members, select them and click **Remove (n)**, then **Confirm Remove** - this is permanent. To move members to a different alliance, select them and click **Transfer (n)**, then choose the target alliance. A transfer is instant and clean: the member leaves the old alliance the moment they join the new one, so they're never counted in both.
+
+### History and rankings
+
+**History** keeps a record of each member's **Furnace Changes** and **Nickname Changes** (showing old ➜ new with the date), which you can filter to the last 24 hours, the last 7 days, or a custom window like `3d` or `2mo`. **Power Rankings** lists your members from highest power down, with combat power and attendance alongside.
+
+### Letting players register themselves
+
+Instead of adding everyone by hand, you can let players add themselves two ways:
+
+* **/register** - a player runs `/register <id> <alliance>` to link their in-game ID to their Discord account. This is off by default; turn it on with the **Self-Registration** toggle (Global Admin).
+* **ID Channel** - set a channel under **Channel Setup → ID Channel**; players then just post their numeric in-game ID in that channel and the bot adds them and replies with their details.
+
+💡 For a **multistate** alliance there's no single home state to fall back on, so both routes ask for the state too: players post `12345678 245` in the ID Channel, or pass the state to `/register`.
+
+---
+
+## ⚙️ Per-alliance options
+
+These sit on the alliance's own hub (all available to an admin of that alliance):
+
+| Option | What it does |
+|---|---|
+| 🌐 **Set State** | The alliance's **home state**. Used to redeem codes and to work out new members' states. On its own it never rejects anyone. |
+| 🔒 **State Lock** | When on, only players in the home state can be added to this alliance. Set a home state first, then flip the lock on. Off by default. |
+| 🚪 **Auto-remove Transfers** | When on, a member shown by redemption to have left the home state is removed and logged. Off by default, and ignored for multistate alliances. |
+
+Channels are set separately under **Channel Setup**: the **ID Channel** (self-registration), the **Activity Log** (member additions and removals), and the **Redemption Log** (gift code redemption progress and summaries).
+
+---
+
+## ❓ Tips & troubleshooting
+
+**"I added an ID but it came back as Failed."**
+* Either the number isn't a valid in-game player ID, or the player isn't in this alliance's state (with **State Lock** on, that's a hard no). Failed and already-added IDs are listed separately on the progress message, so you can see exactly which ones didn't go in.
+
+**"All my new members are called Player 12345678."**
+* That's expected - names can't be looked up any more. Use the **Unnamed (n)** filter on the member list, then **Edit** or **Bulk Edit** to fill them in. They stay as you set them.
+
+**"A member's state is wrong."**
+* Redemption spots this on its own and files them under **Member States → Wrong States**, where you can set the right state (individually or for a whole transferred group). Fixing it also redeems the codes they missed.
+
+**"A member vanished from my list."**
+* If **Auto-remove Transfers** is on for that alliance, a member who left its state is removed automatically - check the Activity Log for the entry. If it was a mistake, just add them back by ID.
+
+**"Players say `/register` doesn't work."**
+* Self-registration is off by default. Turn on the **Self-Registration** toggle (Global Admin) before players can use `/register` or an ID Channel.
+
+**"I can't click Add Alliance or Transfer Members."**
+* Those actions need Server Admin or higher. Greyed-out buttons are ones above your permission level.
+
+---
+
+_See also: **[Member States](Member-States)** for filling in and fixing member states, and **[Alliance History](Alliance-History)** for the change log._
