@@ -1,4 +1,16 @@
-# 🛠️ Version v2.1.1 (Current)
+# 🛠️ Version v2.1.2 (Current)
+
+A quick patch fixing alliance creation and deletion on new bot installs, plus a few improvements to member registration and unblocking setup on limited hosts that don't have capacity to run RapidOCR for Bear Track / Attendance features.
+
+Note that we have a freely accessible external OCR Service hosted at https://ocr.whiteout-bot.com that you can use if your hosting provider cannot accommodate local OCR.
+
+* 🛡️ **Creating and deleting an alliance works again on a new install** - creating an alliance failed with "table alliancesettings has no column named start_time", and the delete flow still referenced an invalid-ID tracking table that no longer exists, so it errored out before removing anything
+* 📦 **OCR is now optional at install time** - if onnxruntime or RapidOCR can't be built (common on low-memory hosts), the bot boots anyway with screenshot reading switched off and tells you so. Point it at an External OCR Service to turn it back on
+* 🆔 **Players can register their own name and level** - both `/register` and the ID Channel now accept a name and furnace level alongside the ID, so new members don't enter the roster as `Player 12345678`
+* 💬 **Clearer ID Channel guidance** - the channel setup screen and the reply to an unreadable post now show the exact format for that alliance, depending on whether it spans one state or several
+* 🔐 **Member States is now Global Admin only** - its buttons act on every alliance, so it's no longer reachable by server or alliance admins
+
+# 🛠️ Version v2.1.1
 
 This release finishes the move to the new gift-code system: state detection is out of the redemption path, members whose state the game rejects are collected for you to fix, and the last remnants of alliance sync are gone.
 
