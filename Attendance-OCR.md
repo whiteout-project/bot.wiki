@@ -11,24 +11,27 @@ It currently supports screenshots from these sources:
 | **Power Rankings** | Alliance → Power Rankings |
 | **Alliance Showdown** | Mail → Alliance → *Alliance Showdown Ranking* |
 
-For **Foundry Battle** and **Canyon Clash**, it's recommended to upload **both** the registration mail *and* the result mail together - the bot matches who signed up against who scored in order to determine who attended, records their scores, and takes a snapshot of their power/combat power (Foundry/Canyon Registration) all in one go.
-
-You don't need to be technical to set this up. This page will walk you through it.
+For **Foundry Battle** and **Canyon Clash**, it's recommended to upload **both** the registration mail *and* the result mail together. The bot matches who signed up against who scored in order to determine who attended, records their scores, and takes a snapshot from the registration mail all in one go: combat power for **Foundry Battle**, power for **Canyon Clash**.
 
 ---
 
-## 🛠️ Setting up a channel (one time)
+## 🧭 Where to find it
 
-You'll need a channel to upload the screenshots - creating a dedicated one is recommended.
+Run `/settings`, open **Attendance**, pick your alliance, and choose **📥 Screenshot Upload**. That screen is where you register the channels the bot watches for event screenshots, and where you edit the ones you already have.
+
+---
+
+## 🛠️ Setting it up
+
+You'll need a channel to upload the screenshots. Creating a dedicated one is recommended.
 
 Once the channel is created, follow these steps:
-1. Run `/settings`, open **Attendance**, pick your alliance, and choose **📥 Screenshot Upload**.
-2. On the Screenshot Upload menu, click **➕ Add Channel**.
-3. Pick the channel where people will post them (e.g. `#attendance`).
+1. On the Screenshot Upload menu, click **➕ Add Channel**.
+2. Pick the channel where people will post them (e.g. `#attendance`).
 
-That's it - the channel starts accepting **all supported event types** right away. The bot figures out which event each screenshot is on its own, so you rarely need to touch anything else. From the channel's edit screen you can fine-tune:
+That's it. The channel starts accepting **all supported event types** right away. The bot figures out which event each screenshot is on its own, so you rarely need to touch anything else. From the channel's edit screen you can fine-tune:
 
-| Option | What it does |
+| Option | Description |
 |---|---|
 | 🗂️ **Accepted event types** | Turn individual events on/off for this channel (all on by default). |
 | 📄 **Info message / Pin** | Posts (and optionally pins) a helper message that explains what to upload. |
@@ -41,11 +44,11 @@ That's it - the channel starts accepting **all supported event types** right awa
 
 ---
 
-## ⚙️ How it works behind the scenes
+## ⚙️ How it works
 
 When screenshots land in the channel, the bot does all of this automatically:
 
-1. **Capture.** Someone posts the in-game event screenshots. The bot reads every image attached. If the channel has keywords set, the message text must include one of them or the upload is ignored.
+1. **Capture.** Someone posts the in-game event screenshots. The bot reads every image attached.
 
 2. **Identify the event.** The bot reads the uploaded screenshots in whatever order you sent them until it recognizes one, then works out which event it is (Foundry, Canyon, Power Rankings, Showdown) and whether it's a *registration* mail or a *results* mail, and routes the batch to the right reader.
 
@@ -53,7 +56,7 @@ When screenshots land in the channel, the bot does all of this automatically:
 
 4. **Match names to your roster.** Each name is compared against your alliance's member list to find who it belongs to. Stylized "fancy" letters are converted back to normal ones first, so decorated names still match. For Foundry and Canyon, registered players are matched up with their results.
 
-5. **Use what it has learned.** Names it can't read cleanly are checked against its memory of ones you've identified before - so a name only needs your help **once**.
+5. **Use what it has learned.** Names it can't read cleanly are checked against its memory of ones you've identified before, so a name only needs your help **once**.
 
 6. **Review and confirm.** You see the rows and fix anything that needs it (see below).
 
@@ -61,7 +64,7 @@ When screenshots land in the channel, the bot does all of this automatically:
 
 ### 🌐 External OCR service (optional)
 
-Reading the screenshots is the heavy part, and by default the bot does it **locally**, using memory and processing power on whatever machine hosts it. A Global Admin can instead hand that work off to an **External OCR service** under **Maintenance → External OCR Service**. The button shows **On** or **Off**, and opens a box for the service address - it comes pre-filled with the free shared service, and leaving it blank switches back to reading locally.
+Reading the screenshots is the heavy part, and by default the bot does it **locally**, using memory and processing power on whatever machine hosts it. A Global Admin can instead hand that work off to an **External OCR service** under **Maintenance → External OCR Service**. The button shows **On** or **Off**, and opens a box for the service address. It comes pre-filled with the free shared service, and leaving it blank switches back to reading locally.
 
 This is worth turning on if your bot runs somewhere small, since it keeps the heavy reading off your own machine. If the service is ever unreachable, the bot quietly reads that screenshot locally instead, so nothing breaks. The same setting covers **Bear Tracking** too.
 
@@ -72,12 +75,11 @@ This is worth turning on if your bot runs somewhere small, since it keeps the he
 ### Uploading
 
 1. Take the in-game screenshots for **one event** (see the table at the top for where each one lives).
-2. Post them **together** in the upload channel. Include the screenshot **header with its timestamp** - that's how the bot tells events apart and tells registration from results.
+2. Post them **together** in the upload channel. Include the screenshot **header with its timestamp**: that's how the bot tells events apart and tells registration from results.
 3. The bot reads them and posts a **review** message.
 
 💡 **A few rules for clean reads:**
 * One event per upload - don't mix screenshots from different events.
-* Upload the registration **and** result mail together for Foundry / Canyon.
 * Set your in-game interface language to **English** before screenshotting - other languages aren't supported yet.
 * Finish (save) your current event before starting the next upload.
 
@@ -96,33 +98,27 @@ The review lists every player the bot found, with a mark showing how confident t
 When you edit a row with no/uncertain match, you can **replace the name with the player's ID** and submit. This will:
 1. If the ID is already in this channel's alliance, match the row to them directly.
 2. If the bot doesn't know the ID yet, it looks the player up (like the `/w` command) and adds them to the alliance, then matches the row to them.
-3. If the ID belongs to a *different* alliance, it still matches the row to that player but leaves them where they are - it won't move anyone between alliances.
+3. If the ID belongs to a *different* alliance, it still matches the row to that player but leaves them where they are. It won't move anyone between alliances.
 
-OCR isn't perfect - always give the rows a quick check before submitting. Every correction you make is remembered for next time, so you don't have to keep fixing the same issues.
+OCR isn't perfect, so always give the rows a quick check before submitting.
 
 ### Reports
 
-Once an event is saved, its participation shows up in the normal **Attendance** reports and player history - the same as attendance you'd mark by hand.
+Once an event is saved, its participation shows up in the normal **Attendance** reports and player history, the same as attendance you'd mark by hand.
 
 ---
 
 ## ❓ Tips & troubleshooting
 
 **"The bot isn't reacting to my screenshots."**
-* Confirm the channel is registered under **Attendance → Screenshot Upload**, that the event type is enabled for it, and that you posted an *image* (not a link). If **Uploaders** is set to *admins only*, regular members can't upload.
+* Confirm the channel is registered under **Attendance → Screenshot Upload**, that the event type is enabled for it, and that you posted an *image* (not a link). If **Uploaders** is set to *admins only*, regular members can't upload. If it still does nothing, ask us on [Discord](https://discord.gg/apYByj6K2m).
 
 **"It picked the wrong event."**
-* Make sure the screenshot's **header and timestamp** are visible and the in-game language is **English**. If a specific event is consistently mis-detected, an admin can add a **Keyword** for it on the channel's edit screen.
-
-**"A player didn't match."**
-* Fix it on the review screen by typing their name or ID - the bot remembers the correction so the same screenshot text matches automatically next time. Make sure the player is actually in the alliance roster.
-
-**"Foundry/Canyon results are missing who registered."**
-* Upload the registration mail **and** the result mail in the same batch so the bot can pair them.
+* Make sure the screenshot's **header and timestamp** are visible and the in-game language is **English**.
 
 **"Reading screenshots is slow, or the bot runs out of memory."**
 * Ask a Global Admin to turn on the **External OCR service** (Maintenance → External OCR Service). That moves the heavy reading off your bot's machine, and it falls back to local reading automatically if the service is down.
 
 ---
 
-_See also: **[Bear Tracking](https://github.com/whiteout-project/bot/wiki/Bear-Tracking)** for recording bear hunt damage from screenshots._
+_See also: **[Bear Tracking](Bear-Tracking)** for recording bear hunt damage from screenshots._

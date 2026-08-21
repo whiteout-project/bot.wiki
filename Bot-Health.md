@@ -18,7 +18,7 @@ Run `/settings`, open **Maintenance**, then press **Bot Health**. You will land 
 * **Reload Cogs** - reload the bot's feature code from disk without restarting the whole bot.
 * **Restart Bot** - stop the bot and relaunch it, after a confirmation step.
 * **Clear Queue** - remove stuck or piled-up jobs from the bot's work queue.
-* **Settings** - set when automatic nightly cleanup runs and who gets alerted about problems.
+* **Settings** - set when the automatic nightly cleanup runs, which day of the month the deep cleanup falls on, and who gets a direct message once that deep cleanup finishes.
 * **Back** - return to the Maintenance menu.
 
 A green screen means everything is healthy. A yellow tint and a warning icon next to a line mean "Attention Needed"; a red tint means "Issues Detected". Healthy lines are left unmarked on purpose, so only the items that actually need you stand out.
@@ -27,42 +27,42 @@ A green screen means everything is healthy. A yellow tint and a warning icon nex
 
 ## 📋 Reading the dashboard
 
-The three panels each cover one area. Here is what every line means in plain terms, and when a colour there is worth acting on.
+The three panels each cover one area. Here is what every line means, and when a colour is worth acting on.
 
-### Health - the outside services
+### Health
 
-| Line | What it tells you |
+| Line | Description |
 |---|---|
-| **Overall** | The single summary of everything below: **Healthy**, **Attention Needed**, or **Issues Detected**. If this is green, you can stop reading. |
+| **Overall** | The summary: **Healthy**, **Attention Needed**, or **Issues Detected**. If this is green, your bot is probably healthy. |
 | **Redemption API** | Whether the game company's gift-code service (the one that actually hands rewards to your members) is reachable. "Online" is good. "Reachable, rate-limited" means it answered but asked the bot to slow down, which is normal and clears itself. "Timeout", "Connection failed", or an error means the bot currently can't reach it. |
 | **Distribution API** | Whether the shared community code pool (where bots swap working gift codes with each other) is reachable. Same wording as above. If this is down, you simply stop receiving new codes from other bots until it's back; your own redemptions are unaffected. |
-| **OCR Engines** | The screenshot-reading engines the bot uses for attendance and bear-damage scans. "Text-reading", in plain terms. It shows how many are configured and how many are in use right now, or "Not configured" if this bot doesn't use them. |
+| **OCR Engines** | The screenshot-reading engines the bot uses for attendance and bear-damage scans. It shows how many are configured and how many are in use right now, or "Not configured" if this bot doesn't use them. |
 
 💡 A rate-limited or briefly unreachable Redemption API is the single most common yellow you'll see, and it almost always fixes itself within minutes. Only worry (and contact support)  if it stays red for a long stretch while codes are failing to redeem.
 
-### System - the host and the bot process
+### System
 
-| Line | What it tells you |
+| Line | Description |
 |---|---|
 | **Uptime** | How long the bot has been running since it last started, like "2d 5h 13m". A very small number here means it restarted recently. |
 | **Latency** | The round-trip messaging delay between the bot and Discord, in milliseconds (ms). Low is good. A high number that stays high can make the bot feel sluggish and is usually Discord's side or a slow host. |
 | **Cogs** | How many feature modules ("cogs") are loaded. Just a count; useful mainly to confirm nothing failed to load after an update. |
 | **Python** | The Python version the bot runs on and the kind of host it's on (for example "Container" or "Windows"). Handy to quote when asking for help. |
-| **Memory** | Shown only when the bot runs in a container: how much memory (RAM, the host's short-term working memory) it's using against its limit. A high percentage that keeps climbing is worth watching. |
+| **Memory** | Shown only when the bot runs in a container: how much RAM it's using against its limit. A high percentage that keeps climbing is worth watching. |
 | **Queue** | The bot's background work queue: how many jobs are **queued** (waiting), **active** (running now), and **failed**. A pile of failed or stuck-queued jobs is what the **Clear Queue** button is for. |
 
-### Storage - space on disk
+### Storage
 
-| Line | What it tells you |
+| Line | Description |
 |---|---|
 | **Disk** | How much storage space is used and free on the host (or, in a container, the bot's own space against its quota). This turns yellow, then red, as free space runs low. |
-| **Databases** | The combined size of the bot's databases (its saved data). Large is not automatically bad, but a big yellow here is a hint to run cleanup. |
-| **Logs** | The size of the bot's log files (its diary of what it did), and a count of any old leftover log files. Cleanup archives those away. |
+| **Databases** | The combined size of the bot's databases. Large is not automatically bad, but a big yellow here is a hint to run cleanup. |
+| **Logs** | The size of the bot's log files, and a count of any old leftover log files. Cleanup archives those away. |
 | **Dependencies** | The software packages the bot needs, checked against its own required list. "All OK" is what you want. "Missing" or "outdated" usually means an update didn't finish installing cleanly. |
 
 ---
 
-## ⚙️ How it works behind the scenes
+## ⚙️ How it works
 
 Most of what the dashboard shows is kept fresh for you automatically, so opening it is instant and never hangs.
 
@@ -106,7 +106,7 @@ The bot runs slow jobs (like redeeming a code for every member) through a backgr
 
 Press **Settings** to open a small form.
 
-| Setting | What it does |
+| Setting | Description |
 |---|---|
 | **Daily Cleanup Time (HH:MM UTC)** | The time each day the automatic tidy-up runs, entered as `HH:MM` in UTC. Defaults to `03:00`. Pick a quiet hour. |
 | **Monthly Deep Cleanup Day (1-28, 0=off)** | The day of the month for the optional heavier database compaction. Enter `0` to leave it off, which is the default and fine for most alliances. |
@@ -120,6 +120,10 @@ Press **Settings** to open a small form.
 * Usually not. "Reachable, rate-limited" is the game company's service asking the bot to slow down, and it clears itself. A brief "Timeout" or "Connection failed" is often a passing network blip. The reading is cached and refreshed hourly (and again whenever you open the dashboard), so it can lag the live service by a few minutes. Only treat it as a real problem if it stays red for a long time while your redemptions are actually failing.
 
 * In that case, if you are running the bot on a VPS, your host's IP might be rate-limited from other bots going out from the same IP. Try asking the provider to move your bot to another host or IP.
+
+* The `Could not reach Gift Code Redemption API` line in the bot's console is printed while the bot starts and is never updated afterwards. It records how that one check went at that one moment, and redemptions made later do not consult it, so a bot that printed it can still be redeeming codes perfectly well. Judge redemption by whether codes are actually redeeming, not by that line.
+
+* Some hosts start the bot with a `--proxy` option, which routes the bot's traffic to the game through another server. If that proxy isn't working, redemptions fail while this line can still read "Online", because the status check doesn't go through the proxy. On a hosting panel, open the bot's startup page, remove the `--proxy` option and any address after it, then start the bot again.
 
 **"The Distribution API is down. Will my members miss codes?"**
 * No. That's only the shared pool where bots share codes with each other, so while it's unreachable you just won't pick up new gift codes automatically. Codes you add yourself and codes posted in your gift channel still work, and redemptions to your members are unaffected.

@@ -7,15 +7,13 @@ Alliance History keeps a running record of how your members change over time and
 * ⬆️ **Power** - when a member's total power goes up or down.
 * 📊 **Combat Power** - when a member's combat power changes.
 
-You never write history entries yourself. Whenever one of these values changes - because you edited it, or because a screenshot brought in new numbers - the bot records the old value, the new value, and the date on its own.
+You never write history entries yourself. Whenever one of these values changes, because you edited it or because a screenshot brought in new numbers, the bot records the old value, the new value, and the date on its own.
 
 ---
 
 ## 🧭 Where to find it
 
-Run `/settings`, pick the alliance you want, and click **📜 History**. (It sits right next to **📊 Power Rankings** in the alliance menu.)
-
-You'll land on a screen with four history buttons plus a way back:
+Run `/settings`, pick the alliance you want, and click **📜 History**, with these buttons:
 
 * 🔥 **Furnace Changes**
 * ✏️ **Nickname Changes**
@@ -23,26 +21,24 @@ You'll land on a screen with four history buttons plus a way back:
 * 📊 **Combat Power Changes**
 * 🔙 **Back to Hub**
 
-Pick whichever history you want to look at.
-
 ---
 
 ## 🔎 Where the numbers come from
 
 The history fills itself in from things you and your admins are already doing:
 
-* **Furnace and Nickname** changes are recorded when a member is edited - through **Edit** or **Bulk Edit** on the member list, or by importing a spreadsheet with Name and Furnace columns. Rename a member or bump their level and the change is written to history straight away.
-* **Power and Combat Power** changes come from the **screenshots** your admins upload - see **[Attendance OCR](Attendance-OCR)**, which handles Power Rankings snapshots as well as Foundry and Canyon registration mails. When a new power number replaces an older one, the bot records the change and works out the percentage difference.
+* **Furnace and Nickname** changes are recorded when a member is edited: through **Edit** or **Bulk Edit** on the member list, or by importing a spreadsheet with Name and Furnace columns. Rename a member or bump their level and the change is written to history straight away.
+* **Power and Combat Power** changes come from the **screenshots** your admins upload. See **[Attendance OCR](Attendance-OCR)**, which handles Power Rankings snapshots as well as Foundry and Canyon registration mails. When a new power number replaces an older one, the bot records the change and works out the percentage difference.
 
-⚠️ The Gift Redemption API stopped handing out player names and furnace levels, so the bot can no longer notice those changes on its own - it only knows what you tell it. Keep names and levels up to date on the member list and your furnace and nickname history keeps building as before. Power history is unaffected, since it has always come from screenshots.
+⚠️ The Gift Redemption API stopped handing out player names and furnace levels, so the bot can no longer notice those changes on its own; it only knows what you tell it. Keep names and levels up to date on the member list (through **Edit**, **Bulk Edit**, or a spreadsheet import) and your furnace and nickname history keeps building as before. Power history is unaffected, since it has always come from screenshots.
 
-Because Combat Power is only visible in-game during **Foundry registration** (roughly once every two weeks), expect its history to update far less often than the others - that's normal.
+Because Combat Power is only visible in-game during **Foundry registration** (roughly once every two weeks), expect its history to update far less often than the others. That's normal, not a fault.
 
 ---
 
 ## 🔥 Furnace Changes and ✏️ Nickname Changes
 
-These two work the same way. After you open one of them you can look at the history in a few ways:
+Both work the same way:
 
 * **Pick a member** from the dropdown to see that one person's full change history, newest first.
 * **🔍 Search by ID** if you know the member's game ID and don't want to scroll.
@@ -58,39 +54,22 @@ A member's furnace history shows each step as `old level ➜ new level` with the
 
 ## ⬆️ Power Changes and 📊 Combat Power Changes
 
-Open **Power Changes** (or **Combat Power Changes**) and pick a member from the dropdown. You'll see that member's power history, newest first, with each change shown as:
+**Power Changes** shows a member's total power over time, **Combat Power Changes** the fighting-strength part of it. Open either one, pick a member from the dropdown, and you'll see that member's history newest first, each entry reading as the old number, an arrow, the new number, and a badge:
 
-> `120.5M ➜ 134.0M`  ⬆️ +11%
+`120.5M ➜ 134.0M`  ⬆️ +11%
 
-Each entry tells you the old number, the new number, and how much it moved as a percentage. Big numbers are shortened for easy reading (for example `134.0M` for 134 million, `1.2B` for 1.2 billion).
+The badge is the percentage move since the previous recorded number: ⬆️ up, ⬇️ down, ➡️ unchanged, and 🆕 for the first number on file. See **[Power Change Tracking](Power-Change-Tracking)** for how the numbers are collected and where else the badges appear.
 
-### What the badges mean
-
-The same little badges appear everywhere power changes are shown:
-
-| Badge | Meaning |
-|---|---|
-| ⬆️ **+X%** | Power went **up** by X percent since the last recorded number |
-| ⬇️ **-X%** | Power went **down** by X percent |
-| ➡️ **0%** | No change from the previous number |
-| 🆕 | First power number we've recorded for this member (nothing to compare to yet) |
-
-The percentage shows up in two more places automatically:
-
-* **Right after you upload a power screenshot.** When the bot applies the new numbers, the result it shows lists each member with their ⬆️/⬇️ percentage next to them, so you can see at a glance who grew and who dropped since last time.
-* **In 📊 Power Rankings.** Each member's line carries a small badge showing their most recent change, so the rankings double as a quick "who's moving" board.
-
-Any single-member history you open has a **📢 Post to Channel** button. Use it to drop that history into a chosen channel so the whole alliance (or your leadership channel) can see it - handy for celebrating a big jump or reviewing someone's progress together. Pick the channel from the list and the bot posts it for you.
+Any single-member history you open has a **📢 Post to Channel** button. Use it to drop that history into a chosen channel so the whole alliance (or your leadership channel) can see it.
 
 ---
 
-## ❓ Quick answers
+## ❓ Tips & troubleshooting
 
-* **A member shows 🆕 instead of a percentage.** That just means it's the first power number we've stored for them. The next time their power is updated, you'll get a real percentage.
-* **Combat Power history looks empty or stale.** Combat Power only updates during Foundry registration (about every two weeks), so it changes much less often than the others.
-* **Furnace and nickname history stopped filling in.** Those now come from your own edits rather than an automatic refresh. Update members through **Edit**, **Bulk Edit**, or a spreadsheet import on the member list and the entries appear again.
-* **The percentage looks huge.** Power changes are compared to the *previous recorded* number. If there was a long gap between updates, a single jump can be large - that's expected.
+* **A member shows 🆕 instead of a percentage.** It's the first power number the bot has stored for them. The next time their power is updated, you'll get a real percentage.
+* **The percentage looks huge.** Power changes are compared to the *previous recorded* number. If there was a long gap between updates, a single jump can be large, and that's expected.
+* **A member's history is empty.** History only lists changes, so a member who was added and never edited (and whose power hasn't been picked up twice yet) has nothing to show. If a change you definitely made is missing, ask on our [Discord](https://discord.gg/apYByj6K2m).
 
 ---
 
-_See also: **[Alliances](Alliances)** for editing members and keeping names and levels current, and **[Attendance OCR](Attendance-OCR)** for the screenshot uploads that fill in power and combat power._
+_See also: **[Alliances](Alliances)** for editing members and keeping names and levels current, **[Power Change Tracking](Power-Change-Tracking)** for how power changes are collected and read, and **[Attendance OCR](Attendance-OCR)** for the screenshot uploads that fill in power and combat power._

@@ -2,7 +2,7 @@
 
 Bear Tracking turns your in-game **bear hunt result screenshots** into stored damage records, leaderboards, and charts automatically. An admin (or anyone you allow) drops the screenshots into a channel, the bot reads them, you give the results a quick check, and the bot saves everything and draws the charts.
 
-You don't need to track damage numbers by hand anymore, and you don't need to be technical to set it up. This page will walk you through it.
+You don't need to track damage numbers by hand anymore.
 
 ---
 
@@ -14,15 +14,13 @@ Run `/settings` in your Discord server and open **Bear Tracking**. You'll see th
 * **📋 Bear Channel Setup** - the one-time setup (which channel, which language, etc.).
 * **⚙️ Settings** - configuration options (timeouts, who's allowed, auto-cleanup).
 
-Setting the channel is the one required step - everything else has a sensible default.
-
 ---
 
-## 🛠️ Setting it up (one time per alliance)
+## 🛠️ Setting it up
 
 Open **Bear Channel Setup** and pick the alliance you're configuring from the dropdown. Then work through the buttons:
 
-1. **📢 Change Channel _(required)_** Pick the channel where people will post bear result screenshots - for example `#bear-scores`. This is the only setting you *must* do. One channel belongs to one alliance; the bot will warn you if a channel is already used by another alliance or feature.
+1. **📢 Change Channel _(required)_** Pick the channel where people will post bear result screenshots, for example `#bear-scores`. This is the only setting you *must* do. One channel belongs to one alliance; the bot will warn you if a channel is already used by another alliance or feature.
 
 2. **🌐 Character Recognition _(optional)_** Tells the bot which **alphabet** your members' names mostly use so it can read them. The default is **Latin** (English, French, German, Spanish, etc.), which is fastest. If your alliance uses Cyrillic (Russian), Arabic, Japanese, Korean, Chinese, or other scripts, pick the matching option. The bot also retries unreadable names with other alphabets on its own, so you usually only need to set your *main* one.
 
@@ -30,34 +28,34 @@ Open **Bear Channel Setup** and pick the alliance you're configuring from the dr
 
 4. **📊 Damage Range _(optional)_** How many days of history the summary chart shows after each hunt. `0` means **all history** (the default). Set it to e.g. `30` if you only want the last month on the auto-posted chart.
 
-The setup screen always shows a **Current Setup** summary so you can confirm the channel, keywords, range, and language at a glance.
-
 ### ⚙️ Optional Settings
 
 Back on the Bear Tracking menu, **Settings** holds the configuration knobs (all optional, per-alliance):
 
-| Setting | What it does |
+| Setting | Description |
 |---|---|
 | ⏳ **Session Timeout** | How long the bot waits for more screenshots before it finalizes a hunt (1-60 minutes). |
 | 🗑️ **Auto-Delete** | Deletes the uploaded screenshots after the hunt is saved, keeping the channel tidy. |
-| 🔒 **Add Permission** | Who may upload hunts - *admins only* or *everyone* in the channel. |
-| 👁️ **View Permission** | Who may view the saved charts and leaderboards. |
+| 🔒 **Toggle Add Permission** | Who may upload hunts - *admins only* or *everyone* in the channel. |
+| 👁️ **Toggle View Permission** | Who may view the saved charts and leaderboards. |
 | 📜 **Name History Match** | Also match players by their *past* names, not just their current one. (Current and event-day names are always matched.) |
 | 📄 **Info Message / Pin** | Posts (and optionally pins) a helper message in the channel explaining what to upload. |
 
+Both permission settings also gate the bear slash commands: `/bear_damage_add` follows Add Permission, `/bear_damage_view` and `/bear_player_history` follow View Permission. See [Commands](Commands).
+
 ---
 
-## ⚙️ How it works behind the scenes
+## ⚙️ How it works
 
-When screenshots land in the channel, the bot runs through these steps. You don't have to do anything for steps 1-6 - they're automatic.
+When screenshots land in the channel, the bot runs through these steps. You don't have to do anything for steps 1-6.
 
 1. **Capture.** Someone posts the in-game bear result screenshots in the bear score channel. The bot reads every image attached.
 
-2. **Read the text (OCR).** The bot scans each image and pulls out the rows of text - player names, damage numbers, and ranks. It starts with the alphabet you chose (e.g. Latin) and, if some rows come out unreadable, automatically retries with other alphabets (Cyrillic, Arabic, Korean, etc.). The reading engines load only when needed, to keep memory use low.
+2. **Read the text (OCR).** The bot scans each image and pulls out the rows of text: player names, damage numbers, and ranks. It starts with the alphabet you chose and retries unreadable rows with the others. The reading engines load only when needed, to keep memory use low.
 
 3. **Clean up the numbers.** OCR often confuses letters and digits (O↔0, l↔1) and drops the thousands separators. The bot repairs damage figures so the totals come out correct.
 
-4. **Match names to your roster.** Each name the bot read is compared against your alliance's member list (and, optionally, members' past names) to find who it belongs to. Before comparing, the bot "de-decorates" fancy names - converting stylized Greek/Cyrillic lookalike letters back to their normal Latin equivalents - so a name like `ĎƐΔΗ` is recognized as `DEAH`.
+4. **Match names to your roster.** Each name the bot read is compared against your alliance's member list (and, optionally, members' past names) to find who it belongs to. Before comparing, the bot "de-decorates" fancy names (converting stylized Greek/Cyrillic lookalike letters back to their normal Latin equivalents) so a name like `ĎƐΔΗ` is recognized as `DEAH`.
 
 5. **Grade each match.** Every row is tagged so you can see how sure the bot is:
 
@@ -69,11 +67,17 @@ When screenshots land in the channel, the bot runs through these steps. You don'
    | ❌ **none** | No match found - needs you to identify the player. |
    | ✏️ **manual** | You filled this one in yourself. |
 
-6. **Use what it has learned.** If a name still can't be matched confidently, the bot checks its memory of names you've resolved before. A decorated name that OCR can never read cleanly only needs to be identified by you **once** - after that, the bot recognizes the same garbled text next time and fills it in automatically. (A confident direct match always wins over this memory, so it can't mismatch a clearly-read name.)
+6. **Use what it has learned.** If a name still can't be matched confidently, the bot checks its memory of names you've resolved before. A decorated name that OCR can never read cleanly only needs to be identified by you **once**. After that, the bot recognizes the same garbled text next time and fills it in automatically. (A confident direct match always wins over this memory, so it can't mismatch a clearly-read name.)
 
 7. **Review and confirm.** You see the rows with their match marks and fix any that need it (see below).
 
 8. **Save and chart.** Confirmed rows are stored against that bear hunt, and the bot generates the damage charts and leaderboards.
+
+### 🌐 External OCR service (optional)
+
+Reading the screenshots is the heavy part, and by default the bot does it **locally**, using memory and processing power on whatever machine hosts it. A Global Admin can instead hand that work off to an **External OCR service** under **Maintenance → External OCR Service**. The button shows **On** or **Off**, and opens a box for the service address. It comes pre-filled with the free shared service, and leaving it blank switches back to reading locally.
+
+This is worth turning on if your bot runs somewhere small, since it keeps the heavy reading engines off your own machine. If the service is ever unreachable, the bot quietly reads that screenshot locally instead, so nothing breaks. The same setting covers **Attendance OCR** too.
 
 ---
 
@@ -81,8 +85,12 @@ When screenshots land in the channel, the bot runs through these steps. You don'
 
 ### Uploading a hunt
 
-1. Post all the bear result screenshots for **one hunt** in the bear channel. Upload them around the same time - the bot waits a short while (your Session Timeout) to collect everything before it finalizes.
-2. The bot reads them and posts a **review** message.
+Post the screenshots for **one hunt** in the bear channel, together. The bot waits a short while (your Session Timeout) to collect everything before it finalizes, then reads them and posts a **review** message. There are two kinds of screenshot it understands, and posting both gives the most complete result:
+
+* **The Bear Hunt result mail** - the one headed **"Battle Overview"**, showing **Rallies** and **Total Alliance Damage**, followed by the **Damage Ranking** list. This is where the bot reads the hunt's totals, so include it whenever you can.
+* **The Damage Ranking reward pages** - the full participant ranking, which is handy for adding everyone below the mail's top ranks. In game, open **Bear Trap → Rewards → Damage Ranking**, or **Events → Bear Hunt → Damage Rewards → Damage Ranking** (both lead to the same list). Post as many pages as you need - you do not have to include them all.
+
+💡 Post the mail **and** a few ranking pages together to capture every participant. The live in-trap damage list and personal rewards-only mail cannot be read.
 
 ### The review screen
 
@@ -94,8 +102,6 @@ The review shows every row with its match mark. Use the controls to fix anything
 * **🌐 Retry OCR** - re-read the screenshots with a different alphabet if a batch of names came out garbled.
 * **✅ Submit** - save the hunt. The bot stores the rows and posts the charts.
 * **❌ Cancel** - discard this read without saving.
-
-💡 **Every correction is remembered.** The next time the same garbled name shows up, the bot fills it in for you.
 
 ### Viewing results
 
@@ -110,16 +116,16 @@ From **Bear Damage** you can:
 ## ❓ Tips & troubleshooting
 
 **"The bot isn't reacting to my screenshots."**
-* Check that **Bear Channel Setup → Change Channel** points at the channel you're posting in, and that you're posting an *image* (not a link). If you set **Keywords**, your message must contain one of them.
+* Check that **Bear Channel Setup → Change Channel** points at the channel you're posting in, and that you're posting an *image* (not a link). If you set **Keywords**, your message must contain one of them. If it still does nothing, ask us on [Discord](https://discord.gg/apYByj6K2m).
 
 **"Lots of names came out wrong."**
-* Make sure **Character Recognition** matches the alphabet your members use, then use **Retry OCR** on the review screen to re-read with a different one. Clearer, full-size screenshots (with the in-game header visible) read best.
+* Make sure **Character Recognition** matches the alphabet your members use, then hit **🌐 Retry OCR** on the review screen. Clearer, full-size screenshots (with the in-game header visible) read best.
 
-**"Damage numbers look off."**
-* The bot repairs most OCR digit slips automatically, but you can always correct any row by hand on the review screen before you submit.
+**"Only the top players show up, not everyone."**
+* The result mail only lists the top ranks. Add a few **Damage Ranking** reward pages in the same upload to capture everyone else, using the in-game path listed under **Uploading a hunt** above. You can post just the pages with the members the mail left out.
 
-**"Someone isn't in our roster yet."**
-* Use **➕ Add Player** on the review screen to look them up by ID and add them to the alliance without leaving the review.
+**"I only have the ranking pages, not the mail."**
+* You can still submit. The ranking pages fill in the players. On the review screen, use **📝 Edit Hunt** to set the **trap** number (and rallies/total if you have them), then **✅ Submit**.
 
 ---
 
