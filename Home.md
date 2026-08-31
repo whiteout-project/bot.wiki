@@ -1,6 +1,6 @@
 # 🙂 Welcome
 
-Welcome to The Whiteout Project Bot wiki! Here there are guides for how to set up the bot locally, or on common hosting services.
+This wiki has guides for setting up The Whiteout Project bot, on your own machine or on common hosting services.
 
 # 🖥️ Prerequisites
 
@@ -10,9 +10,9 @@ You can find system requirements for the bot [here](https://github.com/whiteout-
 
 # ☁️ Hosting Providers
 
-**⚠️ This is a self-hosted bot!** That means you will need to run the bot somewhere. You could do this on your own PC if you like, but it will stop running if you shut the PC down. Luckily there are some other hosting options available which you can find on [our Discord server](https://discord.gg/apYByj6K2m) under the `#host-setup` channel, many of which are free.
+⚠️ **This is a self-hosted bot.** That means you will need to run the bot somewhere. You could do this on your own PC if you like, but it will stop running if you shut the PC down. Other hosting options, many of them free, are listed on [our Discord server](https://discord.gg/apYByj6K2m) under the `#host-setup` channel.
 
-We have a list of known working VPS providers below that you could also check out. **Please note that the bot developers are not affiliated with any of these hosting providers (except ikketim) and we do not provider support if your hosting provider has issues.**
+We have a list of known working VPS providers below that you could also check out. **Please note that the bot developers are not affiliated with any of these hosting providers (except ikketim) and we do not provide support if your hosting provider has issues.**
 
 | Provider       | URL                                | Notes                                 |
 |----------------|------------------------------------|---------------------------------------|
@@ -27,8 +27,7 @@ If you are aware of any additional free providers that can host the bot, please 
 
 The bot can be installed in various different environments, such as locally or in the cloud. Here's a table of guides depending on where you want to install the bot.
 
-> [!NOTE]
-> Have an old Relo or Patch version? Follow [these steps](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations) to migrate to the latest version. 
+💡 Have an old Relo or Patch version? Follow [these steps](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations) to migrate to the latest version.
 
 | Category | Examples | Link |
 | --- | --- | --- |

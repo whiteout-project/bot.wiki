@@ -108,4 +108,4 @@ These sound similar but do different jobs, and keeping them separate is what sto
 
 ---
 
-_See also: **[Gift Codes](Gift-Codes)**._
+_See also: **[Gift Codes](Gift-Codes)** for the redemption that these states feed._

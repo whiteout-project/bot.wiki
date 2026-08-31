@@ -6,7 +6,7 @@ This is the foundation for almost everything else: Gift Codes, Bear Tracking, At
 
 Note that if you want to add everyone in your alliance, you will need to go through the manual process of gathering everyone's player IDs. This is a bit tedious, but only needs to be done once. You can also have your members register themselves for the alliance using `/register` or setting up an ID Channel for them.
 
-⚠️ The Gift Redemption API no longer hands out player names or furnace levels, so the bot cannot look them up or refresh them automatically. New members start as `Player 12345678` until you rename them (see **Naming your members** below).
+⚠️ The bot cannot look up player names or furnace levels, so you fill them in yourself. New members start as `Player 12345678` until you rename them (see **Naming your members** below).
 
 ---
 
@@ -56,7 +56,7 @@ Pick an alliance from the dropdown to open its own hub:
 
 ## ⚙️ How it works
 
-The bot no longer polls a player service on a schedule. Everything below happens as a side effect of adding members and redeeming gift codes.
+Everything below happens as a side effect of adding members and redeeming gift codes.
 
 1. **Work out the state when a member is added.** Gift code redemption needs each member's state, so when you add someone the bot checks their ID against the alliance's home state. If they're in it, they're saved with that state; if not, their state is filled in later by **Member States** (or you can type it in yourself).
 
@@ -64,7 +64,7 @@ The bot no longer polls a player service on a schedule. Everything below happens
 
 3. **Catch up on missed codes.** As soon as a member's state is corrected, the bot automatically redeems any still-valid codes they missed while it was wrong.
 
-4. **Remove transfers, only if you asked for it.** This step runs only with **Auto-remove Transfers** on, see **Per-alliance options** below.
+4. **Remove transfers, only if you asked for it.** This step runs only with **Auto-remove Transfers** on, see **Per-alliance options** below. If a run finds more than a fifth of an alliance has apparently left the state, it removes nobody and flags them instead, because that many at once almost always means the Gift Redemption API was misreporting rather than that your alliance emptied.
 
 5. **Names and furnace levels stay as you set them.** Nothing overwrites them, so what you type is what sticks, and every change you make is recorded in **History**.
 
@@ -76,7 +76,7 @@ Note: the bot cannot discover new in-game members for you. Either add new player
 
 ### Adding members
 
-Open the alliance, click **Manage Members**, then **Add Members**. In the box you can paste any of: a single ID, several IDs separated by commas or on separate lines, or a whole CSV/TSV export. You'll see a live progress message with three running tallies: **Successfully Added**, **Failed** (IDs that were invalid or in the wrong state), and **Already Exists**. For a large batch the bot may send you the final result by direct message.
+Open the alliance, click **Manage Members**, then **Add Members**. In the box you can paste any of: a single ID, several IDs separated by commas or on separate lines, or a whole CSV/TSV export. You'll see a live progress message with three running tallies: **Successfully Added**, **Failed** (IDs that were invalid or in the wrong state), and **Already Exists**. If the bot restarted part-way through and the original progress message is gone, it sends you the final result by direct message instead.
 
 If your pasted data (or the file behind the **Import** button) has a header row with **Name**, **Furnace**, or **State** columns, those values are applied as the members are added. That's the quickest way to bring in a full roster complete with names.
 
@@ -98,7 +98,7 @@ The **Manage Members** screen is your roster. Each member shows their nickname, 
 
 ### Naming your members
 
-Because names can't be looked up any more, you fill them in. Three ways, pick whichever suits the job:
+The bot cannot look names up, so you fill them in. Three ways, pick whichever suits the job:
 
 * **One member** - select them and press **Edit**. Name, furnace level, and state are all in one small form; leave a field blank to keep it as it is.
 * **Many at once** - press **Bulk Edit** and type one member per line as `id, name, level, state`. The box comes pre-filled with the members you're looking at, so it's usually a matter of typing over the placeholders.
@@ -145,7 +145,7 @@ All available to an admin of that alliance:
 |---|---|
 | 🌐 **Set State** | The alliance's **home state**. Used to redeem codes and to work out new members' states. On its own it never rejects anyone. |
 | 🔒 **State Lock** | When on, only players in the home state can be added to this alliance. Set a home state first, then flip the lock on. Off by default. |
-| 🚪 **Auto-remove Transfers** | When on, a member shown by redemption to have left the home state is removed and logged. Off by default, and ignored for multistate alliances. |
+| 🚪 **Auto-remove Transfers** | When on, a member shown by redemption to have left the home state is removed and logged. Off by default, ignored for multistate alliances, and capped so one run can never clear out a roster (see below). |
 
 Channels are set separately under **Channel Setup** (see **Setting it up** step 4).
 
@@ -161,6 +161,9 @@ Channels are set separately under **Channel Setup** (see **Setting it up** step 
 
 **"A member vanished from my list."**
 * If **Auto-remove Transfers** is on for that alliance, a member who left its state is removed automatically, so check the Activity Log for the entry. If it was a mistake, just add them back by ID. If the Activity Log shows nothing and no admin removed them, ask on our [Discord](https://discord.gg/apYByj6K2m).
+
+**"The log says an auto-removal was held back. What does that mean?"**
+* The last redemption run found that more than a fifth of that alliance looked like it had left the home state, so the bot removed nobody. That usually means the Gift Redemption API was misreporting, which can happen while the game is down or mid-update, and it is exactly the case where an automatic cleanup would do real damage. The members are flagged instead, so open **Member States -> Wrong States** to see them. If the transfers were genuine, clear them from there and the roster catches up.
 
 **"Nothing ever appears in my Activity Log channel."**
 * The bot only posts when the roster changes, so a quiet alliance produces nothing. If members were added or removed and the channel stayed empty, the bot is missing view or send permission there. Fix the permission and set the channel again under **Channel Setup**.

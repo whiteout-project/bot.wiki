@@ -59,7 +59,7 @@ Tip: to change your events later, just re-run the wizard on the same channel. It
 
 ## ⚙️ How it works
 
-1. **Watch the clock.** The bot checks every few seconds for any reminder that's coming due.
+1. **Watch the clock.** The bot checks continuously for reminders coming due, so they go out at the minute you set.
 
 2. **Send the advance warnings.** For each event it posts a message at the lead times you chose (for example 30, 10, and 5 minutes before), plus a "time's up" message right at the start, pinging your role or member.
 

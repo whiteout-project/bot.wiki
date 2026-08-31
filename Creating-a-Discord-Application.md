@@ -8,10 +8,10 @@
 
 4. Click `Reset Token` to get the Bot Token, and then save it somewhere. (DO **NOT** SHARE THIS WITH ANYONE)
 
-5. Scroll down to `Privileged Gateway Intents`, and enable 
-   - ✅ `Presence Intent`
-   - ✅ `Server Members Intent`
+5. Scroll down to `Privileged Gateway Intents`, and enable
    - ✅ `Message Content Intent`
+
+   That is the only intent the bot uses. `Presence Intent` and `Server Members Intent` are not used, so leave them off.
 
 6. On the left sidebar under `Settings`, click `OAuth2` and scroll down until you reach `OAuth2 URL Generator`
 

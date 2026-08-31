@@ -1,8 +1,6 @@
 # 💾 Backups
 
-Your bot stores a lot of information: every alliance, every member, their states, gift code history, attendance, settings, all of it. Backup are a copy of all that information, zipped up so you can restore it back if something ever goes wrong. Hard drives fail, a bad update can break things, and a wrong click can delete something you spent hours on. A recent backup turns any of those from a disaster into a five-minute fix.
-
-The bot backs itself up on a schedule, so you are covered out of the box.
+The bot backs itself up every 3 hours, keeping the most recent 2, so you are covered out of the box. A backup is a zipped copy of everything the bot stores: every alliance, every member, their states, gift code history, attendance, and settings. Restore one and the bot is back where it was, whether the drive failed, an update broke something, or a wrong click deleted work you spent hours on.
 
 ⚠️ The whole Backup System menu is **Global Admin only**. Regular alliance admins will not see it.
 
@@ -22,7 +20,7 @@ Run `/settings`, open **Maintenance**, then press **Backup System**. You will la
 
 ## 🛠️ Setting it up
 
-There is nothing you have to do to be protected: automatic backups are already on when the bot starts, running every 3 hours and keeping the most recent 2. The steps below are optional ways to tailor things to your liking.
+Automatic backups are already on when the bot starts, so there is nothing you have to do to be protected. The steps below are optional ways to tailor things to your liking.
 
 1. **Set a password _(recommended)_.** Press **Set Password** and type a password. From then on, every backup the bot makes for you is encrypted, so even if the file ends up in the wrong hands the data inside stays locked. Leave the box empty and submit to remove the password again. Keep this password somewhere safe, because without it an encrypted backup cannot be opened, not even by you.
 2. **Keep a backup off the server _(optional)_.** A backup that lives on the same server as the bot will not help if that whole server dies. Press **Create Backup** and choose **Send to DM** now and then, so you always have a recent one sitting safely in your own Discord messages.
@@ -46,7 +44,7 @@ There is nothing you have to do to be protected: automatic backups are already o
 ### Making a backup right now
 Press **Create Backup** and pick one of two options:
 
-* **Send to DM** - the bot sends the backup straight to your Discord direct messages. Handy for keeping an off-server copy, but Discord caps the file at around 24 MB, and the file expires from Discord after 30 days, so download and store it somewhere of your own.
+* **Send to DM** - the bot sends the backup straight to your Discord direct messages. Handy for keeping an off-server copy, but Discord caps the file at 24 MB. Download it and store it somewhere of your own.
 * **Save Locally** - the bot saves the backup into its `backups` folder on the server. No size limit, and it stays until you (or the automatic cleanup) remove it.
 
 Either way you get a confirmation with the file name and size. If you set a password earlier, the file is encrypted and its name ends in `_encrypted`.

@@ -1,6 +1,6 @@
 # 📋 Event Attendance
 
-Event Attendance is the bot's memory for who showed up. Every time your alliance runs a Foundry Battle, a Canyon Clash, a Bear Trap or any other event, the bot can keep a tidy record of who took part, how many points they scored, and who quietly sat it out. Over time that turns into something no spreadsheet-by-hand ever manages to stay on top of: a fair, up-to-date picture of who carries the alliance and who keeps registering and then not turning up.
+Event Attendance is the bot's record of who showed up. Every time your alliance runs a Foundry Battle, a Canyon Clash, a Bear Trap or any other event, the bot can record who took part, how many points they scored, and who was absent. Over time that builds an up-to-date picture of who carries the alliance and who keeps registering without turning up.
 
 You can build those records two ways: let the bot read your in-game event screenshots for you, or mark people present and absent by hand. Either way they all land in the same place, so your reports, your per-player history, and your no-show ranking see everything at once. The screenshot-reading side has its own page, linked at the bottom.
 
@@ -27,7 +27,7 @@ There is almost nothing to set up. Event Attendance works the moment you open it
 2. **Decide how records get created.** The easy route is **Screenshot Upload**: register an upload channel once and the bot reads your event mails automatically. The manual route is **Mark Attendance**, where you tick people off yourself. You can mix both, since they feed the same records.
 3. **Set your report preferences _(optional)_.** Under **Settings** you can choose whether reports come out as plain text or as a visual table image, and how players are sorted. These are per-admin preferences, so each admin can have their own.
 
-💡 If you want the hands-off screenshot route, head to the Attendance OCR page (linked at the bottom) for the one-time channel setup. Turning the heavy screenshot-reading over to the shared external service is a Global-Admin-only choice and is covered there too.
+💡 If you want the hands-off screenshot route, head to the Attendance OCR page (linked at the bottom) for the one-time channel setup. Handing the heavy screenshot-reading over to the shared external service is covered there too, and is **Global Admin only**.
 
 ---
 

@@ -1,6 +1,8 @@
 # 🏛️ Minister Scheduling
 
-Ministers are temporary in-game appointments: six positions a state hands to individual players for a while, each granting a buff. They matter most during State versus State (SvS) Prep Week, when the right buff lets a player turn a stockpile of speedups into points, so the limited slots get heavily contested. Minister Scheduling is the booking sheet that organizes them. Your admins book a player into each 30-minute slot and the bot posts a live schedule to a Discord channel, so the whole state sees the running order and organizers can hand the best slots to whoever will score the most.
+Minister Scheduling is the booking sheet for your state's minister positions. Your admins book a player into each 30-minute slot and the bot posts a live schedule to a Discord channel, so the whole state sees the running order and organizers can hand the best slots to whoever will score the most.
+
+Ministers are temporary in-game appointments: six positions a state hands to individual players for a while, each granting a buff. They matter most during State versus State (SvS) Prep Week, when the right buff lets a player turn a stockpile of speedups into points, so the limited slots get heavily contested.
 
 The bot keeps three separate schedules, labelled Construction Day, Research Day and Troops Training Day after the activity that earns points under each buff. Prep Week has more point days than that, so map each schedule onto whichever day your state decides to push. The bot only tracks the bookings, logs every change, and can archive a finished schedule for the next round. The in-game appointment itself is still made by the President, or the Vice President if that minister is currently appointed, at each player's booked time.
 

@@ -1,6 +1,6 @@
 # 🆘 Support Tickets
 
-Every self-hosted bot eventually hits a moment where something misbehaves and you need someone to look at it. **Request Support** is the bot's built-in help desk for exactly that. It points you to the people who can actually help, and it packages up everything they will ask you for so you are not left digging through folders on your server.
+**Request Support** points you to the people who can help with a misbehaving bot, and packages up everything they will ask you for so you are not left digging through folders on your server. It is not a ticket system: pressing it does not open a ticket or notify anyone.
 
 In one place it gives you the community links to ask your question, and a one-click way to collect your bot's recent logs and system details into a single file you can hand over.
 
@@ -13,7 +13,7 @@ Run `/settings`, open **Maintenance**, then press **Request Support**. You will 
 * **Gather Logs** - collects your bot's recent logs and system details into a single file and sends it to you to share with support.
 * **Back** - returns to the Maintenance menu.
 
-⚠️ Only admins can use **Gather Logs**. If someone without admin rights presses it, the bot politely refuses and nothing is collected.
+⚠️ Only admins can use **Gather Logs**. If someone without admin rights presses it, the bot refuses and nothing is collected.
 
 ---
 
@@ -55,7 +55,7 @@ The zip contains two kinds of thing: your recent log files (only those changed i
 * Your Discord DMs are probably closed, so the bot could not message you privately. In that case it falls back to handing you the file directly in the channel as a private message only you can see. Look for that instead. To receive it in DMs next time, allow direct messages from server members in your Discord privacy settings.
 
 **"The bot says my support logs are too large."**
-* If the collected logs add up to more than the size Discord allows to be attached, the bot cannot send the bundle in one piece. In that case, reach out on the community Discord and share only the specific log files that cover the time the problem happened, rather than everything at once.
+* If the collected logs add up to more than the 8 MB Discord allows as an attachment, the bot cannot send the bundle in one piece. In that case, reach out on the community Discord and share only the specific log files that cover the time the problem happened, rather than everything at once.
 
 **"How recent are the logs it collects?"**
 * Only files changed in the last 24 hours are included, on purpose, so the bundle stays small and focused on the problem you are having right now. If the issue happened longer ago, mention that when you ask for help and share the relevant older log files by hand.

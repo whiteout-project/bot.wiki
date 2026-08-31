@@ -1,7 +1,6 @@
 # 📦 Docker Installation
 
-> [!TIP]
-> Running on `arm64` or `arm`? Don't worry, the image is multiarch and has you covered!
+💡 The image is multiarch, built for `linux/amd64`, `linux/arm64` and `linux/arm`.
 
 This image is automatically built by [our CI](https://github.com/whiteout-project/bot/actions/workflows/docker.yml) on release. 
 

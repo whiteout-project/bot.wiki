@@ -6,14 +6,11 @@ How much they need to type depends on the alliance. For a **single-state** allia
 
 There are two ways to do it, and you can use either or both.
 
-💡 Names and furnace levels can't be looked up any more, so a bare ID arrives as `Player 12345678` with no level. Both methods let players type their own name and level in as well, which is worth encouraging since it saves you renaming them later.
+💡 The bot cannot look up names and furnace levels, so a bare ID arrives as `Player 12345678` with no level. Both methods let players type their own name and level in as well, which is worth encouraging since it saves you renaming them later.
 
 ---
 
 ## 🔀 The two ways
-
-* **The `/register` command** - a player runs `/register` and gives their in-game ID and alliance. This also **links their in-game character to their Discord account**, and works anywhere the bot is, with no channel needed.
-* **An ID Channel** - you set aside a text channel; any player who posts their in-game ID there is added automatically. This just adds the player to the alliance - it does **not** link a Discord account.
 
 | | `/register` command | ID Channel |
 |---|---|---|
@@ -35,7 +32,7 @@ The two methods are configured in separate places:
 
 ## 🛠️ Setting it up
 
-1. **🔀 Turn on `/register` _(required)_** Nobody can use the command until this is on. Open **Alliances → Self-Registration** and switch **Self-Registration: On** (Global Admin). It's off by default, and while off the command just replies "Registration is currently disabled." The toggle only affects `/register`; an ID Channel works without it.
+1. **🔀 Turn on `/register` _(optional)_** Only needed if you want the command method. Nobody can use it until this is on. Open **Alliances → Self-Registration** and switch **Self-Registration: On** (Global Admin). It's off by default, and while off the command just replies "Registration is currently disabled." The toggle only affects `/register`; an ID Channel works without it.
 
 2. **🆔 Set an ID Channel _(optional)_** Only needed if you want the channel method. Open the alliance, go to **Channel Setup**, click **Set ID Channel**, and pick a text channel (e.g. `#id-here`). Players can post their IDs there straight away. One channel belongs to one alliance; the bot warns you if a channel is already used by another alliance. Use **Clear** to stop it.
 

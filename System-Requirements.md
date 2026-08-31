@@ -1,8 +1,6 @@
 # 📝 System Requirements
 
-Starting with `v1.3.0`, the bot uses a [custom ONNX model](https://github.com/whiteout-project/captcha-model) for gift code redemption. This means the bot requirements are low enough to run on most free VPS providers. For a list of known working providers, please see below.
-
-Starting 
+Starting with `v1.3.0`, the bot uses a [custom ONNX model](https://github.com/whiteout-project/captcha-model) for gift code redemption. This means the bot requirements are low enough to run on most free VPS providers. For a list of known working providers, see [Home](Home).
 
 | Prerequisite  | Minimum                                               | Recommended                                             |
 | ------------- | --------------------------------------------          | ------------------------------------------------------- |

@@ -1,6 +1,6 @@
 # ⚠️ Common Issues
 
-This page covers the failures that happen before or outside the Discord menus: the bot won't start, won't connect, won't update, or the host is misbehaving. Anything that goes wrong inside a bot that is already running belongs to that feature's own page, and the router below points you at it.
+The failures collected here happen before or outside the Discord menus: the bot won't start, won't connect, won't update, or the host is misbehaving. Anything that goes wrong inside a bot that is already running belongs to that feature's own page, and the router below points you at it.
 
 ---
 
@@ -39,7 +39,7 @@ The console deliberately does not show everything. Any line the bot prints that 
 * Normal on Windows, and only happens once. The bot creates its `bot_venv` folder, prints the command, and exits instead of relaunching itself. Run the command it printed and it will carry on with the actual startup.
 
 **"`A virtual environment exists but you're not using it.`"**
-* Also Windows, and this one repeats forever until you take the hint. Once `bot_venv` exists, plain `python main.py` will never start the bot. Every start has to use the copy of Python inside the folder: `bot_venv\Scripts\python.exe main.py`.
+* Also Windows, and it repeats on every start until you switch. Once `bot_venv` exists, plain `python main.py` will never start the bot. Every start has to use the copy of Python inside the folder: `bot_venv\Scripts\python.exe main.py`.
 * This is why an update on Windows takes two manual starts. See **Updates, restarts and data** below.
 
 **"`Virtual Environment Required`"**

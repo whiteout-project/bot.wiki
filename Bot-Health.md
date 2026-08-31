@@ -1,12 +1,10 @@
 # 🩺 Bot Health
 
-Bot Health provides a dashboard that lets you view information about the state of the bot, perform housekeeping operations and more.
+Bot Health is a dashboard that shows you whether the outside services the bot relies on are reachable, how hard your host is working (memory, disk, how long it's been running), and how big your databases and logs have grown. Alongside the readout it gives you the safe housekeeping tools to fix some common problems: reclaim space, reload updated code, clear a stuck work queue, or restart the bot.
 
-It shows you whether the outside services the bot relies on are reachable, how hard your host is working (memory, disk, how long it's been running), and how big your databases and logs have grown. Alongside the readout it gives you the safe housekeeping tools to fix some common problems: reclaim space, reload updated code, clear a stuck work queue, or restart the bot.
+It is where you look when redemptions seem stuck, when the host complains it's low on space, or when you are just wondering if your bot is healthy.
 
-You will rarely need it on a good day, and that's the point. It is where you look when redemptions seem stuck, when the host complains it's low on space, or when you are just wondering if your bot is healthy.
-
-⚠️ Bot Health is **Global-Admin-only**, from the dashboard itself down to every button on it. Regular alliance admins won't see it.
+⚠️ Bot Health is **Global Admin only**, from the dashboard itself down to every button on it. Regular alliance admins won't see it.
 
 ---
 

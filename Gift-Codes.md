@@ -40,7 +40,7 @@ One channel belongs to one alliance, and the bot will warn you if a channel is a
 
 Once it's set up, the bot handles all of this on its own.
 
-1. **Find codes.** Codes come from three places: the **Gift Code Distribution API** (the shared pool the bot checks every few minutes, pulling in anything new), the **channel you set up** (anyone can paste a code there), and codes you **add by hand**.
+1. **Find codes.** Codes come from three places: the **Gift Code Distribution API** (the shared pool the bot checks every 5 to 10 minutes, pulling in anything new), the **channel you set up** (anyone can paste a code there), and codes you **add by hand**.
 
 2. **Validate.** Before rolling a code out to everyone, the bot tests it against the Gift Redemption API by trying it on **a random one of your own alliance members whose state is known** (they simply get the code a little early). The result is **valid**, **invalid**, or still **validating** (couldn't tell yet, so it re-checks shortly). If you'd rather it always test with one specific account, you can set a **Test ID** (see below).
 
