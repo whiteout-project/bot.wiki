@@ -7,6 +7,7 @@
    - [🖥️ Local Installation](https://github.com/whiteout-project/bot/wiki/Local-Installation)
    - [📦 Docker Installation](https://github.com/whiteout-project/bot/wiki/Docker-Installation)
    - [🧹 Post Installation](https://github.com/whiteout-project/bot/wiki/Post%E2%80%90Installation)
+   - [🌐 Multiple Servers](https://github.com/whiteout-project/bot/wiki/Multiple-Servers)
    - [🚩 Custom Flags](https://github.com/whiteout-project/bot/wiki/Optional-Flags)
    - [⬆️ Upgrading Legacy Installations](https://github.com/whiteout-project/bot/wiki/Upgrading-Legacy-Installations)
 
@@ -23,7 +24,6 @@
    - [🆔 Member Registration](https://github.com/whiteout-project/bot/wiki/Member-Registration)
    - [🗺️ Member States](https://github.com/whiteout-project/bot/wiki/Member-States)
    - [🏛️ Minister Scheduling](https://github.com/whiteout-project/bot/wiki/Minister-Scheduling)
-   - [🌐 Multiple Servers](https://github.com/whiteout-project/bot/wiki/Multiple-Servers)
    - [🔔 Notifications](https://github.com/whiteout-project/bot/wiki/Notifications)
    - [🔐 Permissions](https://github.com/whiteout-project/bot/wiki/Permissions)
    - [📈 Power Change Tracking](https://github.com/whiteout-project/bot/wiki/Power-Change-Tracking)
