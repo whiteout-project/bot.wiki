@@ -8,7 +8,7 @@ You can build those records two ways: let the bot read your in-game event screen
 
 ## 🧭 Where to find it
 
-Run `/settings` and open **Attendance**, then pick an alliance from the dropdown (the buttons below stay greyed out until you do). The buttons are:
+Run `/settings` and open **Attendance**, then pick an alliance from the dropdown (the buttons below stay grayed out until you do). The buttons are:
 
 * **Mark Attendance** - create a new event or open an existing one to mark people present or absent by hand.
 * **View Attendance** - pick a saved event and pull its attendance report, ready to export or post to a channel.
@@ -105,7 +105,7 @@ These live under the hub's **Settings** button and are personal to each admin, n
 
 ## ❓ Tips & troubleshooting
 
-**"The per-alliance buttons are greyed out."**
+**"The per-alliance buttons are grayed out."**
 * You have not picked an alliance yet. Choose one from the dropdown at the top of the hub and the buttons wake up. If the dropdown is empty, you are not set as an admin for any alliance. Ask a Global Admin to add you, or reach out on our [Discord](https://discord.gg/apYByj6K2m) if that looks wrong.
 
 **"I tried to edit an event and the bot sent me somewhere else."**

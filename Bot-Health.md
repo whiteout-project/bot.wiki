@@ -25,7 +25,7 @@ A green screen means everything is healthy. A yellow tint and a warning icon nex
 
 ## 📋 Reading the dashboard
 
-The three panels each cover one area. Here is what every line means, and when a colour is worth acting on.
+The three panels each cover one area. Here is what every line means, and when a color is worth acting on.
 
 ### Health
 
@@ -68,7 +68,7 @@ Most of what the dashboard shows is kept fresh for you automatically, so opening
 2. **Space and size are measured on the spot.** Database sizes, log sizes, uptime, latency, and memory are read the moment you open the dashboard, so those numbers are always current.
 3. **A nightly cleanup runs on its own.** Once a day, by default at 03:00 UTC (change it under Settings), the bot tidies itself: it compacts its databases, archives old log files, and sweeps away leftover files from past updates. You don't have to press anything, but **Run Cleanup** will do the same thing on demand.
 4. **A monthly deep cleanup is optional.** If you switch it on, once a month the bot does a heavier database compaction (a "deep cleanup") that can reclaim more space. It's off by default because the everyday cleanup is enough for most alliances and only needed if your database grows very large.
-5. **Colour is decided by thresholds.** Each line has built-in thresholds. Cross the first and the line turns yellow (Attention Needed); cross the second and it turns red (Issues Detected). The **Overall** line simply reflects the worst line on the board.
+5. **Color is decided by thresholds.** Each line has built-in thresholds. Cross the first and the line turns yellow (Attention Needed); cross the second and it turns red (Issues Detected). The **Overall** line simply reflects the worst line on the board.
 
 ---
 
@@ -80,7 +80,7 @@ Press **Run Cleanup** to tidy the bot immediately instead of waiting for the nig
 
 Cleanup also looks for feature-code files in the bot's `cogs` folder that appear to be unused (not loaded and not referenced anywhere it could find). If it finds any, it does **not** touch them on its own. It shows you the list and asks you to confirm, with three choices: **Archive Files** moves them into a recoverable archive folder (they are never deleted), **Manage Exceptions** lets you mark a file as "keep this, it really is in use" so it stops being flagged, and **Cancel** leaves everything as-is.
 
-⚠️ Only archive unused files you actually recognise as leftovers. The detector can occasionally flag a file that is genuinely in use; if you're not certain, use **Manage Exceptions** to protect it, or just **Cancel**. Archived files are recoverable from the archive folder, but the safe habit is to leave this alone unless you added those files yourself and know they're obsolete.
+⚠️ Only archive unused files you actually recognize as leftovers. The detector can occasionally flag a file that is genuinely in use; if you're not certain, use **Manage Exceptions** to protect it, or just **Cancel**. Archived files are recoverable from the archive folder, but the safe habit is to leave this alone unless you added those files yourself and know they're obsolete.
 
 ### Reload Cogs
 
@@ -88,7 +88,7 @@ Cleanup also looks for feature-code files in the bot's `cogs` folder that appear
 
 ### Restart Bot
 
-**Restart Bot** is a full stop-and-relaunch. It asks you to confirm first and spells out what happens: open menus stop working, running tasks are cancelled, the bot goes offline briefly, and no saved data is lost. On most hosts the bot reconnects on its own and the confirmation message updates to "Restart Complete" once it's back. If work is running when you press it, the dialog warns you and the confirm button changes to "Restart Anyway"; interrupted queue work is re-queued and resumes on the next start.
+**Restart Bot** is a full stop-and-relaunch. It asks you to confirm first and spells out what happens: open menus stop working, running tasks are canceled, the bot goes offline briefly, and no saved data is lost. On most hosts the bot reconnects on its own and the confirmation message updates to "Restart Complete" once it's back. If work is running when you press it, the dialog warns you and the confirm button changes to "Restart Anyway"; interrupted queue work is re-queued and resumes on the next start.
 
 ⚠️ On a Windows host the bot does **not** restart itself. It will stop and stay stopped until someone with access to the bot command-line starts it again. Only use Restart Bot on Windows if you can access that.
 
@@ -136,7 +136,7 @@ Press **Settings** to open a small form.
 * Try **Reload Cogs** on that feature first, it's quick and needs no downtime. If that doesn't help, or the **Dependencies** line shows missing or outdated packages (a sign the update didn't finish installing), do a full **Restart Bot** so startup can finish the job. If you still have issues, ask for help on our [Discord](https://discord.gg/apYByj6K2m).
 
 **"Cleanup wants to archive some cog files. Is that safe?"**
-* It's cautious by design: it only ever moves files into a recoverable archive folder, never deletes them, and it always asks first. Still, only confirm files you recognise as old leftovers. If you're unsure about any of them, use **Manage Exceptions** to protect a file, or **Cancel** and leave things be.
+* It's cautious by design: it only ever moves files into a recoverable archive folder, never deletes them, and it always asks first. Still, only confirm files you recognize as old leftovers. If you're unsure about any of them, use **Manage Exceptions** to protect a file, or **Cancel** and leave things be.
 
 **"I pressed Restart Bot and it never came back."**
 * Check whether the **Python** line said "Windows". On a Windows host the bot does not relaunch itself and must be started again on that machine. On other hosts it should reconnect on its own within a minute or so.

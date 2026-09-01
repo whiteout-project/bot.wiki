@@ -4,7 +4,7 @@ Maintenance is the bot's own upkeep menu. It is where you install a new version 
 
 Updating is the main reason to come here. The bot compares itself against the project's latest published release, shows you what changed, and installs it for you.
 
-⚠️ Most of this menu is **Global Admin** only. Other admins can open it, but **Check for Updates**, **Backup System**, **Bot Health**, **Bot Presence** and the **External OCR Service** toggle stay greyed out for them.
+⚠️ Most of this menu is **Global Admin** only. Other admins can open it, but **Check for Updates**, **Backup System**, **Bot Health**, **Bot Presence** and the **External OCR Service** toggle stay grayed out for them.
 
 ---
 

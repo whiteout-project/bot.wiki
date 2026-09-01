@@ -21,7 +21,7 @@ Run `/settings` and open **Alliances**, with these buttons:
 * **Member States** - fill in and fix the states that gift code redemption needs.
 * **Main Menu** - back to the Settings menu.
 
-Buttons above your permission level are greyed out.
+Buttons above your permission level are grayed out.
 
 ### The alliance hub
 

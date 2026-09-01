@@ -57,7 +57,7 @@ The **Bot Owner** is a single permanent account that can't be deleted, so handin
 
 ## ⚙️ What each tier can actually do
 
-Being able to open a feature doesn't mean every button inside it is available to you. Some actions are reserved for higher tiers, and buttons above your level show greyed out rather than hidden.
+Being able to open a feature doesn't mean every button inside it is available to you. Some actions are reserved for higher tiers, and buttons above your level show grayed out rather than hidden.
 
 | Action | Lowest tier that can do it |
 |---|---|

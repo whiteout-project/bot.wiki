@@ -131,7 +131,7 @@ The bot is running and the menus open, so the answer lives on the feature's own 
 | Theme icons show up as a ghost 👻 | [Themes](Themes) |
 | The minister menu says it must be used in a specific server, or it cannot find the channel | [Minister Scheduling](Minister-Scheduling) |
 | Power percentages are missing, show 🆕, or look impossibly large | [Power Change Tracking](Power-Change-Tracking) |
-| Attendance buttons are greyed out, or a report came out as plain text | [Event Attendance](Event-Attendance) |
+| Attendance buttons are grayed out, or a report came out as plain text | [Event Attendance](Event-Attendance) |
 | You need to collect logs to attach to a support request | [Support Tickets](Support-Tickets) |
 | You are not sure which command does what | [Commands](Commands) |
 

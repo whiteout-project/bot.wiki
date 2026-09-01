@@ -4,7 +4,7 @@ The Gift Redemption API needs to know which in-game **state** each of your membe
 
 Most of your members are already sorted and will keep redeeming without you lifting a finger.
 
-⚠️ Member States is **Global Admin only**. Other admin tiers see the button greyed out.
+⚠️ Member States is **Global Admin only**. Other admin tiers see the button grayed out.
 
 ---
 

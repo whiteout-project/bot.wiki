@@ -89,7 +89,7 @@ There's also a `/pimp` command group (`/pimp menu`, `set`, `global`, `import`, `
 **"Some icons show up as a ghost 👻."**
 * That means the bot has lost access to one of the theme's custom emojis. Re-import the theme, or make sure the bot still has access to those emojis, and the icons will come back. If the ghosts keep returning, ask on our [Discord](https://discord.gg/apYByj6K2m).
 
-**"The Edit button is greyed out."**
+**"The Edit button is grayed out."**
 * You can only edit themes your own server created, unless you're a Global Admin. In the dropdown, a small ✎ marks the themes you're allowed to edit. Make your own with **Create** and you can customize it freely.
 
 **"I changed the default but my server looks the same."**
