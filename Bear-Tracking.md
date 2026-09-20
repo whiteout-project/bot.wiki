@@ -8,10 +8,11 @@ You don't need to track damage numbers by hand anymore.
 
 ## 🧭 Where to find it
 
-Run `/settings` in your Discord server and open **Bear Tracking**. You'll see three buttons:
+Run `/settings` in your Discord server and open **Bear Tracking**. You'll see four buttons:
 
 * **🐻 Bear Damage** - view charts, leaderboards, and past hunts.
 * **📋 Bear Channel Setup** - the one-time setup (which channel, which language, etc.).
+* **👥 Farm Alliance** - optionally link a farm or academy alliance so its accounts match too.
 * **⚙️ Settings** - configuration options (timeouts, who's allowed, auto-cleanup).
 
 ---
@@ -43,6 +44,10 @@ Back on the Bear Tracking menu, **Settings** holds the configuration knobs (all 
 
 Both permission settings also gate the bear slash commands: `/bear_damage_add` follows Add Permission, `/bear_damage_view` and `/bear_player_history` follow View Permission. See [Commands](Commands).
 
+### 👥 Farm Alliance
+
+Back on the Bear Tracking menu, **Farm Alliance** links a farm or academy alliance to a main one. Pick the main alliance, then the farm alliance to link (or **Clear link** to remove it). After that, names the main roster can't place are checked against the farm roster as well, so farm-time trap accounts still match. The main roster always wins, and matched farm players are tagged `farm` on the review screen but roll up into the main alliance's hunt. This is optional; leave it unlinked and nothing changes.
+
 ---
 
 ## ⚙️ How it works
@@ -55,7 +60,7 @@ When screenshots land in the channel, the bot runs through these steps. You don'
 
 3. **Clean up the numbers.** OCR often confuses letters and digits (O↔0, l↔1) and drops the thousands separators. The bot repairs damage figures so the totals come out correct.
 
-4. **Match names to your roster.** Each name the bot read is compared against your alliance's member list (and, optionally, members' past names) to find who it belongs to. Before comparing, the bot "de-decorates" fancy names (converting stylized Greek/Cyrillic lookalike letters back to their normal Latin equivalents) so a name like `ĎƐΔΗ` is recognized as `DEAH`.
+4. **Match names to your roster.** Each name the bot read is compared against your alliance's member list (and, optionally, members' past names) to find who it belongs to. Before comparing, the bot "de-decorates" fancy names (converting stylized Greek/Cyrillic lookalike letters back to their normal Latin equivalents) so a name like `ĎƐΔΗ` is recognized as `DEAH`. If you linked a farm alliance, names the main roster misses are then tried against the farm roster.
 
 5. **Grade each match.** Every row is tagged so you can see how sure the bot is:
 
@@ -92,13 +97,15 @@ Post the screenshots for **one hunt** in the bear channel, together. The bot wai
 
 💡 Post the mail **and** a few ranking pages together to capture every participant. The live in-trap damage list and personal rewards-only mail cannot be read.
 
+The bot files each hunt under a **trap slot**. Slots **1** and **2** are the two traps the screenshots themselves show, and slots **3** and **4** are yours to assign for extra or farm-time traps. The bot picks the slot from the screenshot; change it with **📝 Edit Hunt** on the review screen if it belongs somewhere else.
+
 ### The review screen
 
 The review shows every row with its match mark. Use the controls to fix anything that isn't right:
 
 * **Edit a row…** (dropdown) - correct a misread name or damage by typing the player's **name or ID**, or pick between the bot's suggestions for an ⚠️ ambiguous row.
 * **➕ Add Player** - add a row the OCR missed, or look up a brand-new player by **ID** and add them to the alliance on the spot.
-* **📝 Edit Hunt** - fix the hunt's details (date, trap, etc.).
+* **📝 Edit Hunt** - fix the hunt's details (date, trap slot, rallies, total damage).
 * **🌐 Retry OCR** - re-read the screenshots with a different alphabet if a batch of names came out garbled.
 * **✅ Submit** - save the hunt. The bot stores the rows and posts the charts.
 * **❌ Cancel** - discard this read without saving.
@@ -109,7 +116,7 @@ When you enter an ID that isn't in the alliance yet, the bot confirms the player
 
 From **Bear Damage** you can:
 
-* See the **damage chart** for an alliance over your chosen time range.
+* See the **damage chart** for an alliance over your chosen time range, for one trap slot or for **All Traps**.
 * Open the **Top Players** leaderboard, ranked by total damage, number of hunts, or average damage.
 * Browse individual **Hunts** to review or fix a past hunt and its players.
 
@@ -125,9 +132,10 @@ From **Bear Damage** you can:
 
 **"Only the top players show up, not everyone."**
 * The result mail only lists the top ranks. Add a few **Damage Ranking** reward pages in the same upload to capture everyone else, using the in-game path listed under **Uploading a hunt** above. You can post just the pages with the members the mail left out.
+* If those accounts live in a separate farm or academy alliance, link it with **Farm Alliance** on the Bear Tracking menu. Their names are then matched from the farm roster and their damage rolls up into the main alliance's hunt.
 
 **"I only have the ranking pages, not the mail."**
-* You can still submit. The ranking pages fill in the players. On the review screen, use **📝 Edit Hunt** to set the **trap** number (and rallies/total if you have them), then **✅ Submit**.
+* You can still submit. The ranking pages fill in the players. On the review screen, use **📝 Edit Hunt** to set the **trap slot** (and rallies/total if you have them), then **✅ Submit**.
 
 ---
 

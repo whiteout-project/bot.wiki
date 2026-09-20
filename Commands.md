@@ -94,9 +94,9 @@ These reach the same data as the **Bear Damage** screens. How hunts are read fro
 
 | Command | Options |
 |---|---|
-| `/bear_damage_add` | **alliance** and **hunting_trap** (1 or 2) required. **rallies**, **total_damage** and **date** optional. The date is UTC in `YYYY-MM-DD` form and defaults to today; the other two can be filled in later in the editor. |
+| `/bear_damage_add` | **alliance** and **hunting_trap** (1-4) required. Slots 1 and 2 are the traps the screenshots show; 3 and 4 are yours for extra or farm-time traps. **rallies**, **total_damage** and **date** optional. The date is UTC in `YYYY-MM-DD` form and defaults to today; the other two can be filled in later in the editor. |
 | `/bear_damage_view` | **alliance** and **hunting_trap** required, **from_date** and **to_date** optional, both `YYYY-MM-DD`. |
-| `/bear_player_history` | **alliance** and **player** required, **hunting_trap** optional. Leave the trap out and both traps are combined. |
+| `/bear_player_history` | **alliance** and **player** required, **hunting_trap** optional. Leave the trap out and all trap slots are combined. |
 
 `/bear_damage_add` opens the same review editor you get after uploading screenshots, only empty. Add each player with **Add Player**, correct the hunt details with **Edit Hunt** if needed, then **Submit** to save it. That is the way to record a hunt nobody screenshotted.
 

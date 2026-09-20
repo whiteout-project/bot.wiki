@@ -2,6 +2,8 @@
 
 This wiki has guides for setting up The Whiteout Project bot, on your own machine or on common hosting services.
 
+See the [Features](https://github.com/whiteout-project/bot/wiki/Features) page for an overview of what the bot can do.
+
 # 🖥️ Prerequisites
 
 Before installing the bot, you need to create a Discord Bot Account. You can do this by following the steps [here](https://github.com/whiteout-project/bot/wiki/Creating-a-Discord-Application), and save the bot token somewhere safe for use later in the installation steps.
@@ -34,6 +36,8 @@ The bot can be installed in various different environments, such as locally or i
 | Local | Windows, macOS, Linux | [Guide](https://github.com/whiteout-project/bot/wiki/Local-Installation) |
 | Docker | Docker Desktop / Compose | [Guide](https://github.com/whiteout-project/bot/wiki/Docker-Installation) |
 
+Once installed, see [Post-Installation](https://github.com/whiteout-project/bot/wiki/Post%E2%80%90Installation) for first-run setup and how to configure your alliances, members, and notifications.
+
 # ⚠️ Troubleshooting
 
-Head to the [Common Issues](https://github.com/whiteout-project/bot/wiki/Common-Issues) page, or join [our discord server](https://discord.gg/apYByj6K2m) for support.
+Head to the [Common Issues](https://github.com/whiteout-project/bot/wiki/Common-Issues) page first, then [Getting Help](https://github.com/whiteout-project/bot/wiki/Getting-Help), or join [our discord server](https://discord.gg/apYByj6K2m) for support.

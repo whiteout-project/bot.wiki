@@ -32,7 +32,7 @@ Gift Codes works out of the box, so a fresh alliance needs no setup at all. The 
 
 3. **📊 Set the order _(optional)_** Global Admin only. Settings → **Redemption Priority** → reorder your alliances with **Move Up** / **Move Down**. This decides which alliance redeems first when a new code arrives. Only matters if you run several alliances and care about the order.
 
-One channel belongs to one alliance, and the bot will warn you if a channel is already used elsewhere.
+Each alliance gets one gift code channel, and several alliances can point at the same one. The channel only decides where the bot spots new codes: once a code is found and validated it is redeemed for every alliance that has automatic redemption on, whichever channel it came from.
 
 ---
 
