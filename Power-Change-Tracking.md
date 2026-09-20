@@ -2,7 +2,7 @@
 
 Every time the bot learns a fresh Power number for one of your members, it quietly writes down what the number used to be, what it is now, and by how much it moved. That running record is Power Change Tracking, and it is what turns a pile of screenshots into a simple "who grew and who is slipping" picture of your alliance. It follows two numbers for each member: **Power** (a player's overall strength score, the big total you see on their profile) and **Combat Power** (the fighting-strength portion of that total, shown in-game during Foundry registration).
 
-There is nothing to switch on and nothing to configure. As soon as your admins are uploading attendance screenshots, the tracking fills itself in, and the increases and decreases start showing up as small badges and history lists in the places you already look.
+There is nothing to switch on and nothing to configure. As soon as your admins are uploading attendance screenshots or entering power by hand, the tracking fills itself in, and the increases and decreases start showing up as small badges and history lists in the places you already look.
 
 ---
 
@@ -18,9 +18,9 @@ Power Change Tracking is not a menu of its own. The numbers it collects surface 
 
 ## ⚙️ How it works
 
-The whole thing runs off your screenshot uploads. There is no separate step to run and no setting to turn on.
+The whole thing runs off your screenshot uploads and the numbers you enter by hand. There is no separate step to run and no setting to turn on.
 
-1. **A fresh reading arrives.** When an admin uploads the right screenshots, the bot reads each member's Power (from Power Rankings, or from Foundry and Canyon registration mails) and their Combat Power (from Foundry registration). See **[Attendance OCR](Attendance-OCR)** for which screenshots carry which number.
+1. **A fresh reading arrives.** When an admin uploads the right screenshots, the bot reads each member's Power (from Power Rankings, or from Foundry and Canyon registration mails) and their Combat Power (from Foundry registration). See **[Attendance OCR](Attendance-OCR)** for which screenshots carry which number. An admin can also type a member's Power or Combat Power with **Edit**, **Bulk Edit**, or a spreadsheet import on the member list. See **[Alliances](Alliances)**.
 2. **The bot compares it to the last one.** It looks at the number it had on file for that member and, if the new reading is genuinely different, records the old value, the new value, the date, and works out the percentage change.
 3. **Nothing is recorded when nothing moved.** If the new number matches the last one, no entry is written, so a member's history only ever lists real changes. Combat Power in particular only refreshes during Foundry registration (roughly once every two weeks), so expect it to update far less often than Power. That is normal, not a fault.
 4. **The change is shown everywhere at once.** From that point the move appears as a badge in Power Rankings, on the upload review screen, and as a line in that member's Power Changes or Combat Power Changes history.
@@ -58,7 +58,7 @@ To see one member's full run of changes, open **📜 History** for the alliance 
 * That means it is the first Power (or Combat Power) reading the bot has stored for them, so there is nothing earlier to measure against. The next time their number updates, you will get a real percentage.
 
 **"Combat Power badges hardly ever change."**
-* That is expected. Combat Power is only visible in-game during Foundry registration, about once every two weeks, so the bot can only record a new reading when a Foundry registration screenshot comes in. Power itself updates far more often because it rides along on more screenshot types.
+* That is expected. Combat Power is only visible in-game during Foundry registration, about once every two weeks, so screenshots can only bring in a new reading then. Power itself updates far more often because it rides along on more screenshot types. If you know a member's Combat Power from another source, enter it with **Edit** on the member list.
 
 **"I did not set this up. Is it actually working?"**
 * There is nothing to set up. The moment your admins start uploading attendance screenshots, the tracking runs on its own. If you are seeing no changes at all, the likeliest cause is that no power screenshots have been uploaded yet. Check that a Screenshot Upload channel exists under **[Attendance OCR](Attendance-OCR)**. If screenshots are uploading and you still see no changes, ask on our [Discord](https://discord.gg/apYByj6K2m).
@@ -67,7 +67,7 @@ To see one member's full run of changes, open **📜 History** for the alliance 
 * Each change is measured against the *previous recorded* reading, not against yesterday. If there was a long gap between two uploads, a single jump can look large because it is really several weeks of growth landing at once. That is normal.
 
 **"A change I expected is not in the history."**
-* The bot only records a reading when the number actually differs from the one on file, and it can only read what a screenshot shows. If a member's number did not move, or the screenshot with their number has not been uploaded, no entry is written. Upload the matching screenshot (Power Rankings for Power, Foundry registration for Combat Power) and the change appears.
+* The bot only records a reading when the number actually differs from the one on file, and it can only read what a screenshot shows. If a member's number did not move, or the screenshot with their number has not been uploaded, no entry is written. Upload the matching screenshot (Power Rankings for Power, Foundry registration for Combat Power), or enter the number with **Edit** on the member list, and the change appears.
 
 ---
 

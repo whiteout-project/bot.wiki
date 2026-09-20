@@ -28,9 +28,9 @@ Run `/settings`, pick the alliance you want, and click **📜 History**, with th
 The history fills itself in from things you and your admins are already doing:
 
 * **Furnace and Nickname** changes are recorded when a member is edited: through **Edit** or **Bulk Edit** on the member list, or by importing a spreadsheet with Name and Furnace columns. Rename a member or bump their level and the change is written to history straight away.
-* **Power and Combat Power** changes come from the **screenshots** your admins upload. See **[Attendance OCR](Attendance-OCR)**, which handles Power Rankings snapshots as well as Foundry and Canyon registration mails. When a new power number replaces an older one, the bot records the change and works out the percentage difference.
+* **Power and Combat Power** changes come from the **screenshots** your admins upload, or from numbers entered by hand with **Edit**, **Bulk Edit**, or a spreadsheet import with Power and Combat Power columns. See **[Attendance OCR](Attendance-OCR)**, which handles Power Rankings snapshots as well as Foundry and Canyon registration mails. When a new power number replaces an older one, the bot records the change and works out the percentage difference.
 
-⚠️ The bot only knows the names and furnace levels you give it, so it records a change when you edit one. Keep names and levels up to date on the member list (through **Edit**, **Bulk Edit**, or a spreadsheet import) and your furnace and nickname history keeps building. Power history comes from screenshots, so it is unaffected.
+⚠️ The bot only knows the names and furnace levels you give it, so it records a change when you edit one. Keep names and levels up to date on the member list (through **Edit**, **Bulk Edit**, or a spreadsheet import) and your furnace and nickname history keeps building.
 
 Because Combat Power is only visible in-game during **Foundry registration** (roughly once every two weeks), expect its history to update far less often than the others. That's normal, not a fault.
 

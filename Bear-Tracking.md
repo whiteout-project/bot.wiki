@@ -103,6 +103,8 @@ The review shows every row with its match mark. Use the controls to fix anything
 * **✅ Submit** - save the hunt. The bot stores the rows and posts the charts.
 * **❌ Cancel** - discard this read without saving.
 
+When you enter an ID that isn't in the alliance yet, the bot confirms the player is in the alliance's state and asks before adding them with **Confirm & Add**. Fill in **Name, if adding a new player** in the same form so they join under their real name. On a row the screenshot read, that field is pre-filled with the name it showed, so check it and fix any misread letters. Leave it blank and they're added as `Player 12345678`.
+
 ### Viewing results
 
 From **Bear Damage** you can:

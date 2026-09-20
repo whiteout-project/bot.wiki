@@ -97,7 +97,7 @@ The review lists every player the bot found, with a mark showing how confident t
 
 When you edit a row with no/uncertain match, you can **replace the name with the player's ID** and submit. This will:
 1. If the ID is already in this channel's alliance, match the row to them directly.
-2. If the bot doesn't know the ID yet, it looks the player up (like the `/w` command) and adds them to the alliance, then matches the row to them.
+2. If the bot doesn't know the ID yet, it confirms the player is in the alliance's state, adds them to the alliance under the name in **Name, if adding a new player**, then matches the row to them. That field is pre-filled with the name the screenshot showed, so check it and fix any misread letters. Leave it blank and they're added as `Player 12345678`.
 3. If the ID belongs to a *different* alliance, it still matches the row to that player but leaves them where they are. It won't move anyone between alliances.
 
 OCR isn't perfect, so always give the rows a quick check before submitting.

@@ -14,6 +14,7 @@ Run `/settings`, open **Maintenance**, then press **Backup System**. You will la
 * **Create Backup** - make a backup right now, either sent to your Discord DMs or saved on the server.
 * **Auto Backup Settings** - turn scheduled backups on or off, set how often they run, and how many are kept.
 * **View Local Backups** - list the backup files saved on the server and clean up old ones.
+* **Import from JS Bot** - bring alliances, members, admins, and gift code history over from the JS bot.
 * **Back** - return to the Maintenance menu.
 
 ---
@@ -70,6 +71,17 @@ After the restart the bot is running on the restored data, exactly as it was at 
 
 ⚠️ Restoring overwrites the bot's current data completely. Everything that changed since that backup was taken (members added, codes redeemed, settings changed) is replaced by the older copy and cannot be recovered. Only restore when you genuinely want to roll back to that earlier state, and if you are unsure, make a fresh backup of the current data first so you can change your mind.
 
+### Importing from the JS bot
+A one-time migration for communities moving over from the JS bot. Everything the JS bot stores lives in a single file called `Database.db`, and that file is all you need from the old install.
+
+Press **Import from JS Bot**. The menu looks for a `Database.db` in the bot's folder and its `backups` folder and offers any it finds as a **Use** button. Otherwise press **Upload File** and post the `Database.db` (or a zip containing it) in the channel within 5 minutes; the bot takes the file and removes your message.
+
+You then get a preview of exactly what will be added: how many alliances, members, admins, gift codes, and so on. Press **Start Import** to go ahead or **Cancel** to back out. The bot backs up its current data first (a `preimport` zip in the backups folder), so you can always undo the import by restoring that backup. The imported data is live as soon as the import finishes, no restart needed.
+
+The import only adds what is missing. Alliances with the same name are treated as the same alliance, members already in the bot are left untouched, and running the same import twice adds nothing the second time.
+
+What comes over: alliances with their settings, members (ID, state, plus name and furnace level where the JS bot has them stored), admins with their alliance assignments, gift codes with each member's redemption history, ID channels, name and level change history, and test IDs. Notifications, attendance, and bear data stay behind, so set those up fresh.
+
 ---
 
 ## ⚙️ Settings reference
@@ -100,6 +112,9 @@ After the restart the bot is running on the restored data, exactly as it was at 
 
 **"Do I still need my own backups if automatic ones are on?"**
 * Yes, keep at least one off-server copy. Automatic backups live on the same machine as the bot, so if that machine is lost or its disk fails, they go with it. A quick **Send to DM** every so often (then downloaded and kept safe) means you are still covered even in the worst case.
+
+**"I imported from the JS bot but the members have no names."**
+* The import copies names exactly as the JS bot stored them, and the bot cannot look names up itself. A JS database without names filled in produces members without names here too, so fill them in through Member Management. Screenshot features like Bear Tracking and Attendance match players by name, so those members will not be recognized until their names are set.
 
 **"Can I back up more or less often?"**
 * Yes. Open **Auto Backup Settings - Edit Interval** and set anything from 1 hour to 168 hours (a week). Backing up more often means less lost if something goes wrong, at the cost of a bit more disk use; **Edit Retention** controls how many are kept so it never runs away with your space.

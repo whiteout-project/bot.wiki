@@ -89,8 +89,8 @@ The **Manage Members** screen is your roster. Each member shows their nickname, 
 * **Unnamed (n)** - show only the members still called `Player 12345678`.
 * **Add Members** - add by ID or paste a list.
 * **Select IDs** - pick several members at once by pasting their IDs.
-* **Edit** - set the selected member's name, furnace level, and state.
-* **Bulk Edit** - set many members at once, one `id, name, level, state` per line.
+* **Edit** - set the selected member's name, furnace level, state, Power, and Combat Power.
+* **Bulk Edit** - set many members at once, one `id, name, level, state, power, CP` per line.
 * **Remove (n)** - remove the members you've selected.
 * **Transfer (n)** - move the selected members to another alliance.
 * **Import / Export** - bulk-import from a CSV file, or export the current view to a spreadsheet.
@@ -100,11 +100,11 @@ The **Manage Members** screen is your roster. Each member shows their nickname, 
 
 The bot cannot look names up, so you fill them in. Three ways, pick whichever suits the job:
 
-* **One member** - select them and press **Edit**. Name, furnace level, and state are all in one small form; leave a field blank to keep it as it is.
-* **Many at once** - press **Bulk Edit** and type one member per line as `id, name, level, state`. The box comes pre-filled with the members you're looking at, so it's usually a matter of typing over the placeholders.
-* **From a spreadsheet** - **Export** the alliance, fill in the Name (and Furnace/State) columns, then **Import** the file back.
+* **One member** - select them and press **Edit**. Name, furnace level, state, Power, and Combat Power are all in one small form; leave a field blank to keep it as it is.
+* **Many at once** - press **Bulk Edit** and type one member per line as `id, name, level, state, power, CP`. The box comes pre-filled with the members you're looking at, so it's usually a matter of typing over the placeholders. Power and CP are optional, so `id, name, level, state` lines still work.
+* **From a spreadsheet** - **Export** the alliance, fill in the Name (and Furnace, State, Power, or Combat Power) columns, then **Import** the file back.
 
-Furnace levels accept either the number or the in-game label, so `80` and `FC 10` both work.
+Furnace levels accept either the number or the in-game label, so `80` and `FC 10` both work. Power and Combat Power accept the full number or a shortened one, so `134512345` and `134.5M` both work. In **Bulk Edit**, leave out thousands separators, because commas separate the fields. Every Power or Combat Power you enter is recorded in the member's history, the same as a screenshot reading.
 
 ### Removing and transferring members
 

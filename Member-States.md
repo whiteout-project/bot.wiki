@@ -59,8 +59,8 @@ After a redemption run, the summary may say a few members "have no state on file
 ### Setting states by hand in Manage Members
 You can also set states from your roster. Open **Alliances -> Manage Members**, pick an alliance, then:
 
-* Select one member and press **Edit** to set their **name**, **furnace level** and **state** in one small form.
-* Press **Bulk Edit** to set many members at once, one `id, name, level, state` per line (the box is pre-filled with the members you are looking at).
+* Select one member and press **Edit** to set their **name**, **furnace level**, **state**, **Power** and **Combat Power** in one small form.
+* Press **Bulk Edit** to set many members at once, one `id, name, level, state, power, CP` per line (the box is pre-filled with the members you are looking at).
 * Or export the alliance, fill in the **State** column in a spreadsheet, and import the file back - the states apply to everyone in it.
 
 Any state you set here clears that member's wrong-state warning, exactly like the Wrong States screen does.

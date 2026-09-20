@@ -47,7 +47,7 @@ Tip: to change your events later, just re-run the wizard on the same channel. It
 | 🏭 **Foundry Battle** | Every 2 weeks, Sunday | Two legions, from set time slots |
 | ⚔️ **Canyon Clash** | Every 4 weeks, Saturday | Two legions, from set time slots |
 | 🏰 **Fortress Battle** | Weekly, Friday | Pick one or more time slots |
-| ⛏️ **Frostfire Mine** | Every 4 weeks, Tuesday | Pick one or more time slots |
+| ⛏️ **Frostfire Mine** | Every 2 weeks, Tuesday | Pick one or more time slots |
 | ☀️ **Castle Battle** | Every 4 weeks, Saturday, 12:00 | Teleport Window and Battle Starts phases |
 | ⚡ **SvS** | Every 4 weeks, Saturday, 12:00 | Borders Open, Teleport Window, Battle Starts phases |
 | 🗡️ **Mercenary Prestige** | Every 3 weeks, over a 3-day window | Up to 5 bosses at any day/time you choose |
