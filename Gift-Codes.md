@@ -50,7 +50,7 @@ Once it's set up, the bot handles all of this on its own.
 
 5. **Go through the roster.** Each redemption is a single request carrying the member's ID, the code, and **their state**. Members who already have the code are skipped, redemptions are timed to respect the API's rate limits, and anything that hits a temporary snag is retried automatically.
 
-6. **Notice who moved.** If the API says a member isn't in the state on file, they've transferred. They're flagged and collected on the **Wrong States** screen for you to correct. As soon as their state is fixed, the bot automatically redeems the still-valid codes they missed. Alliances with **Auto-remove Transfers** turned on drop those members from the roster instead, except alliances flagged Multistate, which never auto-remove anyone.
+6. **Notice who moved.** If the API says a member isn't in the state on file, they've transferred. They're flagged and collected on the **Members to Fix** screen for you to correct. As soon as their state is fixed, the bot automatically redeems the still-valid codes they missed. Alliances with **Auto-remove Transfers** turned on drop those members from the roster instead, except alliances flagged Multistate, which never auto-remove anyone.
 
 7. **Keep tidy.** Codes that expire are detected and removed, so your list stays current.
 
@@ -80,7 +80,8 @@ A few "failed" rows are normal, and the breakdown names each reason:
 
 * **Furnace too low / not enough spent** - a code only redeems if a player qualifies for that reward, and some VIP codes require Chief Concierge unlocked (~10k USD spent).
 * **No state on file** - the member's state isn't known yet. Fill it in from **Member States**.
-* **No longer in the state on file** - they transferred. They're collected on the **Wrong States** screen, and fixing them there redeems what they missed.
+* **No longer in the state on file** - they transferred. They're collected on the **Members to Fix** screen, and fixing them there redeems what they missed.
+* **Couldn't reach the WOS API** - the bot lost its connection to the Gift Redemption API. Those members are retried automatically and only reported as failed after repeated attempts.
 * **No longer exists in the game** - a deleted or banned account. Remove them from the alliance.
 * **Rate-limit hiccups** get retried on their own, but may error out if it happens too often.
 
@@ -120,7 +121,7 @@ The Settings screen also carries a read-only **Redemption (since startup)** pane
 * Members who already have a code are counted under **Already Redeemed**, which is a separate figure from Failed and needs nothing from you.
 
 **"Lots of members are 'no longer in the state on file'."**
-* That's what a state transfer event looks like. Open **Alliances → Member States → Wrong States**. You can set one member's state, fix a whole transferred group at once, or let the bot detect them. Everyone you fix redeems the codes they missed automatically.
+* That's what a state transfer event looks like. Open **Alliances → Member States → Members to Fix**. You can set one member's state, fix a whole transferred group at once, or let the bot scan for them. Everyone you fix redeems the codes they missed automatically.
 
 **"Validation keeps failing on my Test ID."**
 * A Test ID only works with the right **state** set alongside it. Validation is a real redemption attempt, so a wrong state is rejected before the code is even looked at. Clear the Test ID to fall back to rotating through alliance members, which is the more reliable default.

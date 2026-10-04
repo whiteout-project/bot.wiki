@@ -1,6 +1,6 @@
 # 🩺 Bot Health
 
-Bot Health is a dashboard that shows you whether the outside services the bot relies on are reachable, how hard your host is working (memory, disk, how long it's been running), and how big your databases and logs have grown. Alongside the readout it gives you the safe housekeeping tools to fix some common problems: reclaim space, reload updated code, clear a stuck work queue, or restart the bot.
+Bot Health is a dashboard that shows you whether the outside services the bot relies on are reachable, how hard your host is working (memory, disk, how long it's been running), and how big your databases and logs have grown. Alongside the readout it gives you the safe housekeeping tools to fix some common problems: reclaim space, reload updated code, see and stop long-running jobs, or restart the bot.
 
 It is where you look when redemptions seem stuck, when the host complains it's low on space, or when you are just wondering if your bot is healthy.
 
@@ -15,8 +15,8 @@ Run `/settings`, open **Maintenance**, then press **Bot Health**. You will land 
 * **Run Cleanup** - reclaim database space, archive old logs, and sweep away leftover files from past updates.
 * **Reload Cogs** - reload the bot's feature code from disk without restarting the whole bot.
 * **Restart Bot** - stop the bot and relaunch it, after a confirmation step.
-* **Clear Queue** - remove stuck or piled-up jobs from the bot's work queue.
-* **Settings** - set when the automatic nightly cleanup runs, which day of the month the deep cleanup falls on, and who gets a direct message once that deep cleanup finishes.
+* **Running Now** - see what the bot is working on in the background (gift code redemptions, member adds, state scans) and stop a job, or clear the whole queue.
+* **Settings** - set when the automatic nightly cleanup runs, which day of the month the deep cleanup falls on, who gets a direct message once that deep cleanup finishes, and how long menus and confirmation dialogs stay open.
 * **Back** - return to the Maintenance menu.
 
 A green screen means everything is healthy. A yellow tint and a warning icon next to a line mean "Attention Needed"; a red tint means "Issues Detected". Healthy lines are left unmarked on purpose, so only the items that actually need you stand out.
@@ -47,7 +47,7 @@ The three panels each cover one area. Here is what every line means, and when a 
 | **Cogs** | How many feature modules ("cogs") are loaded. Just a count; useful mainly to confirm nothing failed to load after an update. |
 | **Python** | The Python version the bot runs on and the kind of host it's on (for example "Container" or "Windows"). Handy to quote when asking for help. |
 | **Memory** | Shown only when the bot runs in a container: how much RAM it's using against its limit. A high percentage that keeps climbing is worth watching. |
-| **Queue** | The bot's background work queue: how many jobs are **queued** (waiting), **active** (running now), and **failed**. A pile of failed or stuck-queued jobs is what the **Clear Queue** button is for. |
+| **Queue** | The bot's background work queue: how many jobs are **queued** (waiting), **active** (running now), and **failed**. **Running Now** shows what each job is and lets you stop it. |
 
 ### Storage
 
@@ -84,7 +84,7 @@ Cleanup also looks for feature-code files in the bot's `cogs` folder that appear
 
 ### Reload Cogs
 
-**Reload Cogs** re-reads the bot's feature code (cog) from disk without restarting the whole bot, which is a quick way to apply a code change or try 'rebooting' a single feature without the downtime of a full restart. Pick the features to reload from the dropdown (or use **Reload All**), then **Reload Selected**. Reloading resets a feature's in-memory state such as cached data and running tasks, but your saved database data is untouched. The bot can't reload the Bot Health feature itself, and it will block a reload while important work (like a redemption run) is in flight, so wait for that to finish and try again.
+**Reload Cogs** re-reads the bot's feature code (cog) from disk without restarting the whole bot, which is a quick way to apply a code change or try 'rebooting' a single feature without the downtime of a full restart. Pick the features to reload from the dropdown (or use **Reload All**), then **Reload Selected**. Reloading resets a feature's in-memory state such as cached data and running tasks, but your saved database data is untouched. The bot can't reload the Bot Health feature itself, and it will block a reload while important work (like a redemption run) is in flight, so wait for that to finish and try again. A running state scan does not block a reload, because it continues where it stopped.
 
 ### Restart Bot
 
@@ -92,11 +92,17 @@ Cleanup also looks for feature-code files in the bot's `cogs` folder that appear
 
 ⚠️ On a Windows host the bot does **not** restart itself. It will stop and stay stopped until someone with access to the bot command-line starts it again. Only use Restart Bot on Windows if you can access that.
 
-### Clear Queue
+### Running Now
 
-The bot runs slow jobs (like redeeming a code for every member) through a background work queue. If jobs pile up or get stuck after errors or a restart, **Clear Queue** removes the **queued** (waiting) and **failed** items and leaves anything **active** (currently running) alone. It shows you the counts and asks you to confirm first.
+The bot runs slow jobs (like redeeming a code for every member, adding a list of members, or a state scan) through a background work queue, one at a time. **Running Now** lists the job that is running, how long it has been running, and the jobs waiting behind it, in plain words such as "Redeeming gift code `ABC` for Wolves". It also shows when screenshots are being read (OCR) and when the Gift Redemption API has asked the bot to pause.
 
-⚠️ Clearing the queue cannot be undone. Removed jobs are gone, not paused. Reach for it when the **Queue** line shows work that's genuinely stuck, not to cancel a run that's simply still working through a long member list. If the queue is already empty, the button just tells you.
+To stop a job, pick it from **Pick a job to stop** and confirm in the small private dialog. A waiting job is removed and never runs. A running gift code redemption, member add or state scan finishes up at its next safe point: it keeps the work already done and posts its usual summary. Checking a new gift code and catching one member up on missed codes can't be stopped mid-run, and the screen says so; they finish on their own within a short while.
+
+Stopping the state auto-scan also switches Auto-scan off, so it does not start again a few minutes later. Turn it back on under **Member States -> State Scan** (see [Member States](Member-States)).
+
+**Clear Queue** removes every **queued** (waiting) and **failed** job at once and leaves the running one alone. It also asks you to confirm first.
+
+⚠️ Removed jobs are gone, not paused. Stop a job when it is genuinely stuck or not wanted, not because a long member list is still being worked through.
 
 ---
 
@@ -109,6 +115,10 @@ Press **Settings** to open a small form.
 | **Daily Cleanup Time (HH:MM UTC)** | The time each day the automatic tidy-up runs, entered as `HH:MM` in UTC. Defaults to `03:00`. Pick a quiet hour. |
 | **Monthly Deep Cleanup Day (1-28, 0=off)** | The day of the month for the optional heavier database compaction. Enter `0` to leave it off, which is the default and fine for most alliances. |
 | **Notify User ID (for issue alerts)** | The Discord user ID to send a direct message to after the monthly deep cleanup finishes. Leave it blank for no notifications. |
+| **Menu timeout (minutes, 0 = never)** | How long a menu stays open before the bot forgets it. Defaults to `120`. `0` means menus never time out, which keeps every opened menu in memory until the bot restarts. A change applies to menus opened afterwards. |
+| **Confirm dialog timeout (seconds, 0 = never)** | How long a confirmation dialog ("Are you sure?") waits for an answer before it expires. Defaults to `60`. `0` means they never expire. |
+
+A menu that timed out, or that was open when the bot restarted, stays in the channel as it was. If the admin who opened it with `/settings` clicks it again, the main menu opens in its place. Anyone else, or a click on a menu opened some other way, gets a short private note to open the menu again.
 
 ---
 
@@ -130,7 +140,10 @@ Press **Settings** to open a small form.
 * Press **Run Cleanup**. It compacts the databases and archives old logs, which reclaims space immediately. If Disk stays low afterwards, the host itself is genuinely short on space and that's a hosting-side fix, not something the bot can clear. You can try manually cleaning up `__pycache__` folders on the host to free some space.
 
 **"There's a stack of failed or queued jobs in the Queue line."**
-* If they're genuinely stuck (not moving over several minutes) use **Clear Queue** to remove the queued and failed ones. A big number that's steadily shrinking is just a long run in progress, so leave that alone.
+* Open **Running Now** to see what they are. If they're genuinely stuck (not moving over several minutes), stop the stuck one or use **Clear Queue**. A big number that's steadily shrinking is just a long run in progress, so leave that alone.
+
+**"I clicked a menu and got a note that the button stopped working."**
+* The menu timed out or the bot restarted since it was opened. Run `/settings` again. If you want menus to stay usable longer, raise **Menu timeout** under Settings.
 
 **"I updated the bot and a feature isn't behaving."**
 * Try **Reload Cogs** on that feature first, it's quick and needs no downtime. If that doesn't help, or the **Dependencies** line shows missing or outdated packages (a sign the update didn't finish installing), do a full **Restart Bot** so startup can finish the job. If you still have issues, ask for help on our [Discord](https://discord.gg/apYByj6K2m).

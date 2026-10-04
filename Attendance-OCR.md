@@ -36,6 +36,7 @@ That's it. The channel starts accepting **all supported event types** right away
 | 🗂️ **Accepted event types** | Turn individual events on/off for this channel (all on by default). |
 | 📄 **Info message / Pin** | Posts (and optionally pins) a helper message that explains what to upload. |
 | 🔒 **Uploaders** | Who may upload - *anyone with channel access* or *admins only*.  |
+| 📝 **Editors** | Who may fix a review before it's submitted, and press **Done Uploading** or **Cancel** on an upload: *the uploader only* (default), *the uploader and that alliance's admins*, or *anyone*. Like Uploaders, it applies to every Screenshot Upload channel of the alliance. |
 | 🗑️ **Auto-delete screenshots** | Removes the uploader's screenshots after the bot finishes reading them, keeping the channel clean. |
 | 📝 **Edit Keywords** | **Usually not needed.** They act as a *filter*: if you set any, the bot only processes uploads whose message text includes one of them. Handy when non-event images also get posted in the channel. |
 | 🗑️ **Remove Channel** | Stops processing screenshots here and removes the helper message if present. |

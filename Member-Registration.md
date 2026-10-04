@@ -92,10 +92,10 @@ These are the toggles on the **Self-Registration** menu (Global Admin). The firs
 * Make sure that channel is actually set as the alliance's **ID Channel** (Channel Setup → Set ID Channel), and that players post one of the three accepted formats above; extra words like "my id is 12345" don't count. Unreadable posts are ignored unless **Reply to Invalid** is on. If the channel is set correctly and clean IDs are still ignored, ask on our [Discord](https://discord.gg/apYByj6K2m).
 
 **"The bot keeps asking players for their state."**
-* That alliance is flagged **Multistate**, so there's no home state to check against. Players need to post `12345678 245` in the channel, or pass the **state** option to `/register`. If the alliance really is single-state, clear the Multistate flag under **Member States → Multistate Alliances** and give it a home state with **Set State**.
+* That alliance is flagged **Multistate**, so there's no home state to check against. Players need to post `12345678 245` in the channel, or pass the **state** option to `/register`. If the alliance really is single-state, unmark it as Multistate under **Member States → Alliance States** and give it a home state with **Set State**.
 
 **"A new member's state says pending resolution."**
-* The bot couldn't confirm it at the time, usually because the alliance has no home state yet, or the player isn't in it. They're still on the roster; fill the state in from **Member States**, or let **Detect Missing States** find it.
+* The bot couldn't confirm it at the time, usually because the alliance has no home state yet, or the player isn't in it. They're still on the roster; fill the state in from **Member States**, or let a scan find it (**Members to Fix → Scan These Now**, or **State Scan → Auto-scan**).
 
 **"Everyone who registers is called Player 12345678."**
 * Use the **Unnamed (n)** filter on the member list to find them all, then rename them with **Edit** or **Bulk Edit**. Point players at the comma form (`12345678, Name, FC 10, 245`) so the next batch names itself.

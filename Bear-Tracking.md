@@ -39,6 +39,7 @@ Back on the Bear Tracking menu, **Settings** holds the configuration knobs (all 
 | 🗑️ **Auto-Delete** | Deletes the uploaded screenshots after the hunt is saved, keeping the channel tidy. |
 | 🔒 **Toggle Add Permission** | Who may upload hunts - *admins only* or *everyone* in the channel. |
 | 👁️ **Toggle View Permission** | Who may view the saved charts and leaderboards. |
+| 📝 **Toggle Edit Permission** | Who may fix an uploaded hunt on the review screen before it's saved, and finish or cancel its upload: *the uploader only* (default), *the uploader and that alliance's admins*, or *anyone* in the channel. Each press moves to the next choice. |
 | 📜 **Name History Match** | Also match players by their *past* names, not just their current one. (Current and event-day names are always matched.) |
 | 📄 **Info Message / Pin** | Posts (and optionally pins) a helper message in the channel explaining what to upload. |
 
@@ -123,6 +124,9 @@ From **Bear Damage** you can:
 ---
 
 ## ❓ Tips & troubleshooting
+
+**"The uploader is offline and someone else needs to fix the hunt before it's saved."**
+* By default only the person who uploaded the screenshots can use the review screen. Under **Settings**, pick the alliance and press **Toggle Edit Permission** to let that alliance's admins, or anyone in the channel, fix and submit it too.
 
 **"The bot isn't reacting to my screenshots."**
 * Check that **Bear Channel Setup → Change Channel** points at the channel you're posting in, and that you're posting an *image* (not a link). If you set **Keywords**, your message must contain one of them. If it still does nothing, ask us on [Discord](https://discord.gg/apYByj6K2m).

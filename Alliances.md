@@ -60,7 +60,7 @@ Everything below happens as a side effect of adding members and redeeming gift c
 
 1. **Work out the state when a member is added.** Gift code redemption needs each member's state, so when you add someone the bot checks their ID against the alliance's home state. If they're in it, they're saved with that state; if not, their state is filled in later by **Member States** (or you can type it in yourself).
 
-2. **Keep states honest during redemption.** Every redemption tells the bot whether the stored state is still right. A member who has transferred is flagged and collected on the **Wrong States** screen under **Member States**, ready for you to correct.
+2. **Keep states honest during redemption.** Every redemption tells the bot whether the stored state is still right. A member who has transferred is flagged and collected on the **Members to Fix** screen under **Member States**, ready for you to correct.
 
 3. **Catch up on missed codes.** As soon as a member's state is corrected, the bot automatically redeems any still-valid codes they missed while it was wrong.
 
@@ -157,13 +157,13 @@ Channels are set separately under **Channel Setup** (see **Setting it up** step 
 * Either the number isn't a valid in-game player ID, or the player isn't in this alliance's state (with **State Lock** on, that's a hard no). Failed and already-added IDs are listed separately on the progress message, so you can see exactly which ones didn't go in.
 
 **"A member's state is wrong."**
-* Redemption spots this on its own and files them under **Member States → Wrong States**, where you can set the right state (individually or for a whole transferred group). Fixing it also redeems the codes they missed.
+* Redemption spots this on its own and files them under **Member States → Members to Fix**, where you can set the right state (individually or for a whole transferred group). Fixing it also redeems the codes they missed.
 
 **"A member vanished from my list."**
 * If **Auto-remove Transfers** is on for that alliance, a member who left its state is removed automatically, so check the Activity Log for the entry. If it was a mistake, just add them back by ID. If the Activity Log shows nothing and no admin removed them, ask on our [Discord](https://discord.gg/apYByj6K2m).
 
 **"The log says an auto-removal was held back. What does that mean?"**
-* The last redemption run found that more than a fifth of that alliance looked like it had left the home state, so the bot removed nobody. That usually means the Gift Redemption API was misreporting, which can happen while the game is down or mid-update, and it is exactly the case where an automatic cleanup would do real damage. The members are flagged instead, so open **Member States -> Wrong States** to see them. If the transfers were genuine, clear them from there and the roster catches up.
+* The last redemption run found that more than a fifth of that alliance looked like it had left the home state, so the bot removed nobody. That usually means the Gift Redemption API was misreporting, which can happen while the game is down or mid-update, and it is exactly the case where an automatic cleanup would do real damage. The members are flagged instead, so open **Member States -> Members to Fix** to see them. If the transfers were genuine, dismiss them there with **Dismiss Warnings** and the roster catches up.
 
 **"Nothing ever appears in my Activity Log channel."**
 * The bot only posts when the roster changes, so a quiet alliance produces nothing. If members were added or removed and the channel stayed empty, the bot is missing view or send permission there. Fix the permission and set the channel again under **Channel Setup**.
