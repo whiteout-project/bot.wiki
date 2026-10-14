@@ -28,7 +28,7 @@ Run `/settings` and open **Notifications**. The main menu is **Notification Syst
 
 2. **⚙️ Set the channel and mention _(required)_** Under **Global Settings**, use **Set Channel** to pick where reminders post, and **Set Mention** to choose who gets pinged (**@everyone**, a role, a specific member, or no mention).
 
-3. **⏰ Choose reminder timing and timezone _(optional)_** **Notification Times** picks how far ahead the warnings go out (e.g. **30m, 10m, 5m & Time**, down to **Only Time**, or **Custom Times**). **Timezone** defaults to UTC, but you can set your own (e.g. `America/New_York`, `UTC+2`).
+3. **⏰ Choose reminder timing and timezone _(optional)_** **Notification Times** picks how far ahead the warnings go out (e.g. **30m, 10m, 5m & Time**, down to **Only Time**, or **Custom Times**). **Timezone** defaults to UTC, but you can set your own (e.g. `America/New_York`, `UTC+2`, `UTC+5:30`). The timezone applies to the Bear Trap and Crazy Joe times you enter. Their time boxes show which timezone they use. All other events always use UTC.
 
 4. **📅 Pick your events _(required)_** On **Step 2: Configure Events**, turn on each event you want and set its time(s), using the event list below as a guide. A green check means it's configured; click it again to turn it off.
 
@@ -134,7 +134,7 @@ You can also override the delete delay for a single notification from its **Adva
 * Open **Manage Notifications** and check the notification is **Enabled** (🟢), that its channel still exists, and that the bot can post in that channel. If a channel was deleted or the bot lost access, the bot automatically disables the notification and sends admins a direct message with **Re-enable** and **Delete** buttons; restore the channel first, then re-enable from that message or from **Manage Notifications**. If everything checks out and reminders still never arrive, ask on our [Discord](https://discord.gg/apYByj6K2m).
 
 **"The times are off by a few hours."**
-* Event times are in **UTC** unless you set a timezone in the wizard. Re-check the timezone you entered, or convert your intended time to UTC.
+* Event times are in **UTC**. The wizard's **Timezone** only changes how you enter Bear Trap and Crazy Joe times. For those two, re-check the timezone you entered. Enter every other event's time in UTC.
 
 **"One event is reminding us a week before it actually happens."**
 * States don't all sit on the same rotation, so a cycle can be right for one state and a week out for another. Correct it with **Event Rotation**, on the wizard's **Step 2: Configure Events** screen. Pick the event from the dropdown, then enter a date it genuinely ran on your state in **Reference date (YYYY-MM-DD)**, and every future date for that event shifts to match. Clear the date to go back to the default rotation.

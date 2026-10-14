@@ -11,7 +11,7 @@ The bot writes its logs into a `log` folder next to `main.py`. Each file grows t
 | File | Description |
 |---|---|
 | `bot.txt` | General bot activity, plus everything the console filter catches (see below) |
-| `alliance.txt` | Alliance and member operations |
+| `alliance.txt` | Alliance and member operations, including Player Sync |
 | `gift.txt` | Gift code handling |
 | `redemption.txt` | The outcome of redemption runs |
 | `notification.txt` | Reminders and scheduled posts |
@@ -125,6 +125,7 @@ The bot is running and the menus open, so the answer lives on the feature's own 
 | Reminders post twice, or the alliance checks run twice | **Updates, restarts and data** below |
 | Players post their IDs in the ID channel and nothing happens, or `/register` does nothing | [Member Registration](Member-Registration), [Alliances](Alliances) |
 | A member vanished from the roster, or an ID came back as Failed when adding it | [Alliances](Alliances) |
+| Player Sync stopped halfway, some members never update, or the Sync Log channel stays empty | [Player Sync](Player-Sync) |
 | You added an admin and nothing changed, or an action is refused as a permission problem | [Permissions](Permissions) |
 | A backup failed, you lost the backup password, or you need to put a backup back | [Backups](Backups) |
 | Disk or database warnings, or a work queue that is stuck | [Bot Health](Bot-Health) |

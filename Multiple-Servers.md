@@ -47,10 +47,11 @@ Slash commands are registered for the bot as a whole rather than per server, so 
 | 📊 Attendance, bear hunt and history records | Shared - they belong to the member and the alliance, not to a server |
 | 🔐 The admin list | Shared - one list of admins, with per-server scoping (see below) |
 | 🔧 Backups, updates, bot health and bot presence | Shared - one installation, one set of maintenance settings |
+| 🔄 Player Sync setup | Shared - one API connection, key and request budget for the whole bot |
 | 🔔 Notifications | Per server - each server keeps its own, and they only fire in the server they were created in |
 | 📥 ID Channel | Per server - the same alliance can take registrations in a different channel in each server |
 | 🎨 Theme | Per server - **Apply to Server** overrides the bot-wide default for that server only |
-| 📢 Activity Log, Redemption Log, bear score channel, gift code channel | Per alliance - one channel each for the whole bot, not one per server |
+| 📢 Activity Log, Redemption Log, Sync Log, bear score channel, gift code channel | Per alliance - one channel each for the whole bot, not one per server |
 | 🏛️ Minister Scheduling | One server only - it binds to the first server it is opened in |
 
 ---
@@ -71,7 +72,7 @@ Full detail is on [Permissions](Permissions).
 
 An alliance exists once on the bot, so there is no second copy to configure. A Global Admin can open it from either server and the roster is the same either way.
 
-Its report channels do not split, though. Each alliance has one Activity Log, one Redemption Log, one bear score channel and one gift code channel for the whole bot. If someone sets an alliance's bear score channel from the second server, the report moves there. It does not start posting in both.
+Its report channels do not split, though. Each alliance has one Activity Log, one Redemption Log, one Sync Log, one bear score channel and one gift code channel for the whole bot. If someone sets an alliance's bear score channel from the second server, the report moves there. It does not start posting in both.
 
 ⚠️ The second server does not get its own copy. Setting an alliance channel again overwrites the previous one, wherever it was.
 

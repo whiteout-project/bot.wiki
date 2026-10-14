@@ -33,6 +33,7 @@
    - [🏛️ Minister Scheduling](https://github.com/whiteout-project/bot/wiki/Minister-Scheduling)
    - [🔔 Notifications](https://github.com/whiteout-project/bot/wiki/Notifications)
    - [🔐 Permissions](https://github.com/whiteout-project/bot/wiki/Permissions)
+   - [🔄 Player Sync](https://github.com/whiteout-project/bot/wiki/Player-Sync)
    - [📈 Power Change Tracking](https://github.com/whiteout-project/bot/wiki/Power-Change-Tracking)
    - [🆘 Support Tickets](https://github.com/whiteout-project/bot/wiki/Support-Tickets)
    - [🎨 Themes](https://github.com/whiteout-project/bot/wiki/Themes)

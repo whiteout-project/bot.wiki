@@ -25,25 +25,25 @@ Open **Bear Channel Setup** and pick the alliance you're configuring from the dr
 
 2. **🌐 Character Recognition _(optional)_** Tells the bot which **alphabet** your members' names mostly use so it can read them. The default is **Latin** (English, French, German, Spanish, etc.), which is fastest. If your alliance uses Cyrillic (Russian), Arabic, Japanese, Korean, Chinese, or other scripts, pick the matching option. The bot also retries unreadable names with other alphabets on its own, so you usually only need to set your *main* one.
 
-3. **📝 Keywords _(optional)_** Words that must appear in the message for the bot to process its screenshots. Leave this **blank** (the default) and the bot processes every image posted in the channel. Only set keywords if people also post unrelated images in the same channel and you want to avoid false reads.
+3. **📝 Keywords _(optional)_** Words that must appear in the message for the bot to process its screenshots. Leave this **blank** (the default) and the bot processes every image posted in the channel. Only set keywords if people also post unrelated images in the same channel and you want to avoid false reads. Once someone's upload has started, their next screenshots join it even without the keyword.
 
 4. **📊 Damage Range _(optional)_** How many days of history the summary chart shows after each hunt. `0` means **all history** (the default). Set it to e.g. `30` if you only want the last month on the auto-posted chart.
 
 ### ⚙️ Optional Settings
 
-Back on the Bear Tracking menu, **Settings** holds the configuration knobs (all optional, per-alliance):
+Back on the Bear Tracking menu, **Settings** holds the configuration knobs (all optional, per-alliance). Pick the alliance first. Each button then shows its current value, like **Auto-Delete: On** or **Uploaders: Everyone**. Press a button to move it to the next value.
 
 | Setting | Description |
 |---|---|
 | ⏳ **Session Timeout** | How long the bot waits for more screenshots before it finalizes a hunt (1-60 minutes). |
 | 🗑️ **Auto-Delete** | Deletes the uploaded screenshots after the hunt is saved, keeping the channel tidy. |
-| 🔒 **Toggle Add Permission** | Who may upload hunts - *admins only* or *everyone* in the channel. |
-| 👁️ **Toggle View Permission** | Who may view the saved charts and leaderboards. |
-| 📝 **Toggle Edit Permission** | Who may fix an uploaded hunt on the review screen before it's saved, and finish or cancel its upload: *the uploader only* (default), *the uploader and that alliance's admins*, or *anyone* in the channel. Each press moves to the next choice. |
-| 📜 **Name History Match** | Also match players by their *past* names, not just their current one. (Current and event-day names are always matched.) |
-| 📄 **Info Message / Pin** | Posts (and optionally pins) a helper message in the channel explaining what to upload. |
+| 📜 **Name History** | Also match players by their *past* names, not just their current one. (Current and event-day names are always matched.) |
+| 🔒 **Uploaders** | Who may upload hunts: **Everyone** in the channel or **Admins only**. |
+| 👁️ **Viewers** | Who may view the saved charts and leaderboards: **Everyone** or **Admins only**. |
+| 📝 **Editors** | Who may fix an uploaded hunt on the review screen before it's saved, and finish or cancel its upload: **Uploader only** (default), **Uploader + admins** (that alliance's admins), or **Anyone** in the channel. |
+| 📄 **Info Message / Pin Info** | Posts (and optionally pins) a helper message in the channel explaining what to upload. |
 
-Both permission settings also gate the bear slash commands: `/bear_damage_add` follows Add Permission, `/bear_damage_view` and `/bear_player_history` follow View Permission. See [Commands](Commands).
+Uploaders and Viewers also gate the bear slash commands: `/bear_damage_add` follows Uploaders, `/bear_damage_view` and `/bear_player_history` follow Viewers. See [Commands](Commands).
 
 ### 👥 Farm Alliance
 
@@ -111,7 +111,7 @@ The review shows every row with its match mark. Use the controls to fix anything
 * **✅ Submit** - save the hunt. The bot stores the rows and posts the charts.
 * **❌ Cancel** - discard this read without saving.
 
-When you enter an ID that isn't in the alliance yet, the bot confirms the player is in the alliance's state and asks before adding them with **Confirm & Add**. Fill in **Name, if adding a new player** in the same form so they join under their real name. On a row the screenshot read, that field is pre-filled with the name it showed, so check it and fix any misread letters. Leave it blank and they're added as `Player 12345678`.
+When you enter an ID that isn't in the alliance yet, the bot confirms the player is in the alliance's state and asks before adding them with **Confirm & Add**. If you use [Player Sync](Player-Sync), it takes the state, name and furnace level from the API. It refuses the add when the API places the player in another state. Fill in **Name, if adding a new player** in the same form so they join under their real name. On a row the screenshot read, that field is pre-filled with the name it showed, so check it and fix any misread letters. Leave it blank and they're added as `Player 12345678`.
 
 ### Viewing results
 
@@ -126,7 +126,7 @@ From **Bear Damage** you can:
 ## ❓ Tips & troubleshooting
 
 **"The uploader is offline and someone else needs to fix the hunt before it's saved."**
-* By default only the person who uploaded the screenshots can use the review screen. Under **Settings**, pick the alliance and press **Toggle Edit Permission** to let that alliance's admins, or anyone in the channel, fix and submit it too.
+* By default only the person who uploaded the screenshots can use the review screen. Under **Settings**, pick the alliance and press **Editors** to let that alliance's admins, or anyone in the channel, fix and submit it too.
 
 **"The bot isn't reacting to my screenshots."**
 * Check that **Bear Channel Setup → Change Channel** points at the channel you're posting in, and that you're posting an *image* (not a link). If you set **Keywords**, your message must contain one of them. If it still does nothing, ask us on [Discord](https://discord.gg/apYByj6K2m).

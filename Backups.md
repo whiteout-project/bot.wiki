@@ -32,7 +32,7 @@ Automatic backups are already on when the bot starts, so there is nothing you ha
 ## ⚙️ How it works
 
 1. **On a timer.** With automatic backups on, the bot quietly checks the clock and, once your chosen interval has passed since the last one, makes a fresh backup on its own. You do not have to be online or press anything.
-2. **A safe snapshot.** The bot backs up every one of its databases: alliances and members, states, gift codes and their history, attendance, notifications, themes, settings, and the rest. It does this in a way that stays consistent even while the bot is actively writing, so a backup never catches the data half-written.
+2. **A safe snapshot.** The bot backs up every one of its databases: alliances and members, states, gift codes and their history, attendance, notifications, themes, settings, and the rest. It does this in a way that stays consistent even while the bot is actively writing, so a backup never catches the data half-written. The settings include your [Player Sync](Player-Sync) API key if you set one. Keep your backups private.
 3. **Zipped and labeled.** All those copies are bundled into a single `.zip` file, along with a short README that spells out when it was made and how to restore it. If you set a password, the zip is encrypted with it.
 4. **Where it is kept.** Automatic backups are saved into a `backups` folder on the server next to the bot. Manual backups can go there too, or straight to your Discord DMs, your choice.
 5. **Tidied up automatically.** To stop old backups piling up and filling the disk, the bot keeps only the most recent few of each kind (automatic and manual) and deletes the rest. You control those keep counts under Auto Backup Settings.

@@ -2,7 +2,7 @@
 
 Every time the bot learns a fresh Power number for one of your members, it quietly writes down what the number used to be, what it is now, and by how much it moved. That running record is Power Change Tracking, and it is what turns a pile of screenshots into a simple "who grew and who is slipping" picture of your alliance. It follows two numbers for each member: **Power** (a player's overall strength score, the big total you see on their profile) and **Combat Power** (the fighting-strength portion of that total, shown in-game during Foundry registration).
 
-There is nothing to switch on and nothing to configure. As soon as your admins are uploading attendance screenshots or entering power by hand, the tracking fills itself in, and the increases and decreases start showing up as small badges and history lists in the places you already look.
+There is nothing to switch on and nothing to configure. As soon as your admins are uploading attendance screenshots, entering power by hand, or running [Player Sync](Player-Sync) with its Power field set, the tracking fills itself in, and the increases and decreases start showing up as small badges and history lists in the places you already look.
 
 ---
 
@@ -18,9 +18,9 @@ Power Change Tracking is not a menu of its own. The numbers it collects surface 
 
 ## ⚙️ How it works
 
-The whole thing runs off your screenshot uploads and the numbers you enter by hand. There is no separate step to run and no setting to turn on.
+The whole thing runs off your screenshot uploads, the numbers you enter by hand, and Player Sync if you use it. There is no separate step to run and no setting to turn on.
 
-1. **A fresh reading arrives.** When an admin uploads the right screenshots, the bot reads each member's Power (from Power Rankings, or from Foundry and Canyon registration mails) and their Combat Power (from Foundry registration). See **[Attendance OCR](Attendance-OCR)** for which screenshots carry which number. An admin can also type a member's Power or Combat Power with **Edit**, **Bulk Edit**, or a spreadsheet import on the member list. See **[Alliances](Alliances)**.
+1. **A fresh reading arrives.** When an admin uploads the right screenshots, the bot reads each member's Power (from Power Rankings, or from Foundry and Canyon registration mails) and their Combat Power (from Foundry registration). See **[Attendance OCR](Attendance-OCR)** for which screenshots carry which number. An admin can also type a member's Power or Combat Power with **Edit**, **Bulk Edit**, or a spreadsheet import on the member list. See **[Alliances](Alliances)**. If you use [Player Sync](Player-Sync) with its Power field set, each sync brings in a fresh Power reading too.
 2. **The bot compares it to the last one.** It looks at the number it had on file for that member and, if the new reading is genuinely different, records the old value, the new value, the date, and works out the percentage change.
 3. **Nothing is recorded when nothing moved.** If the new number matches the last one, no entry is written, so a member's history only ever lists real changes. Combat Power in particular only refreshes during Foundry registration (roughly once every two weeks), so expect it to update far less often than Power. That is normal, not a fault.
 4. **The change is shown everywhere at once.** From that point the move appears as a badge in Power Rankings, on the upload review screen, and as a line in that member's Power Changes or Combat Power Changes history.

@@ -2,11 +2,11 @@
 
 Adding every member by hand (see **[Alliances](Alliances)**) means collecting everyone's in-game ID yourself. Member Registration lets your **players add themselves** instead: they give their in-game ID and land on the roster ready to receive gift codes.
 
-How much they need to type depends on the alliance. For a **single-state** alliance the bot confirms their state against the alliance's home state on its own, so the ID alone is enough. A **Multistate** alliance has no single state to check against, so players give their state along with their ID.
+How much they need to type depends on the alliance. For a **single-state** alliance the bot confirms their state against the alliance's home state on its own, so the ID alone is enough. A **Multistate** alliance has no single state to check against, so players give their state along with their ID. The exception is when [Player Sync](Player-Sync) is set up and the API knows their state.
 
 There are two ways to do it, and you can use either or both.
 
-💡 The bot cannot look up names and furnace levels, so a bare ID arrives as `Player 12345678` with no level. Both methods let players type their own name and level in as well, which is worth encouraging since it saves you renaming them later.
+💡 If you use Player Sync, the bot looks each new player up through the API. It fills in their name, furnace level, state, power and picture. A name the player types wins over the API's. The API's level and state win over typed ones. Without Player Sync, a bare ID arrives as `Player 12345678` with no level. Both methods let players type their own name and level in as well, which is worth encouraging since it saves you renaming them later.
 
 ---
 
@@ -48,7 +48,7 @@ The two methods are configured in separate places:
 
 A player runs **`/register <id> <alliance>`**, giving their in-game ID and choosing their alliance from the list. The bot adds them to that alliance, links the character to their Discord account, and confirms privately. One person can link **several characters**, and **`/unregister <id>`** unlinks one again (that only removes the Discord link, it doesn't delete the player from the alliance).
 
-Three optional options follow: **state**, **name**, and **level**. The state is only needed when the alliance spans several states. If the bot can't work it out on its own, it stops and asks the player to run the command again with that option filled in, rather than adding them without one. Name and level are never required, but filling them in saves an admin renaming the player later. Levels accept either the number or the in-game label, so `80` and `FC 10` both work.
+Three optional options follow: **state**, **name**, and **level**. The state is only needed when the alliance spans several states. If the bot can't work it out on its own, it stops and asks the player to run the command again with that option filled in, rather than adding them without one. If you use [Player Sync](Player-Sync), the state comes from the API. When **State Lock** refuses a player whose typed state differs from the API's, the reply names the state the API found. Name and level are never required, but filling them in saves an admin renaming the player later. Levels accept either the number or the in-game label, so `80` and `FC 10` both work.
 
 A few things it handles for you: if the ID is already linked to a *different* Discord user it's refused (contact an admin), if it's already yours but registered on another server it offers to **move it here**, and if the player is in a different alliance it won't quietly move them.
 
@@ -65,6 +65,10 @@ A player posts their in-game ID as a message in the channel. Three formats are a
 | `12345678, Kaitlyn, FC 10, 245` | Adds them with their name, furnace level, and state all filled in. |
 
 The comma form is the useful one for a fresh roster: a numeric name won't be mistaken for a state. Anything the player leaves out is simply skipped.
+
+If you use [Player Sync](Player-Sync), the bot looks the ID up through the API and fills in name, furnace level and state. A name the player typed is kept. The API's level and state win over typed ones. While the lookup runs, the post gets an hourglass reaction.
+
+With Player Sync, a plain ID is enough in a multistate alliance too, as long as the API knows the player's state. The info message posted in the channel then only asks for the ID.
 
 The bot reacts with a check and replies with a **Member Successfully Added** card showing their ID, name, level (if given), and state. If someone posts something it can't read, it's ignored, unless you've turned on **Reply to Invalid**, in which case the bot replies with the accepted formats.
 
@@ -92,13 +96,13 @@ These are the toggles on the **Self-Registration** menu (Global Admin). The firs
 * Make sure that channel is actually set as the alliance's **ID Channel** (Channel Setup → Set ID Channel), and that players post one of the three accepted formats above; extra words like "my id is 12345" don't count. Unreadable posts are ignored unless **Reply to Invalid** is on. If the channel is set correctly and clean IDs are still ignored, ask on our [Discord](https://discord.gg/apYByj6K2m).
 
 **"The bot keeps asking players for their state."**
-* That alliance is flagged **Multistate**, so there's no home state to check against. Players need to post `12345678 245` in the channel, or pass the **state** option to `/register`. If the alliance really is single-state, unmark it as Multistate under **Member States → Alliance States** and give it a home state with **Set State**.
+* That alliance is flagged **Multistate**, so there's no home state to check against. Players need to post `12345678 245` in the channel, or pass the **state** option to `/register`. If you use [Player Sync](Player-Sync), the bot only asks when the API doesn't know the player's state. If the alliance really is single-state, unmark it as Multistate under **Member States → Alliance States** and give it a home state with **Set State**.
 
 **"A new member's state says pending resolution."**
 * The bot couldn't confirm it at the time, usually because the alliance has no home state yet, or the player isn't in it. They're still on the roster; fill the state in from **Member States**, or let a scan find it (**Members to Fix → Scan These Now**, or **State Scan → Auto-scan**).
 
 **"Everyone who registers is called Player 12345678."**
-* Use the **Unnamed (n)** filter on the member list to find them all, then rename them with **Edit** or **Bulk Edit**. Point players at the comma form (`12345678, Name, FC 10, 245`) so the next batch names itself.
+* Use the **Unnamed (n)** filter on the member list to find them all, then rename them with **Edit** or **Bulk Edit**. Point players at the comma form (`12345678, Name, FC 10, 245`) so the next batch names itself. You can also set up [Player Sync](Player-Sync) to look new players up as they're added.
 
 **"A player can't be added because they're in another alliance."**
 * Neither method moves someone between alliances. Remove them from the other alliance first, or use **Manage Members → Transfer** (see [Alliances](Alliances)).
@@ -114,4 +118,4 @@ These are the toggles on the **Self-Registration** menu (Global Admin). The firs
 
 ---
 
-_See also: **[Alliances](Alliances)** for managing members directly, **[Member States](Member-States)** for filling in states, and **[Permissions](Permissions)** for who can turn these on._
+_See also: **[Alliances](Alliances)** for managing members directly, **[Member States](Member-States)** for filling in states, **[Player Sync](Player-Sync)** for looking new players up through an API, and **[Permissions](Permissions)** for who can turn these on._

@@ -40,7 +40,7 @@ Setup is a one-time job, mostly done in Channel Setup. Do these steps in order.
 1. **One shared schedule per day.** Each of the three days has 48 half-hour slots covering a full 24 hours, and each slot holds exactly one player. Booked slots are marked so an admin can see at a glance who already has a turn.
 2. **Booking and moving.** When an admin books a player, the bot checks the slot is free first. If it is already taken the booking is refused and the existing one is left untouched, so nobody gets bumped by accident. Booking a player who already has a slot that day simply moves them to the new time instead of doubling them up.
 3. **The channel message updates itself.** Every add, move or removal rewrites the live schedule message in that day's channel, so the posted list is always current without anyone re-posting it.
-4. **Everything is logged.** Each change is announced in the Log Channel and recorded in a change history you can review later, showing who made the change and when.
+4. **Everything is logged.** Each change is announced in the Log Channel and recorded in a change history you can review later, showing who made the change and when. The log messages show the player's picture when [Player Sync](Player-Sync) has synced one. Otherwise they show a default image.
 5. **It schedules, it does not appoint.** The bot maintains and posts the sign-up list only. It never assigns Discord roles, appoints titles in-game, or sends reminder pings.
 6. **Archiving resets the sheet.** When a SvS wraps up, a Global Admin can snapshot the whole schedule into an archive and then clear the live sheet in one step, ready for the next round, while the archive keeps a permanent copy.
 
@@ -77,9 +77,9 @@ Open the hub's **Settings** button.
 
 | Setting | Who | Description |
 |---|---|---|
-| **Update Names** | Admin | Refresh the names shown for booked players, entered one `id, name` per line. Handy when a nickname has changed. |
+| **Update Names** | Admin | Refresh the names shown for booked players, entered one `id, name` per line. Handy when a nickname has changed. If you use [Player Sync](Player-Sync) with Auto Sync on and the Name field set, names are filled in on each sync. |
 | **Schedule List Type** | Global Admin | Choose whether the posted channel message shows only available slots, only booked slots, or the full schedule. |
-| **Time Slot Mode** | Global Admin | Switch between Standard slots (00:00, 00:30, 01:00...) and Offset slots (00:00, 00:15, 00:45... ending at the daily reset). Existing bookings are moved to the matching new slots automatically. |
+| **Time Slot Mode** | Global Admin | Switch between Standard slots (00:00, 00:30, 01:00...) and Offset slots (00:00, 00:15, 00:45... ending at the daily reset). Existing bookings are moved to the matching new slots automatically. If two bookings would land in the same new slot, the mode stays as it is. The bot lists those pairs so you can sort them out first. |
 | **Delete All Reservations** | Global Admin | Clear every booking for one chosen day after a confirmation. The old list is logged first. |
 | **Clear Channels** | Global Admin | Remove one or all channel configurations and delete the posted messages. Booking records are kept, only the channel setup is cleared. |
 | **Delete Server ID** | Global Admin | Unbind the current server so you can set Minister Scheduling up in a different server. |
@@ -111,3 +111,6 @@ Open the hub's **Settings** button.
 
 **"I changed the time-slot style and my bookings look different."**
 * That is expected. Switching Time Slot Mode moves every existing booking to the closest slot in the new style so nothing is lost, and the move is logged. If you did not mean to change it, switch the mode back and the bookings shift back accordingly.
+
+**"The bot won't switch the time-slot style."**
+* Two bookings would end up in the same slot in the new style. The bot keeps the current mode and lists each pair with their old times and the new time. Move or remove one booking from each pair, then switch modes again.

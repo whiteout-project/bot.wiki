@@ -9,7 +9,14 @@
 *   Member States tools to fill in and correct the state each redemption needs
 *   History of nickname, Furnace, Power and Combat Power changes over time
 *   ID Channel for member self-add, or use the `/register` slash command
-*   Per-alliance Channel Setup (ID, Activity Log, Redemption Log)
+*   Per-alliance Channel Setup (ID, Activity Log, Redemption Log, Sync Log)
+
+### 🔄 Player Sync
+
+*   Keep member names, Furnace levels, states, Power and pictures up to date from a player-data API you connect with your own API key
+*   Automatic sync on a schedule, or sync all alliances or one alliance on demand
+*   Per-alliance Sync Log channel with live progress and the changes each run found
+*   New members, the state scan, gift code transfer checks and `/w` use the API once it's set up
 
 ### 🎁 Gift Codes
 

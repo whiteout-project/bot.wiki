@@ -65,7 +65,7 @@ Being able to open a feature doesn't mean every button inside it is available to
 | Add an alliance, export members | Server Admin |
 | Transfer members | Server Admin - or an Alliance Admin who covers two or more alliances |
 | Manage admins (this Permissions menu) | Global Admin |
-| Self-Registration, Member States, and setting a global default theme | Global Admin |
+| Self-Registration, Member States, Player Sync, and setting a global default theme | Global Admin |
 | Gift Codes: Redemption Priority, Set Test ID, Clear Redemption Cache | Global Admin |
 | Maintenance: Updates, Backups, Bot Health / restart, Bot Presence, External OCR service | Global Admin |
 
@@ -80,4 +80,4 @@ Being able to open a feature doesn't mean every button inside it is available to
 * **Transfer Owner** only offers existing **Global Admins**, so promote them to that tier first, then start the transfer.
 
 **"I just added or removed an admin but nothing changed yet."**
-* Admin changes take a few seconds to take effect. Give it a moment and try again.
+* Admin changes take a few seconds to take effect. Give it a moment and try again. Menus that are already open check access again on every click. Someone you removed is refused at their next click, even if their menu is still open.

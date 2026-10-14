@@ -19,7 +19,7 @@ Most options suggest values as you type (alliance names, player names, free time
 | Command | Description | Who can use it |
 |---|---|---|
 | `/settings` | Opens the bot's main menu, the way in to every feature. | Any admin |
-| `/w` | Shows the profile the bot has stored for an in-game ID. | Anyone |
+| `/w` | Shows the profile the bot has stored for an in-game ID. Once Player Sync is set up, admins can also look up other IDs live. | Anyone |
 | `/channel` | Tells you the ID number of a channel you pick. | Anyone |
 | `/register` | Links a player's in-game ID to their Discord account and adds them to an alliance. | Anyone |
 | `/unregister` | Unlinks one of your own in-game IDs from your Discord account. | Anyone |
@@ -58,15 +58,17 @@ Every theme action also has a command. These do the same jobs as the buttons on 
 
 ### `/settings`
 
-`/settings` opens the main menu and takes no options. Everything behind it has its own page: [Alliances](Alliances), [Gift Codes](Gift-Codes), [Bear Tracking](Bear-Tracking), [Attendance OCR](Attendance-OCR), [Notifications](Notifications), [Minister Scheduling](Minister-Scheduling), [Permissions](Permissions), [Backups](Backups), [Bot Health](Bot-Health) and the rest.
+`/settings` opens the main menu and takes no options. Everything behind it has its own page: [Alliances](Alliances), [Gift Codes](Gift-Codes), [Bear Tracking](Bear-Tracking), [Attendance OCR](Attendance-OCR), [Notifications](Notifications), [Minister Scheduling](Minister-Scheduling), [Player Sync](Player-Sync), [Permissions](Permissions), [Backups](Backups), [Bot Health](Bot-Health) and the rest.
 
 Non-admins are told they don't have permission. The one exception is a brand-new bot that has no admins at all: the first person to run `/settings` is made the Global Admin on the spot, which is how you get in the first time.
 
 ### Looking up a player with `/w`
 
-`/w` takes a single option, **id**, and posts what the bot has on file for that player: their in-game name, ID and state, their alliance, their power and combat power (each stamped with when it was last updated), and the Discord account linked to them if there is one. Start typing a name or an ID and the suggestions fill in from the players the bot already knows.
+`/w` takes a single option, **id**, and posts what the bot has on file for that player: their in-game name, ID and state, their alliance, furnace level, power and combat power (each power stamped with when it was last updated), and the Discord account linked to them if there is one. If you use [Player Sync](Player-Sync), it also shows the player's picture and when their data was last synced. Start typing a name or an ID and the suggestions fill in from the players the bot already knows.
 
-The reply is posted in the channel where everyone can see it. `/w` only reads stored data, so an ID that was never added to the bot comes back as not on the list. Add the player to an alliance first and the command will find them.
+The reply is posted in the channel where everyone can see it. If the bot doesn't have an ID on file, it replies that the player isn't in any of your alliances yet. Add the player to an alliance and the command will find them.
+
+If you use Player Sync, admins get one extra. For an ID the bot doesn't have, they get a live lookup from the API, marked **Live lookup** at the bottom. Only admins get it. That way other server members can't use up the API's daily request limit.
 
 ### Finding a channel ID with `/channel`
 
@@ -100,7 +102,7 @@ These reach the same data as the **Bear Damage** screens. How hunts are read fro
 
 `/bear_damage_add` opens the same review editor you get after uploading screenshots, only empty. Add each player with **Add Player**, correct the hunt details with **Edit Hunt** if needed, then **Submit** to save it. That is the way to record a hunt nobody screenshotted.
 
-All three are open to everyone by default. Per alliance, **Add Permission** and **View Permission** under Bear Tracking's **Settings** can narrow them to admins: `/bear_damage_add` follows Add Permission, `/bear_damage_view` and `/bear_player_history` follow View Permission.
+All three are open to everyone by default. Per alliance, **Uploaders** and **Viewers** under Bear Tracking's **Settings** can narrow them to admins: `/bear_damage_add` follows Uploaders, `/bear_damage_view` and `/bear_player_history` follow Viewers.
 
 ### The registration commands
 
@@ -116,13 +118,13 @@ All three are open to everyone by default. Per alliance, **Add Permission** and 
 * Discord publishes a bot's commands on its own schedule, and after a fresh install or an update that adds a command it can take up to an hour before everyone sees it. Restarting your Discord client sometimes shortens the wait. If they still never appear, the bot was probably invited without permission to add commands: re-invite it using the invite link from the bot's own application page, which includes that permission. Also check the channel itself, since a role can be denied **Use Application Commands** per channel.
 
 **"A command shows in the list but the bot refuses it."**
-* You're seeing a permission tier at work. Minister bookings need any admin tier, the three archive commands need **Global Admin**, and `/settings` needs you to be an admin at all. For the bear commands the refusal is per alliance: an admin has set **Add Permission** or **View Permission** to admins only for that alliance. Tiers and who holds them are on the [Permissions](Permissions) page.
+* You're seeing a permission tier at work. Minister bookings need any admin tier, the three archive commands need **Global Admin**, and `/settings` needs you to be an admin at all. For the bear commands the refusal is per alliance: an admin has set **Uploaders** or **Viewers** to admins only for that alliance. Tiers and who holds them are on the [Permissions](Permissions) page.
 
 **"`/settings` says the bot needs Administrator permissions."**
 * The bot checks its own role before opening the menu and stops if it isn't an administrator in that server. Go to your server settings, open **Roles**, find the bot's role and switch on **Administrator**.
 
-**"`/w` says the ID is not on the list."**
-* `/w` reports what the bot has stored and never looks a player up live, so an ID has to be added to an alliance before it can show anything. If the player is in the alliance but the profile looks empty, they were likely added recently and their details have not been filled in yet.
+**"`/w` says the player isn't in any of my alliances yet."**
+* `/w` reports what the bot has stored. An ID has to be added to an alliance before it can show anything. The only live lookup is the admin one through [Player Sync](Player-Sync). If the API doesn't know the player, doesn't answer, or the daily request limit is used up, the reply adds "Player Sync couldn't look them up right now." If the player is in the alliance but the profile looks empty, they were likely added recently and their details have not been filled in yet.
 
 **"A date option was rejected."**
 * Dates are typed, not picked, and have to be written as year-month-day with dashes: `2026-07-13`. Anything else comes back as invalid.

@@ -38,7 +38,7 @@ That's it. The channel starts accepting **all supported event types** right away
 | 🔒 **Uploaders** | Who may upload - *anyone with channel access* or *admins only*.  |
 | 📝 **Editors** | Who may fix a review before it's submitted, and press **Done Uploading** or **Cancel** on an upload: *the uploader only* (default), *the uploader and that alliance's admins*, or *anyone*. Like Uploaders, it applies to every Screenshot Upload channel of the alliance. |
 | 🗑️ **Auto-delete screenshots** | Removes the uploader's screenshots after the bot finishes reading them, keeping the channel clean. |
-| 📝 **Edit Keywords** | **Usually not needed.** They act as a *filter*: if you set any, the bot only processes uploads whose message text includes one of them. Handy when non-event images also get posted in the channel. |
+| 📝 **Edit Keywords** | **Usually not needed.** They act as a *filter*: if you set any, the bot only processes uploads whose message text includes one of them. Handy when non-event images also get posted in the channel. Once someone's upload has started, their next screenshots join it even without the keyword. |
 | 🗑️ **Remove Channel** | Stops processing screenshots here and removes the helper message if present. |
 
 ⚠️ One channel belongs to one alliance. The bot warns you if a channel is already claimed by another alliance or by Bear Tracking.
@@ -93,12 +93,13 @@ The review lists every player the bot found, with a mark showing how confident t
 * **Edit Event Info** - fix the event's date (for Canyon/Foundry, also the legion and alliance rank). Shows as **Set Date** for a Power Rankings snapshot.
 * **Time** - set the event's UTC time slot (only appears for Canyon/Foundry events that have one).
 * **Unmatched: On/Off** - filter the list down to just the rows that still need a match, so you can clear them quickly. Appears whenever something is still unmatched.
+* **Edit Scoreboard** - fix the state number on a scoreboard card that the screenshot reader missed or misread. Appears when the result has a scoreboard. The review marks any missing number. **Submit** waits until every card has its own number.
 * **Submit** - save the attendance for the event.
 * **Cancel** - discard this without saving.
 
 When you edit a row with no/uncertain match, you can **replace the name with the player's ID** and submit. This will:
 1. If the ID is already in this channel's alliance, match the row to them directly.
-2. If the bot doesn't know the ID yet, it confirms the player is in the alliance's state, adds them to the alliance under the name in **Name, if adding a new player**, then matches the row to them. That field is pre-filled with the name the screenshot showed, so check it and fix any misread letters. Leave it blank and they're added as `Player 12345678`.
+2. If the bot doesn't know the ID yet, it confirms the player is in the alliance's state, adds them to the alliance under the name in **Name, if adding a new player**, then matches the row to them. If you use [Player Sync](Player-Sync), the state, name and furnace level come from the API. The bot refuses the add when the API places the player in another state. That field is pre-filled with the name the screenshot showed, so check it and fix any misread letters. Leave it blank and they're added as `Player 12345678`.
 3. If the ID belongs to a *different* alliance, it still matches the row to that player but leaves them where they are. It won't move anyone between alliances.
 
 OCR isn't perfect, so always give the rows a quick check before submitting.

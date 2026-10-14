@@ -15,7 +15,7 @@ Run `/settings`, open **Maintenance**, then press **Bot Health**. You will land 
 * **Run Cleanup** - reclaim database space, archive old logs, and sweep away leftover files from past updates.
 * **Reload Cogs** - reload the bot's feature code from disk without restarting the whole bot.
 * **Restart Bot** - stop the bot and relaunch it, after a confirmation step.
-* **Running Now** - see what the bot is working on in the background (gift code redemptions, member adds, state scans) and stop a job, or clear the whole queue.
+* **Running Now** - see what the bot is working on in the background (gift code redemptions, member adds, state scans, Player Sync runs) and stop a job, or clear the whole queue.
 * **Settings** - set when the automatic nightly cleanup runs, which day of the month the deep cleanup falls on, who gets a direct message once that deep cleanup finishes, and how long menus and confirmation dialogs stay open.
 * **Back** - return to the Maintenance menu.
 
@@ -25,7 +25,7 @@ A green screen means everything is healthy. A yellow tint and a warning icon nex
 
 ## 📋 Reading the dashboard
 
-The three panels each cover one area. Here is what every line means, and when a color is worth acting on.
+Each panel covers one area. Here is what every line means, and when a color is worth acting on.
 
 ### Health
 
@@ -56,6 +56,12 @@ The three panels each cover one area. Here is what every line means, and when a 
 | **Disk** | How much storage space is used and free on the host (or, in a container, the bot's own space against its quota). This turns yellow, then red, as free space runs low. |
 | **Databases** | The combined size of the bot's databases. Large is not automatically bad, but a big yellow here is a hint to run cleanup. |
 | **Logs** | The size of the bot's log files, and a count of any old leftover log files. Cleanup archives those away. |
+
+### Errors and Dependencies
+
+| Line | Description |
+|---|---|
+| **Logged Errors** | How many errors the bot's logs recorded in the last 24 hours, and which log file had the most. For example: "12 in the last 24 hours, mostly in gift.txt". It turns yellow at 20. To see what went wrong, open that file in the `log` folder. |
 | **Dependencies** | The software packages the bot needs, checked against its own required list. "All OK" is what you want. "Missing" or "outdated" usually means an update didn't finish installing cleanly. |
 
 ---
@@ -94,9 +100,9 @@ Cleanup also looks for feature-code files in the bot's `cogs` folder that appear
 
 ### Running Now
 
-The bot runs slow jobs (like redeeming a code for every member, adding a list of members, or a state scan) through a background work queue, one at a time. **Running Now** lists the job that is running, how long it has been running, and the jobs waiting behind it, in plain words such as "Redeeming gift code `ABC` for Wolves". It also shows when screenshots are being read (OCR) and when the Gift Redemption API has asked the bot to pause.
+The bot runs slow jobs (like redeeming a code for every member, adding a list of members, a state scan, or a [Player Sync](Player-Sync) run) through a background work queue, one at a time. **Running Now** lists the job that is running, how long it has been running, and the jobs waiting behind it, in plain words such as "Redeeming gift code `ABC` for Wolves". It also shows when screenshots are being read (OCR) and when the Gift Redemption API has asked the bot to pause.
 
-To stop a job, pick it from **Pick a job to stop** and confirm in the small private dialog. A waiting job is removed and never runs. A running gift code redemption, member add or state scan finishes up at its next safe point: it keeps the work already done and posts its usual summary. Checking a new gift code and catching one member up on missed codes can't be stopped mid-run, and the screen says so; they finish on their own within a short while.
+To stop a job, pick it from **Pick a job to stop** and confirm in the small private dialog. A waiting job is removed and never runs. A running gift code redemption, member add, state scan or Player Sync run finishes up at its next safe point: it keeps the work already done and posts its usual summary. Checking a new gift code and catching one member up on missed codes can't be stopped mid-run, and the screen says so; they finish on their own within a short while.
 
 Stopping the state auto-scan also switches Auto-scan off, so it does not start again a few minutes later. Turn it back on under **Member States -> State Scan** (see [Member States](Member-States)).
 
