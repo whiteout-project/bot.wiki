@@ -4,7 +4,7 @@ Maintenance is the bot's own upkeep menu. It is where you install a new version 
 
 Updating is the main reason to come here. The bot compares itself against the project's latest published release, shows you what changed, and installs it for you.
 
-⚠️ Most of this menu is **Global Admin** only. Other admins can open it, but **Check for Updates**, **Backup System**, **Bot Health**, **Bot Presence** and the **External OCR Service** toggle stay grayed out for them.
+⚠️ Most of this menu is **Global Admin** only. Other admins can open it, but **Check for Updates**, **Backup System**, **Bot Health**, **Bot Presence** and the **External OCR Service** toggle stay grayed out for them. **Leave a Server** is grayed out for everyone except the bot owner.
 
 ---
 
@@ -19,6 +19,7 @@ Run `/settings` and press **Maintenance**, with these buttons:
 * **Request Support** - ask the project for help with a problem, covered in [Support Tickets](Support-Tickets).
 * **About Project** - project links, credits and how to contribute.
 * **External OCR Service: On** / **External OCR Service: Off** - switch screenshot reading between your own machine and an outside service.
+* **Leave a Server** - see every Discord server the bot is in and make it leave one.
 * **Main Menu** - return to the main settings menu.
 
 ---
@@ -62,6 +63,16 @@ Press **Edit Text** to set the wording in the **Activity text** box. If the type
 ### External OCR Service
 
 The button label tells you the current state: **External OCR Service: On** means screenshot reading is handed to an outside service, **Off** means the bot reads screenshots on its own machine. Pressing it opens an **OCR Service URL** box, pre-filled with the free shared service. Save it to switch on, clear it and save to go back to reading locally. This covers both Attendance and Bear Tracking screenshots, and [Attendance OCR](Attendance-OCR) explains when it is worth using.
+
+### Leave a Server
+
+**Leave a Server** lists every Discord server the bot is in, with its member count and how many of your alliances are linked to it. Only the bot owner can open it.
+
+This is the way to remove the bot from a server you are no longer a member of. Discord itself has no button for that. Pick the server from **Pick a server to leave** and confirm in the small private dialog. The bot leaves right away.
+
+Alliances and member data from that server stay in the bot's database. Its scheduled notifications are paused, just like when the bot is kicked. To bring the bot back, someone with Manage Server permission there has to invite it again.
+
+The server you are using the menu in is not in the pick list. To remove the bot from that one, kick it from the server's member list.
 
 ### About Project
 
