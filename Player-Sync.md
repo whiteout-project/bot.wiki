@@ -95,7 +95,7 @@ When the API asks the bot to slow down, the bot waits as long as it's told. If t
 
 Each alliance can have a **Sync Log** channel for its Player Sync results. Set it under **Player Sync → Channels**, or under **Channel Setup** for that alliance. Both change the same setting. An alliance without one gets no message.
 
-During a run, the bot posts a progress message per alliance and keeps it updated. When the run ends, the message turns into the results: how many members were checked, any transfers, and one line per change, for example `` `123456789` Ann: Furnace FC 2 → FC 3 ``. Long lists stop after 20 lines, but every change is still in **Alliance History**.
+During a run, the bot posts a progress message per alliance and keeps it updated. When the run ends, the message turns into the results: how many members were checked, then the transfers, furnace, name and state changes, each under its own heading with one line per member, for example `Ann 123456789  FC 2 ➡️ FC 3`. Power changes are only counted, for example `Power updated for 94 members`. When the **Transfers** heading says `removed from the alliance`, Auto-remove Transfers removed them. Members the API had no data for are listed under **No Data from the API**. A long list continues in a second message.
 
 ---
 
@@ -106,8 +106,8 @@ During a run, the bot posts a progress message per alliance and keeps it updated
 | ⏱️ **Interval** | Hours between automatic runs, 1 to 720. Default 24. |
 | 📊 **Requests per minute** | 1 to 600. Default 30. |
 | 📊 **Requests per day** | 1 to 1,000,000. Default 1000. |
-| 🗑️ **Auto-Delete** | Under **Channels**. Removes each results message after the **Keep Results** time. On by default. |
-| ⏳ **Keep Results** | Under **Channels**. Minutes a results message stays while Auto-Delete is on, 1 to 1440. Default 5. |
+| 🗑️ **Keep** | Under **Channels**. Which results messages stay. **All** keeps every one. **Changes** deletes results after the **Delete After** time unless they list a name, furnace level, state or transfer change. **None** deletes every result after that time. Default Changes. |
+| ⏳ **Delete After** | Under **Channels**. Minutes before a results message is deleted, 1 to 1440. Default 5. Not used with Keep set to All. |
 
 ---
 
@@ -129,8 +129,12 @@ Once the **Connection** and at least one **Field** are set, the bot also asks th
 * The API refused access (error 401 or 403). Check the header name and whether the API needs `Bearer` in front of the key. An expired key, or one on the wrong plan, is rejected the same way. Error 402 means your API plan doesn't cover the request.
 
 **"Some members never update."**
-* Run **Test** with one of their IDs. If the API doesn't know the player, only the API can fill that gap. If one field never changes, its path is empty or points at nothing for this player.
+* Run **Test** with one of their IDs. If the API doesn't know the player, the Sync Log lists them under **No Data from the API**, and only the API can fill that gap. If one field never changes, its path is empty or points at nothing for this player.
 * Some APIs are slow to answer for a player whose data they're refreshing. The bot skips a member whose request times out and tries them first next run.
+
+**"The sync runs, but nothing changes."**
+* If the Sync Log lists every member under **No Data from the API**, the API answered "not found" (error 404) for every ID. The Base URL and Player path together usually don't match the address your API uses for one player. Run **Test** with your own ID and compare the address with your API's documentation.
+* If the Player Sync menu shows **Fields:** None yet, the bot has nothing to read. Add at least one path under **Fields**, then run **Test**.
 
 **"The sync stopped halfway."**
 * "Today's request limit was reached" means the daily budget ran out. The next run carries on. Only raise **Requests per day** if your key allows it.
@@ -138,7 +142,7 @@ Once the **Connection** and at least one **Field** are set, the bot also asks th
 * "The API answered, but not with player data" usually means the Base URL or Player path is wrong. Check both with **Test**.
 
 **"No message shows up in the Sync Log channel."**
-* Check that the bot can view and send messages in that channel. If Auto-Delete is on, results disappear after the **Keep Results** time. If the bot can't post, it writes a warning to `log/alliance.txt` and the sync carries on.
+* Check that the bot can view and send messages in that channel. With **Keep** set to Changes, results with only power changes or nothing new disappear after the **Delete After** time. With None, every result does. If the bot can't post, it writes a warning to `log/alliance.txt` and the sync carries on.
 
 **"The state scan says the daily request limit is reached."**
 * Syncs, new members, `/w` and gift code checks share the same daily budget. On a busy day they can use it up first. The scan carries on after midnight UTC.
