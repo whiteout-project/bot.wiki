@@ -79,9 +79,11 @@ When screenshots land in the channel, the bot runs through these steps. Steps 1-
 
 ### 🌐 External OCR service (optional)
 
-By default the bot reads screenshots **locally**, using the memory and processing power of the machine that hosts it. A Global Admin can hand that work off to an **External OCR service** under **Maintenance → External OCR Service**. The button shows **On** or **Off** and opens a box for the service address. It comes pre-filled with the free shared service. Leaving it blank switches back to reading locally.
+By default the bot reads screenshots **locally**, using the memory and processing power of the machine that hosts it. A Global Admin can hand that work off to an **External OCR service** under **Maintenance → External OCR Service**. The button shows **On** or **Off** and opens a box for the service address. It comes pre-filled with the free shared [OCR Service](https://github.com/whiteout-project/ocr-service). Leaving it blank switches back to reading locally.
 
 This is worth turning on if your bot runs somewhere small. If the service is unreachable, the bot reads that screenshot locally instead. The same setting covers **Attendance OCR** too.
+
+To run your own OCR service, follow its [installation guide](https://github.com/whiteout-project/ocr-service/wiki/Installation).
 
 ---
 

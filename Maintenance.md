@@ -60,7 +60,7 @@ Press **Edit Text** to set the wording in the **Activity text** box. For **Strea
 
 ### External OCR Service
 
-**External OCR Service: On** means screenshot reading is handed to an outside service. **Off** means the bot reads screenshots on its own machine. Pressing it opens an **OCR Service URL** box, pre-filled with the free shared service. Save it to switch on. Clear it and save to read locally again. This covers both Attendance and Bear Tracking screenshots. [Attendance OCR](Attendance-OCR) explains when it is worth using.
+**External OCR Service: On** means screenshot reading is handed to an outside service. **Off** means the bot reads screenshots on its own machine. Pressing it opens an **OCR Service URL** box, pre-filled with the free shared [OCR Service](https://github.com/whiteout-project/ocr-service). Save it to switch on. Clear it and save to read locally again. This covers both Attendance and Bear Tracking screenshots. [Attendance OCR](Attendance-OCR) explains when it is worth using. To run your own service, follow the [installation guide](https://github.com/whiteout-project/ocr-service/wiki/Installation).
 
 ### Leave a Server
 

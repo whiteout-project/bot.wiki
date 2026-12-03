@@ -55,7 +55,7 @@ The console doesn't show everything. Any line starting with `[ERROR]`, `[WARNING
 **"`Visual C++ Redistributable (x64) not found`"**
 * Windows only. The bot runs normally, but screenshot reading breaks: [Attendance OCR](Attendance-OCR) and [Bear Tracking](Bear-Tracking) can't read uploads. The message mentions gift code redemption, but redemption is unaffected.
 * Install [the latest Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) in both the 32 and 64 bit variants, then start the bot again.
-* Or switch screenshot reading to the external service: `/settings`, **Maintenance**, **External OCR Service**.
+* Or switch screenshot reading to the [external service](https://github.com/whiteout-project/ocr-service): `/settings`, **Maintenance**, **External OCR Service**.
 
 **"`Dependencies failed`" with "`No space left on device`"**
 * On some hosts the temporary folder is a small separate area of a few hundred MB, apart from your disk quota. The bot works around this by putting the installer's temporary files in a `.pip-tmp` folder next to itself.
@@ -117,6 +117,7 @@ If the bot is running and the menus open, the answer lives on the feature's own 
 | What you're seeing | Where to look |
 |---|---|
 | Screenshots are ignored, read wrongly, slowly, or the bot runs out of memory | [Attendance OCR](Attendance-OCR), [Bear Tracking](Bear-Tracking) |
+| The bot can't reach the External OCR Service, or the service returns an error | [OCR Service common issues](https://github.com/whiteout-project/ocr-service/wiki/Common-Issues) |
 | Gift codes are not redeeming on their own, or the bot ignores codes posted in the channel | [Gift Codes](Gift-Codes) |
 | Members come back as **Failed**, or as no longer in the state on file | [Gift Codes](Gift-Codes), [Member States](Member-States) |
 | A member's state is wrong, stuck pending, or a whole group transferred | [Member States](Member-States) |

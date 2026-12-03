@@ -33,7 +33,7 @@ Run `/settings` and open **🏛️ Minister Scheduling**:
 
 ⚠️ Minister Scheduling is tied to one server at a time. In any other server, the bot tells you to switch back, or to run Delete Server ID and start again in the new server.
 
-The dates on the posts come from the SvS rotation in [Notifications](Notifications). If they're off for your state, correct them there with **Event Rotation**.
+Leaders pick which day of Prep Week each post is for on its [day screen](#the-day-screen). The dates come from the SvS rotation in [Notifications](Notifications). If they're off for your state, correct them there with **Event Rotation**.
 
 ---
 
@@ -55,7 +55,7 @@ Changing the mode asks for a confirmation and keeps all bookings and application
 
 Each day channel holds one post that the bot keeps up to date. If someone deletes it, the bot posts it again on the next change.
 
-* **Title** - the day and its date, for example `Troops Training Day · Thu 13 Nov`.
+* **Title** - the day and, once leaders have picked it, its date, for example `Troops Training Day · Thu 13 Nov`.
 * **Header** - when sign-ups close, shown in each reader's own time, and how many slots are taken, like `31 of 48 taken`. In Apply mode it shows how many players applied instead.
 * **How to sign up** - one line telling players which button to tap. It's left out when the mode is Off.
 * **Four blocks** - 00:00–05:45, 06:00–11:45, 12:00–17:45 and 18:00–23:45, all in UTC. Each line shows the time, the alliance tag and the name, like `14:15` [ABC] Ann. When a booked player has no tag, their alliance name shows instead. Free slots show `open`. Player IDs never appear on the post. The blocks sit one under the other, so every line has the full width and long names don't wrap.
@@ -66,9 +66,9 @@ In Apply mode the blocks stay empty until a leader presses **Publish**. After th
 
 ### When sign-ups close
 
-Each day closes when it starts, at 00:00 UTC on that day. To close earlier, set **Settings -> Sign-ups -> Close Time** to a number of hours before the day starts, from 0 to 72. Leaders can also close a day early from the leaders' panel.
+Each day closes when it starts, at 00:00 UTC on that day. A day without a date stays open until a leader closes it or the battle starts. To close earlier, set **Settings -> Sign-ups -> Close Time** to a number of hours before the day starts, from 0 to 72. Leaders can also close a day early from the leaders' panel.
 
-Once a day is closed, players can't sign up, change or cancel. A day closed by a leader can be reopened. A day can't be reopened once its close time has passed.
+Once a day is closed, players can't sign up, change or cancel. A day closed by a leader can be reopened. A day can't be reopened once its close time has passed or the battle has started.
 
 ---
 
@@ -117,8 +117,9 @@ If someone deletes the panel by hand, the bot posts it again within a few minute
 
 ### The day screen
 
-The top shows the mode, whether sign-ups are open, and how many players applied, are assigned and are in the draft. Which buttons appear depends on the mode.
+The top shows the date, the mode, whether sign-ups are open, and how many players applied, are assigned and are in the draft. Which buttons appear depends on the mode.
 
+* **Day list** - pick which day of Prep Week this is, from Day 1 to Day 5. The choice is cleared when a new cycle starts.
 * **Applications** - everyone who applied, highest rank-by value first, with their hours, field values and, when Player Sync has them, furnace level and power. Filter by alliance tag. Apply mode only.
 * **Suggest Schedule** - fills the draft from the applications. Players go in rank order, ties to whoever applied first, each into the free slot in their hours closest to their usual time. Locked slots stay put. Anyone who didn't fit is listed under **Didn't fit**. Apply mode only.
 * **Edit Slots** - pick a block and a slot, then act on it. See below.
@@ -261,7 +262,7 @@ Under **Sign-ups**:
 | **Leader Role** | Optional. Members with this role can use the leaders' panel besides bot admins. |
 | **Open Registration** | On lets any player ID sign up. Off only lets IDs in the bot's member list and players a leader added by hand sign up. Default Off. |
 | **Auto-Cycle** | On or Off. See **Event cycle and archive**. |
-| **Close Time** | Hours before each day starts that sign-ups close, 0 to 72. Default 0, when the day starts. |
+| **Close Time** | Hours before a day starts that sign-ups close, 0 to 72. Default 0, when the day starts. Needs the day to be picked. |
 
 ---
 
@@ -283,10 +284,10 @@ Under **Sign-ups**:
 * Only answers sent after the current cycle started are imported, and **Import Now** says how many were skipped. Ask those players to send the form again.
 
 **"Reopen Sign-ups is greyed out."**
-* The day's close time has passed. A day can't be reopened after that. Book the remaining players with **Edit Slots**.
+* The day's close time has passed or the battle has started. If the day's date is wrong, pick the right one on the day screen. Otherwise, the day can't be reopened. Book the remaining players with **Edit Slots**.
 
-**"The day post shows the wrong dates."**
-* The dates follow the SvS rotation in [Notifications](Notifications). Correct it there with **Event Rotation**, and the posts follow on their next update.
+**"The day post shows the wrong date, or none."**
+* If one day is wrong, pick the right one on its day screen. If all of them are wrong, the dates follow the SvS rotation in [Notifications](Notifications). Correct it there with **Event Rotation**, and the posts follow on their next update.
 
 **"The bot won't let me book, it says it can't find the channel."**
 * Open **Channel Setup** and set the Construction, Research, Training and Log channels, then try again.
