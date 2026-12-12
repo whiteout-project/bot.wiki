@@ -165,6 +165,16 @@ A day can have at most 3 fields. A Discord pop-up holds 5 boxes, and the two hou
 
 Players can type amounts like `120`, `1.5k` or `2m`. A dot is always a decimal point, so `1.234` means 1.2. A comma is a thousands separator only when exactly three digits follow it, so `1,234` means 1234 and `1,5` means 1.5.
 
+### 📈 Advanced Scoring
+
+On the Troops Training Day, **Advanced Scoring** under **Fields** ranks players by the SvS training points they will earn instead of a single number. Players fill in three fields:
+
+* **Training speedups** - in days.
+* **Troop tier** - `10` to train T10, or `9 to 10` to promote T9 to T10.
+* **Training speed %** - their own troop training speed bonus.
+
+The bot works out the points from these, counting the minister seat and the training buff every slot holder gets. **Applications**, **Suggest Schedule** and sheet imports use the points. While Advanced Scoring is on, these three fields stay as they are, and **Add Preset**, **Add Custom**, **Remove** and **Rank By** are grayed out.
+
 ---
 
 ## 🗓️ Event cycle and archive

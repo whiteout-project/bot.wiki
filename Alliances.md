@@ -83,8 +83,8 @@ If your pasted data (or the file behind the **Import** button) has a header row 
 
 The **Manage Members** screen is your roster. The controls:
 
-* **Sort** - cycle through furnace level, name, ID, or state order.
-* **Filter / Clear Filter** - narrow the list by name, ID, or state.
+* **Sort** - cycle through furnace level, name, ID, state, or troop tier order.
+* **Filter / Clear Filter** - narrow the list by name, ID, state, or highest troop tier, like `10` for members with a T10 troop or better.
 * **Unnamed (n)** - show only the members still called `Player 12345678`.
 * **Add Members** - add by ID or paste a list.
 * **Select IDs** - pick several members at once by pasting their IDs.
@@ -92,7 +92,9 @@ The **Manage Members** screen is your roster. The controls:
 * **Bulk Edit** - set many members at once, one `id, name, level, state, power, CP` per line.
 * **Remove (n)** - remove the members you've selected.
 * **Transfer (n)** - move the selected members to another alliance.
-* **Import / Export** - bulk-import from a CSV file, or export the current view to a spreadsheet.
+* **Import / Export** - bulk-import from a CSV file, or export the current view to a spreadsheet. The export can include troop tiers.
+
+When [Player Sync](Player-Sync) has troop tiers for your members, each member shows them as `Troops T10/T9/T10` (Infantry, Lancer and Marksman).
 * **Back** - return to the alliance hub.
 
 ### Naming your members
